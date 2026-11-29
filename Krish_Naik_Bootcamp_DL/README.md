@@ -7,10 +7,14 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 - **Exercise Solutions**: PyTorch, CNN, Regularization, Hyperparameter Tuning, Transformers notebooks
 - **Fundamentals**: High-level synthesis and expanded concepts from *Fundamentals of Deep Learning* (Buduma et al.)
 
+### 🚀 Start Here
+**New to Deep Learning?** Follow the structured path in **[DL_LEARNING_ROADMAP.md](./DL_LEARNING_ROADMAP.md)** — it sequences concepts, notes, and practice notebooks for a beginner who already knows ML.
+
 ### Key Documents
 | File | Purpose |
 |------|---------|
-| **MOST_IMPORTANT_CONCEPTS.md** | 🔴 Highlighted must-master concepts (start here) |
+| **DL_LEARNING_ROADMAP.md** | 🚀 Structured learning path with practice steps (recommended start) |
+| **MOST_IMPORTANT_CONCEPTS.md** | 🔴 Highlighted must-master concepts |
 | **INDUSTRY_PRACTICAL_PATTERNS.md** | Commonly used industry techniques and defaults |
 | **TRANSFORMERS_IN_DEPTH.md** | Deep dive into attention, architecture, and variants |
 | **FUNDAMENTALS_DL_SUMMARY.md** | High-level key takeaways from foundational DL book |
@@ -66,11 +70,11 @@ Full notebooks, datasets, and PDFs are in the source `ML/` folder.
 ---
 
 ## How to Use
-1. **Start with MOST_IMPORTANT_CONCEPTS.md** — the highlighted essentials.
-2. Review **INDUSTRY_PRACTICAL_PATTERNS.md** for commonly used defaults and techniques.
-3. For Transformers specifically, read **TRANSFORMERS_IN_DEPTH.md** after the high-level overview.
-4. Review **FUNDAMENTALS_DL_SUMMARY.md**, **BOOK_CONCEPTS_EXPANDED.md**, **GENERATIVE_AND_INTERPRETABILITY.md**, and **REINFORCEMENT_LEARNING_SUMMARY.md** for book-level takeaways.
-5. Read **NOTES.md** for deeper structured concepts and learning path.
+1. **Follow [DL_LEARNING_ROADMAP.md](./DL_LEARNING_ROADMAP.md)** — structured phases with reading + practice.
+2. Use **MOST_IMPORTANT_CONCEPTS.md** as the concept reference for each phase.
+3. Review **INDUSTRY_PRACTICAL_PATTERNS.md** for commonly used defaults and techniques.
+4. For Transformers specifically, read **TRANSFORMERS_IN_DEPTH.md** after the high-level overview.
+5. Review the other summary documents for deeper book-level takeaways as needed.
 6. Practice with **INTERVIEW_QUESTIONS.md** (questions + industrial relevance).
 7. Test yourself with **QUIZ.md** (32 Deep Learning MCQs) and **ML_QUIZ.md** (40 Machine Learning MCQs).
 8. Study the takeaway PDFs in the repo root and the exercise notebooks for hands-on coding.
