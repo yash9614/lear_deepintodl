@@ -16,6 +16,7 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 4. How does Categorical Cross Entropy differ from Binary Cross Entropy?
 5. Why do we shuffle data every epoch in DataLoader?
 6. How do you implement a simple network with `nn.Sequential` (e.g., 128 → 64 → 64 → 1)?
+7. Why do we call `model.train()` and `model.eval()`?
 
 **Industrial Relevance**
 - PyTorch is the dominant framework for research and production ML at companies like Meta, Tesla, and OpenAI.
@@ -35,6 +36,7 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 6. What is AdamW and why is it preferred for fine-tuning Transformers?
 7. Difference between Batch GD, Mini-batch GD, and Stochastic GD?
 8. What challenges does plain gradient descent face in deep networks (flat regions, ill-conditioning)?
+9. Why is learning rate often the most sensitive hyperparameter?
 
 **Industrial Relevance**
 - Adam is the default optimizer in most modern deep learning pipelines (NLP, CV, recommendation systems).
@@ -53,6 +55,7 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 5. How do BatchNorm and Dropout complement each other?
 6. How would you manually compute the L1 regularization term and its gradient in PyTorch?
 7. Why must you call `model.train()` vs `model.eval()` when using Dropout/BatchNorm?
+8. Why is data augmentation especially important for CNNs?
 
 **Industrial Relevance**
 - Dropout and BatchNorm are standard in almost every production CNN/Transformer.
@@ -90,6 +93,7 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 7. Explain Transfer Learning: when and why do you freeze the backbone?
 8. Why do residual connections help train very deep networks?
 9. Why do fully-connected networks struggle with raw image data?
+10. What is Group Normalization and when is it useful?
 
 **Industrial Relevance**
 - CNNs power computer vision systems in autonomous driving (Tesla, Waymo), medical imaging (radiology), and retail (Amazon Go).
@@ -128,6 +132,7 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 8. How do you fine-tune BERT for a classification task in PyTorch (tokenizer, BertForSequenceClassification, AdamW, learning rate)?
 9. What is the role of `attention_mask` and `input_ids`?
 10. How does scaled dot-product attention differ from earlier attention mechanisms (e.g., Bahdanau)?
+11. Why is the learning rate kept very low when fine-tuning Transformers?
 
 **Industrial Relevance**
 - Transformers (BERT, GPT, T5, Llama) are the backbone of modern NLP and multimodal systems used by Google, OpenAI, Anthropic, and every major tech company.
@@ -167,6 +172,8 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 8. What is saliency mapping and how can it help interpret a neural network?
 9. Why is residual learning useful for very deep networks?
 10. What is the role of the bottleneck in an autoencoder?
+11. What is the difference between AdaGrad and RMSProp?
+12. Why do we add positional encodings in Transformers?
 
 **Industrial Relevance**
 - Generative models are used for data augmentation, synthetic data, and creative applications.
@@ -184,5 +191,6 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 - Practice explaining the “why” behind each technique, not just the “what”.
 - Review MOST_IMPORTANT_CONCEPTS.md before any interview.
 - Prioritize the must-do notebooks listed in MOST_IMPORTANT_CONCEPTS.md.
+- After finishing the notebooks, try to re-implement a small training loop from memory.
 
 Last updated: 2026-11-30
