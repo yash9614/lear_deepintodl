@@ -123,5 +123,3 @@ nn.MaxPool2d(2)
 - **What does a healthy loss curve look like?** Both train and validation loss decrease smoothly; validation should not rise while train keeps falling.
 
 ---
-
-Last updated: 2026-11-23 (further iteration with practical patterns)
