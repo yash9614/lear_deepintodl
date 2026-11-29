@@ -1,9 +1,9 @@
 # Deep Learning & ML Interview Questions (with Industrial Relevance)
 
-Based on Krish Naik bootcamp materials + Codebasics Deep Learning Takeaways (CH7–CH13) + Exercise Solutions.  
+Based on Krish Naik bootcamp materials + Codebasics Deep Learning Takeaways (CH7–CH13) + Exercise Solutions + *Fundamentals of Deep Learning* (Buduma et al.).  
 Organized by topic. Each section includes **Interview Questions** and **Industrial Relevance**.
 
-**See also**: [MOST_IMPORTANT_CONCEPTS.md](./MOST_IMPORTANT_CONCEPTS.md) for the highlighted must-master list.
+**See also**: [MOST_IMPORTANT_CONCEPTS.md](./MOST_IMPORTANT_CONCEPTS.md) for the highlighted must-master list and must-do notebooks.
 
 ---
 
@@ -34,6 +34,7 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 5. How do adaptive optimizers help with sparse gradients?
 6. What is AdamW and why is it preferred for fine-tuning Transformers?
 7. Difference between Batch GD, Mini-batch GD, and Stochastic GD?
+8. What challenges does plain gradient descent face in deep networks (flat regions, ill-conditioning)?
 
 **Industrial Relevance**
 - Adam is the default optimizer in most modern deep learning pipelines (NLP, CV, recommendation systems).
@@ -87,6 +88,8 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 5. How does the receptive field grow as we go deeper?
 6. What does a typical CNN block look like (Conv → BatchNorm → ReLU → Pool)?
 7. Explain Transfer Learning: when and why do you freeze the backbone?
+8. Why do residual connections help train very deep networks?
+9. Why do fully-connected networks struggle with raw image data?
 
 **Industrial Relevance**
 - CNNs power computer vision systems in autonomous driving (Tesla, Waymo), medical imaging (radiology), and retail (Amazon Go).
@@ -124,6 +127,7 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 7. Why can Transformers capture long-range dependencies better than RNNs?
 8. How do you fine-tune BERT for a classification task in PyTorch (tokenizer, BertForSequenceClassification, AdamW, learning rate)?
 9. What is the role of `attention_mask` and `input_ids`?
+10. How does scaled dot-product attention differ from earlier attention mechanisms (e.g., Bahdanau)?
 
 **Industrial Relevance**
 - Transformers (BERT, GPT, T5, Llama) are the backbone of modern NLP and multimodal systems used by Google, OpenAI, Anthropic, and every major tech company.
@@ -150,11 +154,35 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 
 ---
 
+## 9. Additional Concepts from Fundamentals of Deep Learning
+
+**Interview Questions**
+1. What is the difference between a discriminative and a generative model?
+2. Explain the basic idea behind a Generative Adversarial Network (GAN).
+3. What is a Variational Autoencoder (VAE) and how does it differ from a standard autoencoder?
+4. What is an autoencoder and when would you use a denoising autoencoder?
+5. Explain the explore vs exploit tradeoff in reinforcement learning.
+6. What is a Markov Decision Process (MDP)?
+7. What problem does experience replay solve in DQN?
+8. What is saliency mapping and how can it help interpret a neural network?
+9. Why is residual learning useful for very deep networks?
+10. What is the role of the bottleneck in an autoencoder?
+
+**Industrial Relevance**
+- Generative models are used for data augmentation, synthetic data, and creative applications.
+- Autoencoders appear in anomaly detection and representation learning pipelines.
+- Interpretability methods are increasingly required in regulated domains (healthcare, finance).
+- Reinforcement learning is used in robotics, recommendation, and game systems.
+- Residual connections are standard in modern vision architectures (ResNet and variants).
+
+---
+
 ## Quick Prep Tips
 - Be ready to write PyTorch code for a simple NN, CNN, or BERT fine-tuning loop.
 - Explain trade-offs (accuracy vs latency, overfitting vs underfitting).
 - Connect concepts to real systems (recommendation, vision, NLP, time-series).
 - Practice explaining the “why” behind each technique, not just the “what”.
 - Review MOST_IMPORTANT_CONCEPTS.md before any interview.
+- Prioritize the must-do notebooks listed in MOST_IMPORTANT_CONCEPTS.md.
 
-Last updated: 2026-11-23
+Last updated: 2026-11-30
