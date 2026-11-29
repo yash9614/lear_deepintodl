@@ -1,15 +1,17 @@
 # Krish Naik Bootcamp Materials (ML + Deep Learning)
 
-This folder organizes and extracts key materials from Krish Naik's bootcamp + Codebasics Deep Learning Takeaways + Exercise Solutions, sourced from:
+This folder organizes and extracts key materials from Krish Naik's bootcamp + Codebasics Deep Learning Takeaways + Exercise Solutions + foundational DL concepts, sourced from:
 - **Deep Learning**: [Nrish_Karik_SataDience/DL](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/DL)
 - **Machine Learning**: [Nrish_Karik_SataDience/ML](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/ML)
 - **Codebasics Takeaways**: `DL_Takeaways_CH7.pdf` – `CH13.pdf` (repo root)
 - **Exercise Solutions**: PyTorch, CNN, Regularization, Hyperparameter Tuning, Transformers notebooks
+- **Fundamentals**: High-level synthesis from *Fundamentals of Deep Learning* (Buduma et al.)
 
 ### Key Documents
 | File | Purpose |
 |------|---------|
 | **MOST_IMPORTANT_CONCEPTS.md** | 🔴 Highlighted must-master concepts (start here) |
+| **FUNDAMENTALS_DL_SUMMARY.md** | High-level key takeaways from foundational DL book |
 | **NOTES.md** | Structured concept summaries, algorithms, learning path |
 | **INTERVIEW_QUESTIONS.md** | Interview questions + industrial relevance (by topic) |
 | **QUIZ.md** | 32 MCQs for quick self-review of core **Deep Learning** concepts |
@@ -57,15 +59,16 @@ Full notebooks, datasets, and PDFs are in the source `ML/` folder.
 
 ## How to Use
 1. **Start with MOST_IMPORTANT_CONCEPTS.md** — the highlighted essentials.
-2. Read **NOTES.md** for deeper structured concepts and learning path.
-3. Practice with **INTERVIEW_QUESTIONS.md** (questions + industrial relevance).
-4. Test yourself with **QUIZ.md** (32 Deep Learning MCQs) and **ML_QUIZ.md** (40 Machine Learning MCQs).
-5. Study the takeaway PDFs in the repo root and the exercise notebooks for hands-on coding.
-6. Run the included Streamlit apps after placing model files:
+2. Review **FUNDAMENTALS_DL_SUMMARY.md** for foundational book-level takeaways.
+3. Read **NOTES.md** for deeper structured concepts and learning path.
+4. Practice with **INTERVIEW_QUESTIONS.md** (questions + industrial relevance).
+5. Test yourself with **QUIZ.md** (32 Deep Learning MCQs) and **ML_QUIZ.md** (40 Machine Learning MCQs).
+6. Study the takeaway PDFs in the repo root and the exercise notebooks for hands-on coding.
+7. Run the included Streamlit apps after placing model files:
    ```bash
    pip install -r requirements.txt
    streamlit run app.py
    ```
-7. Combine with existing exercises in this repo for a complete portfolio.
+8. Combine with existing exercises in this repo for a complete portfolio.
 
-Last updated: 2026-11-23
+Last updated: 2026-11-30
