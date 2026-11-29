@@ -15,6 +15,7 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 | **FUNDAMENTALS_DL_SUMMARY.md** | High-level key takeaways from foundational DL book |
 | **BOOK_CONCEPTS_EXPANDED.md** | Expanded concepts: optimizers, CNNs, autoencoders, sequence models |
 | **GENERATIVE_AND_INTERPRETABILITY.md** | GANs, VAEs, score-based models, and interpretability methods |
+| **REINFORCEMENT_LEARNING_SUMMARY.md** | Core RL concepts: MDPs, policy gradients, DQN, explore vs exploit |
 | **NOTES.md** | Structured concept summaries, algorithms, learning path |
 | **INTERVIEW_QUESTIONS.md** | Interview questions + industrial relevance (by topic) |
 | **QUIZ.md** | 32 MCQs for quick self-review of core **Deep Learning** concepts |
@@ -31,6 +32,7 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 - Sequence Models: RNN types, Vanishing Gradients, LSTM, GRU (CH12)
 - Transformers: Attention, Multi-head, Encoder-Decoder, BERT fine-tuning (CH13) — see **TRANSFORMERS_IN_DEPTH.md** for a deeper treatment
 - Generative Models & Interpretability — see **GENERATIVE_AND_INTERPRETABILITY.md**
+- Reinforcement Learning — see **REINFORCEMENT_LEARNING_SUMMARY.md**
 - Plus Krish materials: Simple RNN, LSTM/GRU, Attention, Transformers PDFs
 
 ### Practical DL Projects (Streamlit apps included)
@@ -64,7 +66,7 @@ Full notebooks, datasets, and PDFs are in the source `ML/` folder.
 ## How to Use
 1. **Start with MOST_IMPORTANT_CONCEPTS.md** — the highlighted essentials.
 2. For Transformers specifically, read **TRANSFORMERS_IN_DEPTH.md** after the high-level overview.
-3. Review **FUNDAMENTALS_DL_SUMMARY.md**, **BOOK_CONCEPTS_EXPANDED.md**, and **GENERATIVE_AND_INTERPRETABILITY.md** for book-level takeaways.
+3. Review **FUNDAMENTALS_DL_SUMMARY.md**, **BOOK_CONCEPTS_EXPANDED.md**, **GENERATIVE_AND_INTERPRETABILITY.md**, and **REINFORCEMENT_LEARNING_SUMMARY.md** for book-level takeaways.
 4. Read **NOTES.md** for deeper structured concepts and learning path.
 5. Practice with **INTERVIEW_QUESTIONS.md** (questions + industrial relevance).
 6. Test yourself with **QUIZ.md** (32 Deep Learning MCQs) and **ML_QUIZ.md** (40 Machine Learning MCQs).
