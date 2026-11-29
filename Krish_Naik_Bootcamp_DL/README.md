@@ -5,7 +5,7 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 - **Machine Learning**: [Nrish_Karik_SataDience/ML](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/ML)
 - **Codebasics Takeaways**: `DL_Takeaways_CH7.pdf` – `CH13.pdf` (repo root)
 - **Exercise Solutions**: PyTorch, CNN, Regularization, Hyperparameter Tuning, Transformers notebooks
-- **Fundamentals**: High-level synthesis from *Fundamentals of Deep Learning* (Buduma et al.)
+- **Fundamentals**: High-level synthesis and expanded concepts from *Fundamentals of Deep Learning* (Buduma et al.)
 
 ### Key Documents
 | File | Purpose |
@@ -13,6 +13,7 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 | **MOST_IMPORTANT_CONCEPTS.md** | 🔴 Highlighted must-master concepts (start here) |
 | **TRANSFORMERS_IN_DEPTH.md** | Deep dive into attention, architecture, and variants |
 | **FUNDAMENTALS_DL_SUMMARY.md** | High-level key takeaways from foundational DL book |
+| **BOOK_CONCEPTS_EXPANDED.md** | Expanded concepts: optimizers, CNNs, autoencoders, sequence models |
 | **NOTES.md** | Structured concept summaries, algorithms, learning path |
 | **INTERVIEW_QUESTIONS.md** | Interview questions + industrial relevance (by topic) |
 | **QUIZ.md** | 32 MCQs for quick self-review of core **Deep Learning** concepts |
@@ -22,10 +23,10 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 
 ## Deep Learning Topics
 - PyTorch Neural Networks (CH7)
-- Optimizers: Momentum, RMSProp, Adam, AdamW (CH8)
+- Optimizers: Momentum, RMSProp, Adam, AdamW (CH8) — see expanded optimizer challenges in BOOK_CONCEPTS_EXPANDED.md
 - Regularization: Dropout, L1/L2, BatchNorm, Early Stopping (CH9)
 - Hyperparameter Tuning: Grid/Random Search, Optuna (CH10)
-- CNNs: Kernels, Pooling, Hierarchical features, Transfer Learning (CH11)
+- CNNs: Kernels, Pooling, Hierarchical features, Transfer Learning (CH11) — residual networks and more in BOOK_CONCEPTS_EXPANDED.md
 - Sequence Models: RNN types, Vanishing Gradients, LSTM, GRU (CH12)
 - Transformers: Attention, Multi-head, Encoder-Decoder, BERT fine-tuning (CH13) — see **TRANSFORMERS_IN_DEPTH.md** for a deeper treatment
 - Plus Krish materials: Simple RNN, LSTM/GRU, Attention, Transformers PDFs
@@ -61,7 +62,7 @@ Full notebooks, datasets, and PDFs are in the source `ML/` folder.
 ## How to Use
 1. **Start with MOST_IMPORTANT_CONCEPTS.md** — the highlighted essentials.
 2. For Transformers specifically, read **TRANSFORMERS_IN_DEPTH.md** after the high-level overview.
-3. Review **FUNDAMENTALS_DL_SUMMARY.md** for foundational book-level takeaways.
+3. Review **FUNDAMENTALS_DL_SUMMARY.md** and **BOOK_CONCEPTS_EXPANDED.md** for foundational and expanded book-level takeaways.
 4. Read **NOTES.md** for deeper structured concepts and learning path.
 5. Practice with **INTERVIEW_QUESTIONS.md** (questions + industrial relevance).
 6. Test yourself with **QUIZ.md** (32 Deep Learning MCQs) and **ML_QUIZ.md** (40 Machine Learning MCQs).
