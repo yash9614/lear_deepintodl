@@ -91,4 +91,3 @@ Neural networks are often called “opaque” because the composition of learned
 | `GENERATIVE_AND_INTERPRETABILITY.md` | GANs, VAEs, score-based, interpretability |
 | `TRANSFORMERS_IN_DEPTH.md` | Attention math and modern variants |
 
-Last updated: 2026-11-30
