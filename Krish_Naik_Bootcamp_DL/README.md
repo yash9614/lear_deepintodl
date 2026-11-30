@@ -18,6 +18,7 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 | **INDUSTRY_PRACTICAL_PATTERNS.md** | Commonly used industry techniques and defaults |
 | **TRANSFORMERS_IN_DEPTH.md** | Deep dive into attention, architecture, and variants |
 | **FUNDAMENTALS_DL_SUMMARY.md** | High-level key takeaways from foundational DL book |
+| **FOUNDATIONS_SUPPLEMENT.md** | Entropy/KL, backprop intuition, mini-batch theory, linear algebra reminders |
 | **BOOK_CONCEPTS_EXPANDED.md** | Expanded concepts: optimizers, CNNs, autoencoders, sequence models |
 | **GENERATIVE_AND_INTERPRETABILITY.md** | GANs, VAEs, score-based models, and interpretability methods |
 | **REINFORCEMENT_LEARNING_SUMMARY.md** | Core RL concepts: MDPs, policy gradients, DQN, explore vs exploit |
@@ -39,6 +40,7 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 - Generative Models & Interpretability — see **GENERATIVE_AND_INTERPRETABILITY.md**
 - Reinforcement Learning — see **REINFORCEMENT_LEARNING_SUMMARY.md**
 - Industry practical patterns — see **INDUSTRY_PRACTICAL_PATTERNS.md**
+- Foundations supplement — see **FOUNDATIONS_SUPPLEMENT.md**
 - Plus Krish materials: Simple RNN, LSTM/GRU, Attention, Transformers PDFs
 
 ### Practical DL Projects (Streamlit apps included)
@@ -74,7 +76,7 @@ Full notebooks, datasets, and PDFs are in the source `ML/` folder.
 2. Use **MOST_IMPORTANT_CONCEPTS.md** as the concept reference for each phase.
 3. Review **INDUSTRY_PRACTICAL_PATTERNS.md** for commonly used defaults and techniques.
 4. For Transformers specifically, read **TRANSFORMERS_IN_DEPTH.md** after the high-level overview.
-5. Review the other summary documents for deeper book-level takeaways as needed.
+5. Review the other summary documents (including **FOUNDATIONS_SUPPLEMENT.md**) for deeper book-level takeaways as needed.
 6. Practice with **INTERVIEW_QUESTIONS.md** (questions + industrial relevance).
 7. Test yourself with **QUIZ.md** (32 Deep Learning MCQs) and **ML_QUIZ.md** (40 Machine Learning MCQs).
 8. Study the takeaway PDFs in the repo root and the exercise notebooks for hands-on coding.
