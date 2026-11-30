@@ -25,6 +25,16 @@ Synthesized from:
 
 ---
 
+## After the Notebooks
+
+Once you finish the 7 notebooks:
+1. Re-implement a simple training loop from memory (no looking).
+2. Pick one notebook and explain every line out loud.
+3. Complete the related sections in `INTERVIEW_QUESTIONS.md`.
+4. Try a small personal project (image classifier or text classifier).
+
+---
+
 ## 🔴 Critical Concepts (Must Master)
 
 ### 1. PyTorch Fundamentals
