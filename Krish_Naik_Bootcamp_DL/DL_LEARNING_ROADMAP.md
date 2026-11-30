@@ -13,6 +13,25 @@ Uses the materials already in this repository.
 
 ---
 
+## Overview
+
+```mermaid
+flowchart TD
+    A[Phase 0: Prerequisites] --> B[Phase 1: Neural Networks]
+    B --> C[Phase 2: Training & Regularization]
+    C --> D[Phase 3: CNNs]
+    D --> E[Phase 4: Sequence Models]
+    E --> F[Phase 5: Transformers]
+    F --> G[Phase 6: Projects]
+    
+    style A fill:#e1f5fe
+    style G fill:#fce4ec
+```
+
+**Projects**: See [MUST_DO_PROJECTS.md](./MUST_DO_PROJECTS.md) for Krish Naik-style project ideas.
+
+---
+
 ## Progress Tracker
 
 | Phase | Topic | Status | Date Completed |
@@ -189,15 +208,18 @@ Uses the materials already in this repository.
 2. Complete `QUIZ.md` and `ML_QUIZ.md`
 3. Review `INDUSTRY_PRACTICAL_PATTERNS.md` and note which techniques you have used
 
+### Projects
+See **[MUST_DO_PROJECTS.md](./MUST_DO_PROJECTS.md)** for a prioritized list of Krish Naik-style projects with starting points in this repo.
+
+Suggested starting projects:
+- Customer churn predictor (after Phase 1–2)
+- Image classifier with transfer learning (after Phase 3)
+- BERT text classifier (after Phase 5)
+
 ### Optional deeper topics
 - Generative models: `GENERATIVE_AND_INTERPRETABILITY.md`
 - Reinforcement Learning: `REINFORCEMENT_LEARNING_SUMMARY.md`
 - Hyperparameter tuning notebook
-
-### Project ideas (pick one)
-- Image classifier with transfer learning + Streamlit app
-- Text classifier with BERT fine-tuning
-- Simple customer churn model with the techniques from Phase 1–2
 
 ---
 
@@ -219,6 +241,7 @@ Uses the materials already in this repository.
 - You have fine-tuned at least one pre-trained model (CNN or BERT)
 - You can explain self-attention at a high level
 - You have completed both quizzes with reasonable scores
+- You have at least one end-to-end project (see MUST_DO_PROJECTS.md)
 
 ---
 
@@ -228,9 +251,9 @@ Uses the materials already in this repository.
 |----------|------|---------|
 | 1 | `MOST_IMPORTANT_CONCEPTS.md` | Concept reference for every phase |
 | 2 | `*_Solutions_Clean.ipynb` notebooks | Hands-on practice |
-| 3 | `INTERVIEW_QUESTIONS.md` | Active recall |
-| 4 | `INDUSTRY_PRACTICAL_PATTERNS.md` | What is actually used |
-| 5 | Deeper notes | When you want more depth |
+| 3 | `MUST_DO_PROJECTS.md` | Project ideas |
+| 4 | `INTERVIEW_QUESTIONS.md` | Active recall |
+| 5 | `INDUSTRY_PRACTICAL_PATTERNS.md` | What is actually used |
 
 ---
 
@@ -240,5 +263,6 @@ Uses the materials already in this repository.
 - Always look at train vs validation metrics.
 - Foundations in Phase 1–2 pay off heavily later.
 - After Phase 5 you have the core practical skills for most junior DL / GenAI roles.
+- Build 1–2 projects from MUST_DO_PROJECTS.md for your portfolio.
 
 Last updated: 2026-11-30
