@@ -14,6 +14,7 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 | File | Purpose |
 |------|---------|
 | **DL_LEARNING_ROADMAP.md** | 🚀 Structured learning path with practice steps (recommended start) |
+| **MUST_DO_PROJECTS.md** | Krish Naik-style project ideas with diagrams |
 | **MOST_IMPORTANT_CONCEPTS.md** | 🔴 Highlighted must-master concepts |
 | **INDUSTRY_PRACTICAL_PATTERNS.md** | Commonly used industry techniques and defaults |
 | **TRANSFORMERS_IN_DEPTH.md** | Deep dive into attention, architecture, and variants |
@@ -41,6 +42,7 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 - Reinforcement Learning — see **REINFORCEMENT_LEARNING_SUMMARY.md**
 - Industry practical patterns — see **INDUSTRY_PRACTICAL_PATTERNS.md**
 - Foundations supplement — see **FOUNDATIONS_SUPPLEMENT.md**
+- Must-do projects — see **MUST_DO_PROJECTS.md**
 - Plus Krish materials: Simple RNN, LSTM/GRU, Attention, Transformers PDFs
 
 ### Practical DL Projects (Streamlit apps included)
@@ -74,17 +76,18 @@ Full notebooks, datasets, and PDFs are in the source `ML/` folder.
 ## How to Use
 1. **Follow [DL_LEARNING_ROADMAP.md](./DL_LEARNING_ROADMAP.md)** — structured phases with reading + practice.
 2. Use **MOST_IMPORTANT_CONCEPTS.md** as the concept reference for each phase.
-3. Review **INDUSTRY_PRACTICAL_PATTERNS.md** for commonly used defaults and techniques.
-4. For Transformers specifically, read **TRANSFORMERS_IN_DEPTH.md** after the high-level overview.
-5. Review the other summary documents (including **FOUNDATIONS_SUPPLEMENT.md**) for deeper book-level takeaways as needed.
-6. Practice with **INTERVIEW_QUESTIONS.md** (questions + industrial relevance).
-7. Test yourself with **QUIZ.md** (32 Deep Learning MCQs) and **ML_QUIZ.md** (40 Machine Learning MCQs).
-8. Study the takeaway PDFs in the repo root and the exercise notebooks for hands-on coding.
-9. Run the included Streamlit apps after placing model files:
-   ```bash
-   pip install -r requirements.txt
-   streamlit run app.py
-   ```
-10. Combine with existing exercises in this repo for a complete portfolio.
+3. Build projects from **[MUST_DO_PROJECTS.md](./MUST_DO_PROJECTS.md)** after the relevant phases.
+4. Review **INDUSTRY_PRACTICAL_PATTERNS.md** for commonly used defaults and techniques.
+5. For Transformers specifically, read **TRANSFORMERS_IN_DEPTH.md** after the high-level overview.
+6. Review the other summary documents for deeper book-level takeaways as needed.
+7. Practice with **INTERVIEW_QUESTIONS.md** (questions + industrial relevance).
+8. Test yourself with **QUIZ.md** (32 Deep Learning MCQs) and **ML_QUIZ.md** (40 Machine Learning MCQs).
+9. Study the takeaway PDFs in the repo root and the exercise notebooks for hands-on coding.
+10. Run the included Streamlit apps after placing model files:
+    ```bash
+    pip install -r requirements.txt
+    streamlit run app.py
+    ```
+11. Combine with existing exercises in this repo for a complete portfolio.
 
 Last updated: 2026-11-30
