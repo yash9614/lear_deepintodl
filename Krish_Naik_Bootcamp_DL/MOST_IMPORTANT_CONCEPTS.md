@@ -21,7 +21,7 @@ Synthesized from:
 | 6 | `Transformers_Exercise/Transformers_Solutions_Clean.ipynb` | BERT fine-tuning | Change max_length or LR |
 | 7 | `Model_Optimization_HyperparameterTuning_Exercise/Hyperparameter_Tuning_Solutions_Clean.ipynb` | Optuna / search | Tune one extra hyperparameter |
 
-**How to use**: Run once as-is, then modify one thing and re-run. Focus on understanding the effect.
+**How to use**: Run once as-is → modify one thing → re-run → note the effect.
 
 ---
 
@@ -29,7 +29,7 @@ Synthesized from:
 
 ### 1. PyTorch Fundamentals
 - `nn.Module` + `forward()`
-- `nn.Sequential` for quick stacking
+- `nn.Sequential`
 - DataLoader + custom Dataset
 - Device handling
 - Preferred losses: `CrossEntropyLoss`, `BCEWithLogitsLoss`
@@ -38,7 +38,7 @@ Synthesized from:
 - Adam (default), AdamW (Transformers), SGD+Momentum
 - Mini-batch gradient descent
 - Always `optimizer.zero_grad()` before `loss.backward()`
-- Book insight: plain GD struggles with flat regions and ill-conditioned surfaces → adaptive optimizers help
+- Book insight: plain GD struggles with flat regions and ill-conditioning → adaptive methods help
 
 ### 3. Regularization
 - Dropout (p=0.2–0.5)
@@ -50,41 +50,53 @@ Synthesized from:
 ### 4. CNNs
 - Conv → ReLU → Pool blocks
 - Hierarchical features
-- Residual connections for depth
+- Residual connections
 - Transfer learning (freeze + replace head)
-- Book insight: fully-connected nets ignore spatial structure → explode in parameters
+- Book insight: FC nets ignore spatial structure
 
 ### 5. Transformers & Fine-tuning
 - Self-attention (Q, K, V), multi-head
 - Positional encodings
 - Encoder-only vs Decoder-only
-- Fine-tuning recipe: low LR + AdamW
-- Book insight: evolution from Bahdanau attention to scaled dot-product
+- Fine-tuning: low LR + AdamW
+- Book insight: Bahdanau → scaled dot-product
 
 ### 6. Sequence Models
 - Vanishing gradients
 - LSTM (3 gates), GRU (2 gates)
-- Still relevant for time-series
+- Still useful for time-series
 
 ### 7. Additional High-Value Concepts (Book)
 - Autoencoders & denoising autoencoders
-- Word2Vec / Skip-Gram (context > isolated token)
-- Discriminative vs generative models
+- Word2Vec / Skip-Gram
+- Discriminative vs generative
 - GANs and VAEs
 - Interpretability (saliency, permutation importance)
-- RL basics (MDP, explore/exploit, DQN, experience replay)
+- RL basics (MDP, explore/exploit, DQN)
 
 ---
 
 ## 🟡 High-Value Practical Tips
 
 - Use `model.train()` / `model.eval()` and `torch.no_grad()` correctly.
-- Always monitor train **and** validation loss.
+- Monitor train **and** validation loss.
 - Prefer fine-tuning over training from scratch.
 - Normalize inputs.
-- In transfer learning, pass only the new head to the optimizer.
-- Data augmentation is often more effective than complex architecture changes.
-- Aggressive weight decay can cause divergence.
+- In transfer learning, optimize only the new head.
+- Data augmentation often beats architecture changes.
+- Too much weight decay can cause divergence.
+
+---
+
+## ⚠️ Common Beginner Mistakes
+
+- Forgetting `optimizer.zero_grad()`
+- Using `model.train()` during evaluation (Dropout stays on)
+- Not monitoring validation loss
+- Training from scratch when a pre-trained model exists
+- Using a learning rate that is too high for fine-tuning
+- Ignoring data augmentation on image tasks
+- Looking only at training accuracy
 
 ---
 
