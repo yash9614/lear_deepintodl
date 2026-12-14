@@ -123,6 +123,8 @@ Once you finish the 7 notebooks:
 
 ## Related Documents
 
+- Formulas and gotchas: [`../docs/DL_CONCEPTS_CHEATSHEET.md`](../docs/DL_CONCEPTS_CHEATSHEET.md)
+- Diagrams: [`../docs/DL_DIAGRAMS.md`](../docs/DL_DIAGRAMS.md)
 - Roadmap: `DL_LEARNING_ROADMAP.md`
 - Industry patterns: `INDUSTRY_PRACTICAL_PATTERNS.md`
 - Transformers: `TRANSFORMERS_IN_DEPTH.md`
