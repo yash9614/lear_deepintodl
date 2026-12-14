@@ -1,8 +1,12 @@
 # Deep Learning Concepts Cheat Sheet
 
+<!-- nav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Must-know concepts](./MUST_KNOW_CONCEPTS.md) · Next: [Math for DL](./DL_MATH.md) →
+<!-- /nav -->
+
 A compact, formula-first reference for the ideas this repository actually practices. Each section ends with a **Where to practice** pointer to a notebook or app already in the repo, and with the **gotchas** that cause most real bugs.
 
-> Companion docs: [Math for DL](./DL_MATH.md) · [Must-know concepts](./MUST_KNOW_CONCEPTS.md) · [Roadmap](../ROADMAP.md) · [Diagrams](./DL_DIAGRAMS.md) · [Reference-repo map](./REFERENCE_REPO_MAP.md) · [Most Important Concepts](../Krish_Naik_Bootcamp_DL/MOST_IMPORTANT_CONCEPTS.md) · [Interview Questions](../Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md)
+> **Where this fits:** the quick reference (idea → formula → gotcha). *Why* a formula holds: [DL_MATH](./DL_MATH.md) · self-test: [Must-know checklist](./MUST_KNOW_CONCEPTS.md) · chapter depth: [book notes](./pdf_notes/fundamentals_of_dl/README.md) · pictures: [Diagrams](./DL_DIAGRAMS.md) · practice: [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md). Original course notes: [Most Important Concepts](../Krish_Naik_Bootcamp_DL/MOST_IMPORTANT_CONCEPTS.md) · [Reference-repo map](./REFERENCE_REPO_MAP.md).
 
 ## Contents
 
@@ -21,7 +25,7 @@ A compact, formula-first reference for the ideas this repository actually practi
 13. [Reading training curves](#13-reading-training-curves)
 14. [Concept to notebook map](#14-concept-to-notebook-map)
 
-**Part 2: added with runnable code** ([concepts_code/](../concepts_code/README.md))
+**Part 2: concepts with runnable code** ([concepts_code/](../concepts_code/README.md))
 
 15. [Weight initialization and gradient flow](#15-weight-initialization-and-gradient-flow)
 16. [Learning-rate schedules](#16-learning-rate-schedules)
@@ -42,6 +46,10 @@ A compact, formula-first reference for the ideas this repository actually practi
 28. [Linear algebra, probability and information refresher](#28-linear-algebra-probability-and-information-refresher)
 
 ---
+
+# Part 1: Core concepts (sections 1–14)
+
+These map to the notebooks in this repo.
 
 ## 1. Neuron, layer, network
 
@@ -111,7 +119,7 @@ $$\frac{\partial L}{\partial W^{(l)}} = \delta^{(l)}\,\mathbf{a}^{(l-1)\top}, \q
 
 $$\theta \leftarrow \theta - \eta\,\nabla_\theta L$$
 
-**Mini-batch** training estimates the gradient on a small batch, which is cheaper and noisier than full-batch descent. The noise often helps escape poor regions.
+**Minibatch** training estimates the gradient on a small batch, which is cheaper and noisier than full-batch descent. The noise often helps escape poor regions.
 
 The canonical PyTorch loop:
 
@@ -124,7 +132,7 @@ for X, y in loader:
     optimizer.step()           # 4. update weights
 ```
 
-**Where to practice:** this exact loop is in the habitat, CNN, transfer-learning and BERT notebooks. See also [FOUNDATIONS_SUPPLEMENT.md](../Krish_Naik_Bootcamp_DL/FOUNDATIONS_SUPPLEMENT.md) for backprop intuition and mini-batch theory. Backprop written by hand in NumPy, with gradient checking: [01_mlp_from_scratch_numpy.py](../concepts_code/01_mlp_from_scratch_numpy.py).
+**Where to practice:** this exact loop is in the habitat, CNN, transfer-learning and BERT notebooks. See also [FOUNDATIONS_SUPPLEMENT.md](../Krish_Naik_Bootcamp_DL/FOUNDATIONS_SUPPLEMENT.md) for backprop intuition and minibatch theory. Backprop written by hand in NumPy, with gradient checking: [01_mlp_from_scratch_numpy.py](../concepts_code/01_mlp_from_scratch_numpy.py).
 
 **Gotchas**
 - Gradients **accumulate** in PyTorch. Forgetting `zero_grad()` silently corrupts training.
@@ -167,7 +175,7 @@ Overfitting means low training loss with rising validation loss. Remedies, rough
 | Dropout | Randomly zero activations with probability $p$ | Typical $p\in[0.2,0.5]$. Off in `eval()` mode |
 | L2 / weight decay | Penalize large weights: $L+\tfrac{\lambda}{2}\lVert W\rVert_2^2$ | Shrinks weights toward 0 |
 | L1 | Penalize $\lambda\lVert W\rVert_1$ | Encourages sparse weights |
-| Batch normalization | Normalize activations per mini-batch, then scale and shift | Stabilizes and speeds training |
+| Batch normalization | Normalize activations per minibatch, then scale and shift | Stabilizes and speeds training |
 
 Batch norm for a feature over a batch with mean $\mu_B$ and variance $\sigma_B^2$, with learned $\gamma,\beta$:
 
@@ -206,7 +214,7 @@ Tune, in order: **learning rate**, then batch size, then width and depth, then r
 
 A convolution slides a small kernel over the input, sharing weights across positions. Output size along one dimension, for input $n$, kernel $k$, padding $p$, stride $s$:
 
-$$n_{out}=\left\lfloor\frac{n+2p-k}{s}+1\right\rfloor$$
+$$n_{out}=\left\lfloor\frac{n+2p-k}{s}\right\rfloor+1$$
 
 Pooling downsamples (max pooling keeps the strongest response). Early layers learn edges and textures, later layers learn parts and objects.
 
@@ -275,7 +283,7 @@ $$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^\top}{\
 
 The $\sqrt{d_k}$ scaling keeps dot products from growing with dimension and saturating the softmax. **Multi-head** attention runs several attention heads in parallel on lower-dimensional projections and concatenates them. Since attention ignores order, **positional encodings** are added to the token embeddings.
 
-A Transformer block is: multi-head attention, add and norm (residual), feed-forward network, add and norm. Variants:
+A Transformer block is: multi-head attention, add and norm (residual), feed-forward network, add and norm. (This is the original *post-norm* layout; most modern models, and [script 08](../concepts_code/08_transformer_from_scratch.py), normalize *before* each sub-layer, see [§17](#17-normalization-layers-batchnorm-vs-layernorm).) Variants:
 
 | Family | Example | Typical task |
 |---|---|---|
@@ -348,7 +356,7 @@ Always plot **train and validation loss together**.
 
 ---
 
-# Part 2: Concepts added with runnable code
+# Part 2: Concepts with runnable code
 
 Each section below has a small CPU-friendly script in [concepts_code/](../concepts_code/README.md).
 
@@ -484,19 +492,19 @@ $$\min_G\max_D\ \mathbb E_{x}\big[\log D(x)\big]+\mathbb E_{z}\big[\log(1-D(G(z)
 | LR range test | Increase LR exponentially for a few hundred steps; pick a value just below where loss explodes | manual loop |
 | Seeds and determinism | Reproducible experiments | `torch.manual_seed`, `cudnn.deterministic=True` |
 
-*Part 2 added: 2026-12-14*
-
 
 ---
 
-**Part 3: added from *Fundamentals of Deep Learning* (Buduma, Buduma, Papa, 2nd ed.).** Chapter notes: [pdf_notes/fundamentals_of_dl/](./pdf_notes/fundamentals_of_dl/README.md).
+# Part 3: From *Fundamentals of Deep Learning*
+
+Sections 25–28, from Buduma, Buduma and Papa (O'Reilly, 2nd ed.). Chapter notes: [pdf_notes/fundamentals_of_dl/](./pdf_notes/fundamentals_of_dl/README.md).
 
 ## 25. The optimization landscape: saddles, conditioning and optimizers
 
 - **Local minima are rarely the problem.** Many are equivalent copies (neuron permutations, ReLU rescaling) and most others generalize about as well as the global one. The straight line from a random init to a trained solution usually shows no loss barrier.
 - **Saddle points and flat regions** dominate in high dimensions: a critical point is a minimum only if curvature is positive along every direction. They slow SGD but seldom trap it.
 - **Ill-conditioning:** the Hessian has a huge $\lambda_{\max}/\lambda_{\min}$, so the gradient is a poor direction and steps zig-zag; the stable LR is below $2/\lambda_{\max}$.
-- **Momentum** $v\leftarrow mv-\epsilon g,\ \theta\leftarrow\theta+v$ averages out oscillation. **AdaGrad** sums squared gradients (LR can die early), **RMSProp** uses an EWMA, **Adam** = momentum + RMSProp + bias correction.
+- **Momentum** $v\leftarrow\beta v+g,\ \theta\leftarrow\theta-\eta v$ (PyTorch form; the book writes $v\leftarrow mv-\varepsilon g,\ \theta\leftarrow\theta+v$, see [DL_MATH notation](./DL_MATH.md#notation-used-in-this-repo)) averages out oscillation. **AdaGrad** sums squared gradients (LR can die early), **RMSProp** uses an EWMA, **Adam** = momentum + RMSProp + bias correction.
 - **Second-order methods** (Newton, conjugate gradient, L-BFGS) are costly and saddle-prone; rarely used for deep nets.
 - **Takeaway:** make the *architecture* easier to optimize (ResNet, BatchNorm, attention) rather than hunting for a magic optimizer.
 
@@ -533,4 +541,8 @@ $$\min_G\max_D\ \mathbb E_{x}\big[\log D(x)\big]+\mathbb E_{z}\big[\log(1-D(G(z)
 
 **Where to practice:** numpy, [11_metrics_and_overfitting.py](../concepts_code/11_metrics_and_overfitting.py). **Math:** [DL_MATH §17, §19](./DL_MATH.md#17-information-theory-and-bayes-in-one-page).
 
-*Part 3 added: 2026-12-14*
+---
+
+<!-- footnav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Must-know concepts](./MUST_KNOW_CONCEPTS.md) · Next: [Math for DL](./DL_MATH.md) →
+<!-- /footnav -->

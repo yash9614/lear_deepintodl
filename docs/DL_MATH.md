@@ -1,10 +1,33 @@
 # Math for Deep Learning
 
+<!-- nav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) · Next: [Diagrams](./DL_DIAGRAMS.md) →
+<!-- /nav -->
+
 The must-know math behind the models in this repo, with short derivations. All formulas use GitHub math ($...$ inline, $$...$$ display). Code that checks several of these numerically lives in [concepts_code/](../concepts_code/README.md).
 
-> Source notes for §16–20: [Fundamentals of Deep Learning notes](./pdf_notes/fundamentals_of_dl/README.md).
+> **Where this fits:** the derivations behind the formulas in the [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md). §16–20 come from the [book notes](./pdf_notes/fundamentals_of_dl/README.md). Self-test: [Interview Part C (math questions)](./DL_INTERVIEW_QUESTIONS.md#part-c-math-coding-scenarios-and-recent-topics) · checklist: [Must-know concepts](./MUST_KNOW_CONCEPTS.md).
 
-> Related: [Concepts cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) · [Must-know concepts](./MUST_KNOW_CONCEPTS.md) · [Interview Part C (math questions)](./DL_INTERVIEW_QUESTIONS.md#part-c-math-coding-scenarios-and-recent-topics) · [Roadmap](../ROADMAP.md)
+## Notation used in this repo
+
+One convention throughout the math, the cheat sheet and the code. When a source (the book, a paper, PyTorch docs) differs, the doc says so.
+
+| Symbol | Meaning |
+|---|---|
+| $x,\ \mathbf x$ | scalar / vector input; $X$ is a batch (rows = samples) |
+| $\mathbf y,\ \hat{\mathbf y}$ or $\hat{\mathbf p}$ | target and prediction (probabilities when softmax or sigmoid is applied) |
+| $\boldsymbol\theta$ ($W,\mathbf b$) | all parameters (weights and biases) |
+| $L$ | loss for one batch; $E$ is the same idea in the book chapters (§16) |
+| $\mathbf g_t=\nabla_{\boldsymbol\theta}L$ | gradient at step $t$ |
+| $\eta$ | learning rate (the book writes $\varepsilon$; here $\eta$ everywhere, see §16) |
+| $\beta,\ \beta_1,\beta_2,\ \rho$ | decay rates of moving averages (momentum, Adam, RMSProp) |
+| $\epsilon$ | a *small constant* for numerical stability ($10^{-8}$ in Adam, $10^{-5}$ in BatchNorm); in §14 and §20 the same letter is also *noise* $\sim\mathcal N(0,I)$, always stated where used |
+| $\lambda$ | weight-decay / L2 strength (also an eigenvalue in §16 and §19; context decides) |
+| $p$ | dropout **drop** probability (PyTorch convention; the book's $p$ is the *keep* probability) and padding in §9 |
+| $n,k,s,p,d$ | conv input size, kernel, stride, padding, dilation (§9 only) |
+| $\odot$ | element-wise product |
+
+**Momentum convention.** PyTorch (and the cheat sheet §5, §7 below): $\mathbf v_t=\beta\mathbf v_{t-1}+\mathbf g_t,\ \boldsymbol\theta_t=\boldsymbol\theta_{t-1}-\eta\mathbf v_t$. The book (and cheat sheet §25): $\mathbf v\leftarrow m\mathbf v-\varepsilon\mathbf g,\ \boldsymbol\theta\leftarrow\boldsymbol\theta+\mathbf v$. Both give the same trajectory when the learning rate is constant (the PyTorch $\mathbf v$ equals $-\mathbf v_{\text{book}}/\eta$, with $m=\beta$); they differ only if you change $\eta$ mid-training.
 
 ## Contents
 
@@ -33,6 +56,8 @@ The must-know math behind the models in this repo, with short derivations. All f
 20. [Score functions, Langevin dynamics and denoising score matching](#20-score-functions-langevin-dynamics-and-denoising-score-matching)
 
 ---
+
+# Part 1: Core math (§1–15)
 
 ## 1. Vectors, matrices and shapes
 
@@ -189,7 +214,7 @@ $$n_{out}=\left\lfloor\frac{n+2p-d(k-1)-1}{s}\right\rfloor+1\quad\Big(=\left\lfl
 
 - "Same" padding for odd $k$, stride 1: $p=(k-1)/2$.
 - **Parameters** of `Conv2d(C_in, C_out, k)`: $C_{out}(C_{in}k^2+1)$.
-- **Multiply-adds** per output map: $C_{out}\,C_{in}\,k^2\,H_{out}W_{out}$.
+- **Multiply-adds** for the whole layer (one image): $C_{out}\,C_{in}\,k^2\,H_{out}W_{out}$.
 - **Receptive field** after layer $l$: $r_l=r_{l-1}+(k_l-1)\prod_{i<l}s_i$, with $r_0=1$.
 - Depthwise-separable conv cost relative to a standard conv: $\dfrac{1}{C_{out}}+\dfrac{1}{k^2}$.
 
@@ -291,7 +316,9 @@ Substituting back: $V(D^*,G)=-\log4+2\,\mathrm{JS}(p_{\text{data}}\,\Vert\,p_g)$
 
 ---
 
-# Part 2: added from *Fundamentals of Deep Learning* (Buduma, Buduma, Papa; O'Reilly, 2nd ed., 2022)
+# Part 2: From *Fundamentals of Deep Learning* (§16–20)
+
+Buduma, Buduma and Papa, O'Reilly, 2nd ed., 2022.
 
 Derivations and formulas adapted from chapters 1, 2, 6, 7, 8 and 10 of the book; chapter-by-chapter study notes are in [pdf_notes/fundamentals_of_dl/](./pdf_notes/fundamentals_of_dl/README.md).
 
@@ -299,15 +326,15 @@ Derivations and formulas adapted from chapters 1, 2, 6, 7, 8 and 10 of the book;
 
 **Hessian:** $H_{ij}=\dfrac{\partial^2E}{\partial\theta_i\partial\theta_j}$ (real and symmetric). The second derivative along a unit direction $\mathbf d$ is $\mathbf d^\top H\mathbf d$.
 
-**Second-order Taylor expansion** around $\theta$ after a gradient step of size $\epsilon$ ($\mathbf g=\nabla E$):
+**Second-order Taylor expansion** around $\theta$ after a gradient step of size $\eta$ ($\mathbf g=\nabla E$; the book calls this step size $\varepsilon$):
 
-$$E(\theta-\epsilon\mathbf g)\approx E(\theta)-\epsilon\,\mathbf g^\top\mathbf g+\tfrac12\,\epsilon^2\,\mathbf g^\top H\,\mathbf g.$$
+$$E(\theta-\eta\mathbf g)\approx E(\theta)-\eta\,\mathbf g^\top\mathbf g+\tfrac12\,\eta^2\,\mathbf g^\top H\,\mathbf g.$$
 
-Reading the three terms: current error, improvement from the slope, and a curvature correction. Minimizing over $\epsilon$ gives the locally optimal step
+Reading the three terms: current error, improvement from the slope, and a curvature correction. Minimizing over $\eta$ gives the locally optimal step
 
-$$\epsilon^*=\frac{\mathbf g^\top\mathbf g}{\mathbf g^\top H\mathbf g},$$
+$$\eta^*=\frac{\mathbf g^\top\mathbf g}{\mathbf g^\top H\mathbf g},$$
 
-so when $\mathbf g^\top H\mathbf g$ is large (high curvature along the gradient) a fixed learning rate overshoots. For $E=\tfrac12\theta^\top A\theta$ with eigenvalues $\lambda_{\min}\le\dots\le\lambda_{\max}$, gradient descent converges only if $\epsilon<2/\lambda_{\max}$ and its slowest direction contracts by $1-\epsilon\lambda_{\min}$ per step, so the number of steps scales with the **condition number** $\kappa=\lambda_{\max}/\lambda_{\min}$. Momentum improves this to roughly $\sqrt\kappa$ ([14_loss_landscape_and_momentum.py](../concepts_code/14_loss_landscape_and_momentum.py), part D).
+so when $\mathbf g^\top H\mathbf g$ is large (high curvature along the gradient) a fixed learning rate overshoots. For $E=\tfrac12\theta^\top A\theta$ with eigenvalues $\lambda_{\min}\le\dots\le\lambda_{\max}$, gradient descent converges only if $\eta<2/\lambda_{\max}$ and its slowest direction contracts by $1-\eta\lambda_{\min}$ per step, so the number of steps scales with the **condition number** $\kappa=\lambda_{\max}/\lambda_{\min}$. Momentum improves this to roughly $\sqrt\kappa$ ([14_loss_landscape_and_momentum.py](../concepts_code/14_loss_landscape_and_momentum.py), part D).
 
 **Critical points** ($\nabla E=0$) are classified by the Hessian's eigenvalues: all positive = local minimum, all negative = maximum, mixed signs = **saddle** (e.g. $x^2-y^2$ has eigenvalues $+2,-2$ at the origin). If, heuristically, each of the $d$ eigen-directions is equally likely to be positive or negative, a random critical point is a minimum with probability about $2^{-d}$ (the book gives the cruder one-third-per-axis argument, $3^{-d}$), so in high dimensions **saddles dominate local minima**.
 
@@ -369,3 +396,9 @@ $$\mathbb E_{x,x'}\Big\lVert s_\theta(x')+\frac{x'-x}{\sigma^2}\Big\rVert^2$$
 makes $s_\theta$ approximate the score of the **noisy** data distribution $p_\sigma(x')=\int p_\sigma(x'\mid x)p(x)dx$, with no need to know $\nabla\log p$. This is the same objective as a denoising autoencoder ($r(x')-x'\approx\sigma^2s(x')$), the bridge from DAEs to diffusion models.
 
 *Last updated: 2026-12-14*
+
+---
+
+<!-- footnav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) · Next: [Diagrams](./DL_DIAGRAMS.md) →
+<!-- /footnav -->
