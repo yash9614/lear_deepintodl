@@ -1,0 +1,41 @@
+# concepts_code: small runnable PyTorch demos
+
+Self-contained scripts for the deep learning concepts the course notebooks don't cover in code (or only mention). Each file:
+
+- runs on a laptop CPU in roughly 2 to 15 seconds,
+- uses synthetic data (no downloads, nothing written to the repo),
+- prints what it measured so you can see the concept, not just read about it,
+- is heavily commented and maps to a section of the [Concepts Cheat Sheet](../docs/DL_CONCEPTS_CHEATSHEET.md).
+
+## Setup
+
+~~~bash
+pip install -r requirements.txt     # torch + numpy (CPU build is enough)
+python 01_mlp_from_scratch_numpy.py
+~~~
+
+To install the CPU-only PyTorch wheel: `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+
+## Files
+
+| # | File | Concepts | What you should see |
+|---|---|---|---|
+| 01 | [01_mlp_from_scratch_numpy.py](01_mlp_from_scratch_numpy.py) | Perceptron vs MLP, manual backprop, gradient checking | Linear model stuck near 50% on XOR; analytic vs numeric gradients agree to about 1e-9; MLP reaches about 99% |
+| 02 | [02_weight_init_and_gradient_flow.py](02_weight_init_and_gradient_flow.py) | Xavier vs Kaiming init, vanishing/exploding gradients, gradient clipping | Per-layer gradient norms collapse with tiny weights or sigmoid; ReLU + Kaiming stays healthy; clipping rescales the norm to 1 |
+| 03 | [03_optimizers_and_lr_schedules.py](03_optimizers_and_lr_schedules.py) | SGD, Momentum, RMSprop, Adam, AdamW; StepLR, Cosine, warmup, OneCycle, ReduceLROnPlateau | Side-by-side validation accuracy and the learning-rate trace for each schedule |
+| 04 | [04_batchnorm_layernorm_dropout.py](04_batchnorm_layernorm_dropout.py) | BatchNorm vs LayerNorm (manual vs nn), running stats, train/eval behaviour, inverted dropout | Manual formulas match `nn` modules; an 8-layer MLP trains far better with normalization |
+| 05 | [05_cnn_shapes_and_resnet_block.py](05_cnn_shapes_and_resnet_block.py) | Conv output-size formula, parameter counts, receptive field, residual block, global average pooling | Formula matches `nn.Conv2d` for each setting; a tiny ResNet learns a synthetic image task |
+| 06 | [06_rnn_lstm_gru_pytorch.py](06_rnn_lstm_gru_pytorch.py) | `nn.RNN` / `nn.LSTM` / `nn.GRU`, forget-gate bias, gradient flow through time, packed sequences | Gradient reaching t=0 is about 1e-23 for an untrained RNN and GRU but about 1e-3 for the LSTM with forget-bias 1 |
+| 07 | [07_seq2seq_attention.py](07_seq2seq_attention.py) | Encoder-decoder, additive attention, teacher forcing, greedy decoding | About 98% exact-match on sequence reversal and a readable anti-diagonal attention map |
+| 08 | [08_transformer_from_scratch.py](08_transformer_from_scratch.py) | Scaled dot-product attention, causal mask, multi-head attention, sinusoidal PE, pre-norm encoder block | Our MHA equals `nn.MultiheadAttention` numerically; a tiny Transformer solves a first-vs-last-token task |
+| 09 | [09_autoencoder_and_vae.py](09_autoencoder_and_vae.py) | Autoencoder, denoising AE, VAE (reparameterization, KL, ELBO), AE anomaly detection | Denoising cuts MSE about 6x; VAE samples look like the data; anomalies get flagged |
+| 10 | [10_gan_1d.py](10_gan_1d.py) | GAN training loop, non-saturating loss, `detach()`, mode collapse check | Generated samples match the two real modes (about 50/50 split) |
+| 11 | [11_metrics_and_overfitting.py](11_metrics_and_overfitting.py) | Precision, recall, F1, ROC-AUC, PR-AUC from scratch; threshold tuning; `pos_weight`; EarlyStopping helper | "Always negative" gets 95% accuracy and 0 recall; learning curves show overfitting and early stopping restores the best epoch |
+| 12 | [12_word_embeddings_skipgram.py](12_word_embeddings_skipgram.py) | One-hot vs embeddings, skip-gram with negative sampling, cosine similarity | Animals cluster with animals and vehicles with vehicles |
+| 13 | [13_save_load_and_deploy_basics.py](13_save_load_and_deploy_basics.py) | state_dict, checkpoints for resuming, `map_location`, `inference_mode`, `torch.export`, seeds, a `predict()` handler | Exported model matches eager output; deployment checklist |
+
+Numbers vary a little between machines and PyTorch versions. All 13 scripts were run end to end on CPU with PyTorch 2.x before being committed.
+
+## Suggested order
+
+Follow the course phases: 01 → 02 → 03 → 04 (Phases 1-2), 05 (Phase 3), 06 → 12 → 07 → 08 (Phases 4-5), then 09, 10, 11 and 13 for generative models, evaluation and deployment.
