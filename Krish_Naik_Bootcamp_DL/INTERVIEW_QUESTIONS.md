@@ -5,6 +5,8 @@ Organized by topic. Each section includes **Interview Questions** and **Industri
 
 **See also**: [MOST_IMPORTANT_CONCEPTS.md](./MOST_IMPORTANT_CONCEPTS.md) for the highlighted must-master list and must-do notebooks.
 
+**Answers**: every question below is answered, with the same section and question numbers, in [docs/DL_INTERVIEW_QUESTIONS.md](../docs/DL_INTERVIEW_QUESTIONS.md) (Part A). Part B of that file adds 60 more questions with answers on topics not listed here.
+
 ---
 
 ## 1. Neural Networks & PyTorch Basics (CH7)
