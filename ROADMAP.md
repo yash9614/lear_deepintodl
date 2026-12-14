@@ -1,5 +1,9 @@
 # Deep Learning Roadmap
 
+<!-- nav -->
+**[← Back to README](./README.md)** · [Docs map](./docs/README.md) · Next: [Must-know concepts](./docs/MUST_KNOW_CONCEPTS.md) →
+<!-- /nav -->
+
 A phase-by-phase path from prerequisites to deploying models, built on the material in this repository. Every phase lists goals, must-know concepts, what to open in this repo, a checklist, a mini-project, and a suggested time.
 
 > **How to use it:** work top to bottom. In each phase, read the concepts, run the notebooks and scripts, tick the checklist, then build the mini-project before moving on. Budget about 1 to 2 hours a day, which gives roughly **14 to 18 weeks** for the full path. The shorter course-only version is [Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md).
@@ -109,7 +113,7 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 **Time:** 1 week. **Goal:** make training fast and stable.
 
-**Must-know concepts:** batch vs mini-batch vs stochastic GD, learning rate, momentum, RMSProp, Adam, AdamW, learning-rate schedules and warmup, weight initialization (Xavier, Kaiming), vanishing/exploding gradients, gradient clipping.
+**Must-know concepts:** batch vs minibatch vs stochastic GD, learning rate, momentum, RMSProp, Adam, AdamW, learning-rate schedules and warmup, weight initialization (Xavier, Kaiming), vanishing/exploding gradients, gradient clipping.
 
 **In this repo**
 - Notebooks: [Training_Algorithms_Solutions_Clean.ipynb](Model_Optimization_Training_Exercises/Training_Algorithms_Solutions_Clean.ipynb), [colab 04](colab_solutions/04_optimizers_fashionmnist_solved.ipynb), [colab 05](colab_solutions/05_optimizers_math_bonus_solved.ipynb)
@@ -318,3 +322,9 @@ Chapter-by-chapter notes on the book (Buduma, Buduma, Papa; O'Reilly, 2nd ed.) a
 Change ⬜ to ✅ as you finish each phase.
 
 *Last updated: 2026-12-14*
+
+---
+
+<!-- footnav -->
+**[← Back to README](./README.md)** · [Docs map](./docs/README.md) · Next: [Must-know concepts](./docs/MUST_KNOW_CONCEPTS.md) →
+<!-- /footnav -->

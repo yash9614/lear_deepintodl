@@ -1,5 +1,9 @@
 # 04. Training feed-forward networks
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 03](./03_neural_network.md) · Next: [Ch. 05](./05_pytorch.md) →
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 4. These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [Cheat sheet §3–6](../../DL_CONCEPTS_CHEATSHEET.md#3-loss-functions) · [DL_MATH §4–7](../../DL_MATH.md#4-loss-functions-mse-bce-cross-entropy) · [Diagrams 2, 3, 23](../../DL_DIAGRAMS.md#2-the-training-loop) · [Must-know #4–11, #17–21](../../MUST_KNOW_CONCEPTS.md#training-and-optimization-916)
@@ -33,3 +37,9 @@ $$\frac{\partial E}{\partial y_i}=\sum_j w_{ij}\,y_j(1-y_j)\frac{\partial E}{\pa
 - *"You tuned on the test set. What is wrong?"* The test score is now optimistic; the test set stopped being unseen.
 
 **Practice:** [Notebooks in NeuralNetworks_Training_Exercise/](../../../NeuralNetworks_Training_Exercise/) (note the fixed scaler bug), [01_mlp_from_scratch_numpy.py](../../../concepts_code/01_mlp_from_scratch_numpy.py), [04_batchnorm_layernorm_dropout.py](../../../concepts_code/04_batchnorm_layernorm_dropout.py).
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 03](./03_neural_network.md) · Next: [Ch. 05](./05_pytorch.md) →
+<!-- /footnav -->

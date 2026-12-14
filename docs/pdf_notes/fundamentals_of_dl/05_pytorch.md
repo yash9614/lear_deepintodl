@@ -1,5 +1,9 @@
 # 05. Implementing neural networks in PyTorch
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 04](./04_training_feedforward_networks.md) · Next: [Ch. 06](./06_beyond_gradient_descent.md) →
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 5. These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [Cheat sheet §1, §23](../../DL_CONCEPTS_CHEATSHEET.md#23-saving-loading-and-deployment-basics) · [Interview Part D (PyTorch)](../../DL_INTERVIEW_QUESTIONS.md#d1-fundamentals-and-pytorch-practice) · notebooks: `PyTorch_Exercise/`, `NeuralNetworks_PyTorch_Exercise/`
@@ -28,3 +32,9 @@
 - Mismatch of dtype (float32 vs int64 labels) and device (CPU vs GPU) are the two most common runtime errors.
 
 **Practice:** [13_save_load_and_deploy_basics.py](../../../concepts_code/13_save_load_and_deploy_basics.py); the interpolation experiment in [14_loss_landscape_and_momentum.py](../../../concepts_code/14_loss_landscape_and_momentum.py) uses `state_dict` editing exactly as the book does.
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 04](./04_training_feedforward_networks.md) · Next: [Ch. 06](./06_beyond_gradient_descent.md) →
+<!-- /footnav -->

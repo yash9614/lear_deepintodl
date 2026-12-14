@@ -1,5 +1,9 @@
 # 06. Beyond gradient descent
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 05](./05_pytorch.md) · Next: [Ch. 07](./07_convolutional_neural_networks.md) →
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 6. These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [Cheat sheet §5, §25](../../DL_CONCEPTS_CHEATSHEET.md#25-the-optimization-landscape-saddles-conditioning-and-optimizers) · [DL_MATH §7, §16](../../DL_MATH.md#16-curvature-the-hessian-and-why-plain-gradient-descent-struggles) · [Diagrams 24, 35](../../DL_DIAGRAMS.md#35-why-training-is-hard-and-what-fixes-it) · [Must-know #12, #43–45](../../MUST_KNOW_CONCEPTS.md#book-derived-extras-4150) · code: [03](../../../concepts_code/03_optimizers_and_lr_schedules.py), [14](../../../concepts_code/14_loss_landscape_and_momentum.py)
@@ -62,3 +66,9 @@ There is **no consensus** on which optimizer is best; popular choices are miniba
 - *"Why does Adam need bias correction?"* Zero-initialized moment estimates are biased toward 0 early on.
 
 See the generated [Interview Part D questions](../../DL_INTERVIEW_QUESTIONS.md#d2-optimization-landscape).
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 05](./05_pytorch.md) · Next: [Ch. 07](./07_convolutional_neural_networks.md) →
+<!-- /footnav -->

@@ -1,5 +1,9 @@
 # 07. Convolutional neural networks
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 06](./06_beyond_gradient_descent.md) · Next: [Ch. 08](./08_embeddings_and_representation_learning.md) →
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 7. These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [Cheat sheet §8, §17–18](../../DL_CONCEPTS_CHEATSHEET.md#8-convolutional-networks-and-transfer-learning) · [DL_MATH §8–9, §18](../../DL_MATH.md#18-gram-matrices-and-neural-style-transfer) · [Diagrams 7, 8, 17, 26, 36](../../DL_DIAGRAMS.md#36-neural-style-transfer-gram-matrix-losses) · [Must-know #16, #23–26](../../MUST_KNOW_CONCEPTS.md#architectures-2332) · notebooks: `CNN_Exercise/`
@@ -43,3 +47,9 @@ content loss $\sum_{ij}(P_{ij}^{(l)}-X_{ij}^{(l)})^2$ on a deep layer; style los
 - *"BatchNorm vs GroupNorm vs LayerNorm?"* Axis of normalization and dependence on batch size.
 - *"Why do skip connections help if they are 'just' an addition?"* Easier optimization: identity is the default, gradients flow through the shortcut.
 - *"What does the Gram matrix capture?"* Which features co-occur, discarding where they occur: texture/style.
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 06](./06_beyond_gradient_descent.md) · Next: [Ch. 08](./08_embeddings_and_representation_learning.md) →
+<!-- /footnav -->

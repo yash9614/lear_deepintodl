@@ -1,5 +1,9 @@
 # 08. Embeddings and representation learning
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 07](./07_convolutional_neural_networks.md) · Next: [Ch. 09](./09_models_for_sequence_analysis.md) →
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 8. These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [Cheat sheet §19, §22](../../DL_CONCEPTS_CHEATSHEET.md#19-autoencoders-and-vaes) · [DL_MATH §19](../../DL_MATH.md#19-eigenvectors-pca-and-the-svd) (PCA via eigenvectors) · [Diagrams 18, 37, 38](../../DL_DIAGRAMS.md#37-pca-vs-autoencoder-vs-denoising-and-sparse-autoencoders) · [Must-know #27, #33](../../MUST_KNOW_CONCEPTS.md#modern-practice-and-deployment-3340) · code: [09](../../../concepts_code/09_autoencoder_and_vae.py), [12](../../../concepts_code/12_word_embeddings_skipgram.py)
@@ -36,3 +40,9 @@ For words, one-hot vectors are orthogonal and say nothing about meaning, but a w
 - *"Why can an over-complete autoencoder learn nothing useful?"* It can copy; denoising or sparsity prevents the identity solution.
 - *"Why negative sampling?"* Avoids normalizing over $V$ words; cost depends on the number of negatives instead of $V$.
 - *"One-hot vs embedding?"* Orthogonal and huge vs dense with similarity structure.
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 07](./07_convolutional_neural_networks.md) · Next: [Ch. 09](./09_models_for_sequence_analysis.md) →
+<!-- /footnav -->

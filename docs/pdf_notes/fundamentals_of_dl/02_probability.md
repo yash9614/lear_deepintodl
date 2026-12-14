@@ -1,5 +1,9 @@
 # 02. Probability, entropy and KL divergence
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 01](./01_linear_algebra.md) · Next: [Ch. 03](./03_neural_network.md) →
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 2. These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [DL_MATH §4, §14, §17](../../DL_MATH.md#17-information-theory-and-bayes-in-one-page) · [Cheat sheet §28](../../DL_CONCEPTS_CHEATSHEET.md#28-linear-algebra-probability-and-information-refresher) · [Must-know #42](../../MUST_KNOW_CONCEPTS.md#book-derived-extras-4150)
@@ -27,3 +31,9 @@ A fair die has $H=\log_2 6\approx2.585$ bits. A die that shows six 90% of the ti
 - *"Is KL a distance?"* No: asymmetric and no triangle inequality. Forward vs reverse KL behave differently (mean-seeking vs mode-seeking).
 
 **Practice:** [11_metrics_and_overfitting.py](../../../concepts_code/11_metrics_and_overfitting.py), [09_autoencoder_and_vae.py](../../../concepts_code/09_autoencoder_and_vae.py) (KL term).
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 01](./01_linear_algebra.md) · Next: [Ch. 03](./03_neural_network.md) →
+<!-- /footnav -->

@@ -1,5 +1,9 @@
 # 11. Methods in interpretability
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 10](./10_generative_models.md)
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 11 (the supplied PDF ends partway through this chapter). These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [Cheat sheet §26](../../DL_CONCEPTS_CHEATSHEET.md#26-interpretability-methods) · [Diagram 41](../../DL_DIAGRAMS.md#41-choosing-an-interpretability-method) · [Must-know #49](../../MUST_KNOW_CONCEPTS.md#book-derived-extras-4150) · existing note: [GENERATIVE_AND_INTERPRETABILITY.md](../../../Krish_Naik_Bootcamp_DL/GENERATIVE_AND_INTERPRETABILITY.md) · code: [15](../../../concepts_code/15_interpretability_permutation_and_pdp.py)
@@ -36,3 +40,9 @@ LIME (local linear surrogate around one prediction) and SHAP (Shapley-value attr
 - *"Is a decision tree always interpretable?"* A shallow one is; a 40-level tree or a 500-tree forest is only *inspectable*.
 
 **Practice:** [15_interpretability_permutation_and_pdp.py](../../../concepts_code/15_interpretability_permutation_and_pdp.py) reproduces the correlated-sensor pitfall.
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 10](./10_generative_models.md)
+<!-- /footnav -->

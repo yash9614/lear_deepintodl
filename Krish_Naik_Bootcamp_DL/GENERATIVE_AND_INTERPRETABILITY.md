@@ -91,3 +91,4 @@ Neural networks are often called “opaque” because the composition of learned
 | `GENERATIVE_AND_INTERPRETABILITY.md` | GANs, VAEs, score-based, interpretability |
 | `TRANSFORMERS_IN_DEPTH.md` | Attention math and modern variants |
 
+**See also (added 2026-12-14):** [chapter 10 notes (generative models)](../docs/pdf_notes/fundamentals_of_dl/10_generative_models.md) · [chapter 11 notes (interpretability)](../docs/pdf_notes/fundamentals_of_dl/11_interpretability.md) · demos [09_autoencoder_and_vae.py](../concepts_code/09_autoencoder_and_vae.py), [10_gan_1d.py](../concepts_code/10_gan_1d.py), [15](../concepts_code/15_interpretability_permutation_and_pdp.py), [16](../concepts_code/16_score_matching_and_langevin.py) · diagrams [18](../docs/DL_DIAGRAMS.md#18-variational-autoencoder), [19](../docs/DL_DIAGRAMS.md#19-gan-training-step), [40](../docs/DL_DIAGRAMS.md#40-three-families-of-generative-models), [41](../docs/DL_DIAGRAMS.md#41-choosing-an-interpretability-method).

@@ -1,5 +1,9 @@
 # Deep Learning Interview Questions: Answers
 
+<!-- nav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Diagrams](./DL_DIAGRAMS.md) · Next: [Resources](./RESOURCES.md) →
+<!-- /nav -->
+
 This file has four parts:
 
 - **Part A** answers every question in [Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md](../Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md). That file lists 73 questions across 9 sections, and none of them had written answers. Numbering matches the original file, so you can study the two side by side.
@@ -46,13 +50,13 @@ BCE is the negative log-likelihood of a Bernoulli output, so it matches the prob
 `nn.Module` is the base class for layers and models. It registers sub-modules and parameters (so `model.parameters()`, `.to(device)`, `state_dict()`, `train()/eval()` work recursively). You define the computation in `forward(x)` and call `model(x)`, which runs `__call__` (hooks plus `forward`). Autograd records the operations, so you never write the backward pass.
 
 **3. Dataset vs DataLoader?**
-A `Dataset` says how to get one sample: `__len__` and `__getitem__(i)`. A `DataLoader` wraps it to produce mini-batches, with shuffling, collation, parallel workers (`num_workers`), pinned memory and sampling.
+A `Dataset` says how to get one sample: `__len__` and `__getitem__(i)`. A `DataLoader` wraps it to produce minibatches, with shuffling, collation, parallel workers (`num_workers`), pinned memory and sampling.
 
 **4. Categorical vs Binary Cross Entropy?**
 BCE handles one output per label with a sigmoid (binary or multi-label). Categorical CE handles one label out of $K$ mutually exclusive classes with a softmax: $-\log \hat p_{\text{true class}}$. In PyTorch: `BCEWithLogitsLoss` takes one logit per label and float targets; `CrossEntropyLoss` takes $K$ logits and an integer class index.
 
 **5. Why shuffle every epoch?**
-So mini-batches are not correlated with file order (e.g. all of one class together), which would bias gradients and make training oscillate. Fresh shuffles give each epoch different batch compositions, so the stochastic gradient is closer to an unbiased estimate. Don't shuffle the validation or test loaders; it is unnecessary.
+So minibatches are not correlated with file order (e.g. all of one class together), which would bias gradients and make training oscillate. Fresh shuffles give each epoch different batch compositions, so the stochastic gradient is closer to an unbiased estimate. Don't shuffle the validation or test loaders; it is unnecessary.
 
 **6. Implement 128 → 64 → 64 → 1 with `nn.Sequential`.**
 ```python
@@ -88,7 +92,7 @@ Parameters that rarely get gradient (e.g. embeddings of rare words) have a small
 Adam with weight decay applied directly to the weights ($\theta \leftarrow \theta - \eta\lambda\theta$), decoupled from the gradient. In plain Adam, an L2 term is added to the gradient and then divided by the adaptive denominator, so parameters with large gradients get less regularization than intended. AdamW regularizes uniformly and gives better generalization, which is why BERT/GPT recipes use it.
 
 **7. Batch vs Mini-batch vs Stochastic GD?**
-Batch GD uses the whole dataset per step: exact gradient, slow, memory heavy. SGD uses one sample: very noisy, cheap steps. Mini-batch (typically 32 to 512) is the practical middle: vectorized on GPUs, with noise that helps escape sharp minima.
+Batch GD uses the whole dataset per step: exact gradient, slow, memory heavy. SGD uses one sample: very noisy, cheap steps. Minibatch (typically 32 to 512) is the practical middle: vectorized on GPUs, with noise that helps escape sharp minima.
 
 **8. Challenges for plain gradient descent in deep networks?**
 Flat regions and saddle points (tiny gradients), ill-conditioning (steep in some directions, flat in others, so one learning rate both oscillates and crawls), vanishing/exploding gradients through depth, and noisy gradient estimates. Momentum, adaptive methods, normalization, residual connections and good initialization address these.
@@ -105,7 +109,7 @@ During training it zeros each activation with probability $p$, so units can't re
 L2 adds $\lambda\sum w^2$: shrinks all weights smoothly toward 0. L1 adds $\lambda\sum|w|$: its constant-size gradient pushes small weights exactly to 0, giving sparse models. Prefer L1 when you want feature selection or a compact model; L2 is the default for neural nets.
 
 **3. What is BatchNorm and how does it help?**
-It normalizes each feature over the mini-batch to zero mean and unit variance, then applies a learned scale $\gamma$ and shift $\beta$. It keeps activation scales stable, permits higher learning rates, reduces sensitivity to initialization, and adds slight regularizing noise. At inference it uses running averages of the statistics.
+It normalizes each feature over the minibatch to zero mean and unit variance, then applies a learned scale $\gamma$ and shift $\beta$. It keeps activation scales stable, permits higher learning rates, reduces sensitivity to initialization, and adds slight regularizing noise. At inference it uses running averages of the statistics.
 
 **4. Early stopping and patience?**
 Monitor validation loss each epoch, keep the best weights, and stop if it hasn't improved for `patience` epochs (e.g. 5–10). Patience tolerates noisy plateaus. Always restore the best checkpoint, not the last one.
@@ -283,7 +287,7 @@ Exploit: take the action currently believed best. Explore: try other actions to 
 A Markov Decision Process $(S, A, P, R, \gamma)$: states, actions, transition probabilities $P(s'\mid s,a)$, rewards, and discount factor. Markov means the next state depends only on the current state and action. The goal is a policy maximizing expected discounted return.
 
 **7. What does experience replay solve in DQN?**
-Consecutive transitions are highly correlated, which destabilizes gradient training. Storing transitions in a buffer and sampling random mini-batches breaks the correlation and reuses each experience many times. DQN also uses a target network for stability.
+Consecutive transitions are highly correlated, which destabilizes gradient training. Storing transitions in a buffer and sampling random minibatches breaks the correlation and reuses each experience many times. DQN also uses a target network for stability.
 
 **8. Saliency mapping?**
 Compute the gradient of the class score with respect to the input pixels; large magnitudes show which pixels most affect the prediction. It helps check whether the model looks at the object or at spurious cues (watermarks, background). Variants: SmoothGrad, Integrated Gradients, Grad-CAM.
@@ -818,3 +822,9 @@ Permutation importance: if two features are strongly correlated (two nearby temp
 | **Total** | | **203** |
 
 *Last updated: 2026-12-14*
+
+---
+
+<!-- footnav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Diagrams](./DL_DIAGRAMS.md) · Next: [Resources](./RESOURCES.md) →
+<!-- /footnav -->

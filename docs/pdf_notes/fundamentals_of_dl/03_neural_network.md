@@ -1,5 +1,9 @@
 # 03. The neural network: neurons, layers, activations
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 02](./02_probability.md) · Next: [Ch. 04](./04_training_feedforward_networks.md) →
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 3. These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [Cheat sheet §1–2](../../DL_CONCEPTS_CHEATSHEET.md#1-neuron-layer-network) · [DL_MATH §1–2](../../DL_MATH.md#1-vectors-matrices-and-shapes) · [Must-know #1–3](../../MUST_KNOW_CONCEPTS.md#foundations-18) · notebooks: `NeuralNetworks_PyTorch_Exercise/`
@@ -27,3 +31,9 @@
 - *"What is the universal approximation idea?"* One hidden layer with enough units can approximate any continuous function on a compact set, but says nothing about how hard it is to *train* or how many units are needed.
 
 **Practice:** [01_mlp_from_scratch_numpy.py](../../../concepts_code/01_mlp_from_scratch_numpy.py).
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 02](./02_probability.md) · Next: [Ch. 04](./04_training_feedforward_networks.md) →
+<!-- /footnav -->

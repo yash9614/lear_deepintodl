@@ -64,3 +64,5 @@ These are useful when reading papers on optimization or representation learning.
 Use alongside `FUNDAMENTALS_DL_SUMMARY.md` and `MOST_IMPORTANT_CONCEPTS.md`.
 
 Last updated: 2026-11-30
+
+**See also (added 2026-12-14):** derivations in [../docs/DL_MATH.md](../docs/DL_MATH.md), chapter notes in [../docs/pdf_notes/fundamentals_of_dl/](../docs/pdf_notes/fundamentals_of_dl/README.md) (chapters 1-5), runnable demos in [../concepts_code/](../concepts_code/README.md).

@@ -266,3 +266,5 @@ Suggested starting projects:
 - Build 1–2 projects from MUST_DO_PROJECTS.md for your portfolio.
 
 Last updated: 2026-11-30
+
+**See also (added 2026-12-14):** the longer 11-phase version with checklists and mini-projects is [../ROADMAP.md](../ROADMAP.md); the roadmap diagram is [diagram 1](../docs/DL_DIAGRAMS.md#1-learning-roadmap).
