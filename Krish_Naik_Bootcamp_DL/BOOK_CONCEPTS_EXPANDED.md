@@ -103,3 +103,5 @@ Use together with:
 - Exercise solution notebooks
 
 Last updated: 2026-11-30
+
+**See also (added 2026-12-14):** chapter-by-chapter notes on this book with math, diagrams, interview questions and runnable code: [docs/pdf_notes/fundamentals_of_dl/](../docs/pdf_notes/fundamentals_of_dl/README.md)
