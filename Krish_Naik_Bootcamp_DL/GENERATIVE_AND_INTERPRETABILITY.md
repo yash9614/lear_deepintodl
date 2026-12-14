@@ -7,8 +7,8 @@ Covers generative modeling (GANs, VAEs, score-based) and interpretability method
 
 ## 1. Discriminative vs Generative Models
 
-- **Discriminative**: Learn \( p(y|x) \) — map input to label (classification, regression). Easier; only needs to separate classes.
-- **Generative**: Learn \( p(x) \) or \( p(x,z) \) — model the full data distribution. Harder; can generate new samples and implicitly learn latent factors (digit identity, style, thickness, etc. in MNIST).
+- **Discriminative**: Learn $p(y|x)$ — map input to label (classification, regression). Easier; only needs to separate classes.
+- **Generative**: Learn $p(x)$ or $p(x,z)$ — model the full data distribution. Harder; can generate new samples and implicitly learn latent factors (digit identity, style, thickness, etc. in MNIST).
 
 Generative modeling is a harder problem but enables sampling, data augmentation, and representation learning.
 
@@ -18,7 +18,7 @@ Generative modeling is a harder problem but enables sampling, data augmentation,
 
 Introduced by Goodfellow et al. (2014).
 
-- **Generator**: Maps noise \( z \sim p(z) \) (e.g., Gaussian) → fake sample \( G(z) \).
+- **Generator**: Maps noise $z \sim p(z)$ (e.g., Gaussian) → fake sample $G(z)$.
 - **Discriminator**: Classifies real vs. fake samples.
 - **Training**: Minimax game — generator tries to fool discriminator; discriminator tries to distinguish real from fake.
 - As generator improves, discriminator’s job becomes harder → equilibrium when generator produces realistic samples.
@@ -32,12 +32,12 @@ Introduced by Goodfellow et al. (2014).
 
 Introduced by Kingma & Welling (2014). More probabilistic than GANs.
 
-- Assumes latent variables \( z \) generate observed data \( x \): \( p(x,z) = p(x|z)p(z) \).
-- **Prior** \( p(z) \): usually standard Gaussian.
-- **Encoder** approximates posterior \( q_\phi(z|x) \).
-- **Decoder** models \( p_\theta(x|z) \).
-- Training maximizes Evidence Lower Bound (ELBO): reconstruction term + KL divergence regularizer that keeps \( q(z|x) \) close to the prior.
-- Enables both generation (sample \( z \), decode) and structured latent representations.
+- Assumes latent variables $z$ generate observed data $x$: $p(x,z) = p(x|z)p(z)$.
+- **Prior** $p(z)$: usually standard Gaussian.
+- **Encoder** approximates posterior $q_\phi(z|x)$.
+- **Decoder** models $p_\theta(x|z)$.
+- Training maximizes Evidence Lower Bound (ELBO): reconstruction term + KL divergence regularizer that keeps $q(z|x)$ close to the prior.
+- Enables both generation (sample $z$, decode) and structured latent representations.
 
 **Key difference from standard autoencoder**: Probabilistic latent space with explicit prior → smoother interpolation and better generation.
 
@@ -45,7 +45,7 @@ Introduced by Kingma & Welling (2014). More probabilistic than GANs.
 
 ## 4. Score-Based Generative Models
 
-- Learn the **score** \( \nabla_x \log p(x) \) (gradient of log-density).
+- Learn the **score** $\nabla_x \log p(x)$ (gradient of log-density).
 - Generation via Langevin dynamics or reverse diffusion processes.
 - Related to denoising score matching.
 - Foundation for modern diffusion models (iteratively denoise from pure noise).
@@ -74,7 +74,7 @@ Neural networks are often called “opaque” because the composition of learned
 ## 6. Transition to Self-Attention & Transformers
 
 - Early attention (Bahdanau et al., 2015): feed-forward network computes alignment scores between encoder states and current decoder state.
-- **Scaled dot-product attention**: Simpler and more efficient — alignment via dot products, scaled by \( \sqrt{d_k} \), then softmax.
+- **Scaled dot-product attention**: Simpler and more efficient — alignment via dot products, scaled by $\sqrt{d_k}$, then softmax.
 - Self-attention allows every token to attend to every other token in parallel.
 - Transformers largely replaced LSTMs for sequence tasks due to parallelization and better long-range dependency modeling.
 

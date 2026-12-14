@@ -18,7 +18,7 @@ Focus: practical insights, optimizer details, CNNs, representations, and sequenc
 ### Momentum
 - Accumulates velocity in consistent directions.
 - Helps traverse flat regions and damp oscillations.
-- Update: \( v \leftarrow \beta v - \eta \nabla L \), then \( \theta \leftarrow \theta + v \).
+- Update: $v \leftarrow \beta v - \eta \nabla L$, then $\theta \leftarrow \theta + v$.
 
 ### AdaGrad
 - Accumulates historical squared gradients per parameter.

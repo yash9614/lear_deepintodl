@@ -20,30 +20,30 @@ Key paper: *Attention Is All You Need* (Vaswani et al., 2017).
 
 ## 2. Scaled Dot-Product Attention
 
-Given queries \(Q\), keys \(K\), and values \(V\) (all matrices of shape sequence_length × \(d_k\)):
+Given queries $Q$, keys $K$, and values $V$ (all matrices of shape sequence_length × $d_k$):
 
-\[
+$$
 \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right) V
-\]
+$$
 
-- \(QK^T\): similarity scores between every query and every key.
-- Divide by \(\sqrt{d_k}\): prevents large dot products from pushing softmax into regions with tiny gradients.
+- $QK^T$: similarity scores between every query and every key.
+- Divide by $\sqrt{d_k}$: prevents large dot products from pushing softmax into regions with tiny gradients.
 - Softmax: turns scores into a probability distribution over the sequence.
-- Multiply by \(V\): weighted sum of values → contextualized representation.
+- Multiply by $V$: weighted sum of values → contextualized representation.
 
-**Self-attention**: \(Q\), \(K\), and \(V\) all come from the same input sequence (via learned linear projections).
+**Self-attention**: $Q$, $K$, and $V$ all come from the same input sequence (via learned linear projections).
 
 ---
 
 ## 3. Multi-Head Attention
 
-Instead of one attention function, run \(h\) heads in parallel with different learned projections, then concatenate and project again:
+Instead of one attention function, run $h$ heads in parallel with different learned projections, then concatenate and project again:
 
-\[
+$$
 \text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h) W^O
-\]
+$$
 
-where \(\text{head}_i = \text{Attention}(QW_i^Q, KW_i^K, VW_i^V)\).
+where $\text{head}_i = \text{Attention}(QW_i^Q, KW_i^K, VW_i^V)$.
 
 **Why multi-head?** Different heads can focus on different relationships (syntax, coreference, long-range, etc.).
 
@@ -55,10 +55,10 @@ Attention is permutation-invariant by itself. To inject order, we add **position
 
 Original paper used fixed sinusoidal encodings:
 
-\[
+$$
 PE_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d_{model}}}\right), \quad
 PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)
-\]
+$$
 
 Modern models often use **learned positional embeddings** or relative positional encodings.
 
@@ -114,7 +114,7 @@ loss_fn = nn.CrossEntropyLoss()
 ```
 
 **Best practices**:
-- Learning rate: \(1 \times 10^{-5}\) to \(5 \times 10^{-5}\).
+- Learning rate: $1 \times 10^{-5}$ to $5 \times 10^{-5}$.
 - Use `AdamW` (decoupled weight decay).
 - Gradient clipping is often helpful.
 - Warmup + linear decay learning rate schedule.
@@ -134,7 +134,7 @@ loss_fn = nn.CrossEntropyLoss()
 
 ## 9. Interview-Level Insights
 
-- **Why does attention scale as \(O(n^2)\)?** Because every token attends to every other token. This is the main practical limitation for very long sequences.
+- **Why does attention scale as $O(n^2)$?** Because every token attends to every other token. This is the main practical limitation for very long sequences.
 - **Why LayerNorm instead of BatchNorm in Transformers?** BatchNorm depends on batch statistics; LayerNorm normalizes across the feature dimension and works better with variable sequence lengths and small batches.
 - **Causal vs Bidirectional**: GPT-style models cannot see future tokens during training (causal mask). BERT can see the whole sequence (masked language modeling).
 - **Why residual connections?** They allow gradients to flow more easily through deep stacks of layers.
