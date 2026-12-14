@@ -20,6 +20,12 @@ All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders native
 14. [BERT fine-tuning pipeline](#14-bert-fine-tuning-pipeline)
 15. [Tabular ANN deployment flow](#15-tabular-ann-deployment-flow)
 16. [Repository map](#16-repository-map)
+17. [Residual block (ResNet BasicBlock)](#17-residual-block-resnet-basicblock)
+18. [Variational Autoencoder](#18-variational-autoencoder)
+19. [GAN training step](#19-gan-training-step)
+20. [Causal (decoder) self-attention mask](#20-causal-decoder-self-attention-mask)
+21. [Early stopping and checkpointing](#21-early-stopping-and-checkpointing)
+22. [Choosing a normalization layer](#22-choosing-a-normalization-layer)
 
 ---
 
@@ -304,6 +310,115 @@ flowchart TD
     ROOT --> SS["SelfStudy_IndustryCV_VisualSort/: transfer-learning study"]
     ROOT --> PDF["DL_Takeaways_CH7 to CH13 PDFs"]
     ROOT --> EXTRA["gpt2_next_word_prediction.ipynb, Download files/, cmqs of ld/"]
+    ROOT --> CC["concepts_code/: 13 runnable PyTorch concept demos"]
 ```
 
-*Last updated: 2026-12-14*
+
+---
+
+# Part 2: Diagrams for the concepts_code demos
+
+## 17. Residual block (ResNet BasicBlock)
+
+From [05_cnn_shapes_and_resnet_block.py](../concepts_code/05_cnn_shapes_and_resnet_block.py).
+
+```mermaid
+flowchart TD
+    X["Input x"] --> C1["Conv 3x3, stride s"]
+    C1 --> B1["BatchNorm"] --> R1["ReLU"]
+    R1 --> C2["Conv 3x3"] --> B2["BatchNorm"]
+    X --> SC{"Shape changes?"}
+    SC -- no --> ID["Identity"]
+    SC -- yes --> PR["1x1 conv + BatchNorm projection"]
+    B2 --> ADD["Add: F(x) + shortcut(x)"]
+    ID --> ADD
+    PR --> ADD
+    ADD --> R2["ReLU"] --> Y["Output"]
+```
+
+## 18. Variational Autoencoder
+
+From [09_autoencoder_and_vae.py](../concepts_code/09_autoencoder_and_vae.py).
+
+```mermaid
+flowchart LR
+    X["Input x"] --> ENC["Encoder"]
+    ENC --> MU["mu"]
+    ENC --> LV["log sigma^2"]
+    EPS["eps ~ N(0, I)"] --> Z["z = mu + sigma * eps (reparameterization)"]
+    MU --> Z
+    LV --> Z
+    Z --> DEC["Decoder"] --> XH["Reconstruction x_hat"]
+    XH --> RL["Reconstruction loss"]
+    MU --> KL["KL to N(0, I)"]
+    LV --> KL
+    RL --> L["Loss = recon + KL (negative ELBO)"]
+    KL --> L
+```
+
+## 19. GAN training step
+
+From [10_gan_1d.py](../concepts_code/10_gan_1d.py).
+
+```mermaid
+sequenceDiagram
+    participant Z as Noise z
+    participant G as Generator
+    participant D as Discriminator
+    participant R as Real data
+    Note over G,D: Step 1: update D, with G frozen via detach()
+    Z->>G: sample z
+    G->>D: fake = G(z).detach(), label 0
+    R->>D: real x, label 1
+    D->>D: BCE loss, backward, opt_D.step()
+    Note over G,D: Step 2: update G
+    Z->>G: new z
+    G->>D: G(z), labelled 1 (non-saturating loss)
+    D->>G: gradients flow back through D into G
+    G->>G: opt_G.step()
+```
+
+## 20. Causal (decoder) self-attention mask
+
+From [08_transformer_from_scratch.py](../concepts_code/08_transformer_from_scratch.py). Each token may attend only to itself and earlier tokens, so a decoder cannot peek at the answer during training.
+
+```mermaid
+flowchart LR
+    T1["token 1"] --> A1["attends to: 1"]
+    T2["token 2"] --> A2["attends to: 1, 2"]
+    T3["token 3"] --> A3["attends to: 1, 2, 3"]
+    T4["token 4"] --> A4["attends to: 1, 2, 3, 4"]
+    A4 --> P["predict token 5"]
+```
+
+## 21. Early stopping and checkpointing
+
+From [11_metrics_and_overfitting.py](../concepts_code/11_metrics_and_overfitting.py) and [13_save_load_and_deploy_basics.py](../concepts_code/13_save_load_and_deploy_basics.py).
+
+```mermaid
+flowchart TD
+    E["End of epoch"] --> V["Compute validation loss"]
+    V --> Q{"Better than best by min_delta?"}
+    Q -- yes --> S["best = val loss; save state_dict; bad_epochs = 0"]
+    Q -- no --> C["bad_epochs + 1"]
+    C --> P{"bad_epochs >= patience?"}
+    P -- no --> N["Next epoch"]
+    S --> N
+    P -- yes --> RB["Stop and restore best weights"]
+    RB --> EX["Export: state_dict + preprocessing + threshold"]
+```
+
+## 22. Choosing a normalization layer
+
+From [04_batchnorm_layernorm_dropout.py](../concepts_code/04_batchnorm_layernorm_dropout.py).
+
+```mermaid
+flowchart TD
+    Q["Which normalization?"] --> M{"Model type"}
+    M -- "CNN, batch size 16+" --> BN["BatchNorm2d"]
+    M -- "CNN, tiny batches" --> GN["GroupNorm"]
+    M -- "Transformer or RNN" --> LN["LayerNorm (pre-norm)"]
+    BN --> R["Remember model.eval() at inference"]
+```
+
+*Part 2 added: 2026-12-14*

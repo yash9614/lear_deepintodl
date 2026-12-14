@@ -1,0 +1,509 @@
+# Deep Learning Interview Questions: Answers
+
+This file has two parts:
+
+- **Part A** answers every question in [Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md](../Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md). That file lists 73 questions across 9 sections, and none of them had written answers. Numbering matches the original file, so you can study the two side by side.
+- **Part B** adds 60 new questions with answers for topics the original list didn't cover (initialization, LR schedules, normalization, architectures, generative models, metrics, deployment, debugging). They are grouped by topic and ordered basic → advanced.
+
+Answers are short on purpose: say them out loud in about 30 to 60 seconds, then go deeper if the interviewer asks. Code to back many answers is in [concepts_code/](../concepts_code/README.md).
+
+## Contents
+
+- [Part A: answers to the existing question bank](#part-a-answers-to-the-existing-question-bank)
+  - [A1. Neural Networks and PyTorch Basics](#a1-neural-networks-and-pytorch-basics-ch7)
+  - [A2. Optimizers](#a2-optimizers-ch8)
+  - [A3. Regularization](#a3-regularization-ch9)
+  - [A4. Hyperparameter Tuning](#a4-hyperparameter-tuning-ch10)
+  - [A5. CNNs](#a5-convolutional-neural-networks-ch11)
+  - [A6. Sequence Models](#a6-sequence-models-rnn-lstm-gru-ch12)
+  - [A7. Transformers and Attention](#a7-transformers-and-attention-ch13)
+  - [A8. Broader ML](#a8-broader-ml-concepts)
+  - [A9. Fundamentals of Deep Learning extras](#a9-additional-concepts-from-fundamentals-of-deep-learning)
+- [Part B: new questions for the gaps](#part-b-new-questions-for-the-gaps)
+
+---
+
+# Part A: answers to the existing question bank
+
+## A1. Neural Networks and PyTorch Basics (CH7)
+
+**1. Why is Binary Cross Entropy preferred over MSE for binary classification?**
+BCE is the negative log-likelihood of a Bernoulli output, so it matches the probabilistic model. With a sigmoid output, BCE's gradient with respect to the logit is simply $\hat y - y$, which stays large when the model is confidently wrong. MSE through a sigmoid multiplies by $\sigma'(z)$, which is close to 0 when saturated, so learning stalls exactly when the error is largest. MSE on probabilities is also non-convex in the weights for logistic models.
+
+**2. What is the role of `nn.Module` and how does `forward` work?**
+`nn.Module` is the base class for layers and models. It registers sub-modules and parameters (so `model.parameters()`, `.to(device)`, `state_dict()`, `train()/eval()` work recursively). You define the computation in `forward(x)` and call `model(x)`, which runs `__call__` (hooks plus `forward`). Autograd records the operations, so you never write the backward pass.
+
+**3. Dataset vs DataLoader?**
+A `Dataset` says how to get one sample: `__len__` and `__getitem__(i)`. A `DataLoader` wraps it to produce mini-batches, with shuffling, collation, parallel workers (`num_workers`), pinned memory and sampling.
+
+**4. Categorical vs Binary Cross Entropy?**
+BCE handles one output per label with a sigmoid (binary or multi-label). Categorical CE handles one label out of $K$ mutually exclusive classes with a softmax: $-\log \hat p_{\text{true class}}$. In PyTorch: `BCEWithLogitsLoss` takes one logit per label and float targets; `CrossEntropyLoss` takes $K$ logits and an integer class index.
+
+**5. Why shuffle every epoch?**
+So mini-batches are not correlated with file order (e.g. all of one class together), which would bias gradients and make training oscillate. Fresh shuffles give each epoch different batch compositions, so the stochastic gradient is closer to an unbiased estimate. Don't shuffle the validation or test loaders; it is unnecessary.
+
+**6. Implement 128 → 64 → 64 → 1 with `nn.Sequential`.**
+```python
+model = nn.Sequential(
+    nn.Linear(128, 64), nn.ReLU(),
+    nn.Linear(64, 64), nn.ReLU(),
+    nn.Linear(64, 1),            # logit; pair with BCEWithLogitsLoss
+)
+```
+Add `nn.Sigmoid()` only if you use `BCELoss`. The repo's habitat notebook does that.
+
+**7. Why `model.train()` and `model.eval()`?**
+They switch layers whose behaviour differs between training and inference: Dropout (active vs identity) and BatchNorm (batch statistics and updating running stats vs fixed running stats). They don't turn off gradients; use `torch.no_grad()` or `torch.inference_mode()` for that.
+
+## A2. Optimizers (CH8)
+
+**1. SGD with Momentum vs RMSProp vs Adam?**
+Momentum keeps a running average of past gradients ($v \leftarrow \beta v + g$) and steps along it, which smooths noise and speeds up consistent directions. RMSProp keeps a running average of squared gradients and divides the step by its square root, giving each parameter its own step size. Adam combines both (first and second moment estimates) and adds bias correction for the early steps.
+
+**2. Why does Adam often converge faster than plain SGD?**
+Per-parameter scaling means rarely updated or low-gradient parameters still move, and steep directions don't overshoot. Momentum smooths the path. So Adam needs less learning-rate tuning and makes quick early progress. Well-tuned SGD with momentum can still generalize as well or better on some vision tasks.
+
+**3. Role of the momentum coefficient β?**
+It sets how much history is kept; the effective window is about $1/(1-\beta)$ steps (β = 0.9 ≈ last 10 gradients). Higher β gives smoother, faster movement along consistent directions but more overshoot and slower reaction when the gradient changes direction.
+
+**4. When prefer RMSProp over Adam?**
+Historically for RNNs and some reinforcement-learning setups (e.g. the original DQN), or when momentum makes training unstable in non-stationary objectives. In practice, Adam/AdamW is the default and RMSProp is a reasonable alternative to try.
+
+**5. How do adaptive optimizers help with sparse gradients?**
+Parameters that rarely get gradient (e.g. embeddings of rare words) have a small accumulated squared gradient, so their effective learning rate stays large when a gradient does arrive. AdaGrad was designed for this; Adam inherits it.
+
+**6. What is AdamW and why for Transformers?**
+Adam with weight decay applied directly to the weights ($\theta \leftarrow \theta - \eta\lambda\theta$), decoupled from the gradient. In plain Adam, an L2 term is added to the gradient and then divided by the adaptive denominator, so parameters with large gradients get less regularization than intended. AdamW regularizes uniformly and gives better generalization, which is why BERT/GPT recipes use it.
+
+**7. Batch vs Mini-batch vs Stochastic GD?**
+Batch GD uses the whole dataset per step: exact gradient, slow, memory heavy. SGD uses one sample: very noisy, cheap steps. Mini-batch (typically 32 to 512) is the practical middle: vectorized on GPUs, with noise that helps escape sharp minima.
+
+**8. Challenges for plain gradient descent in deep networks?**
+Flat regions and saddle points (tiny gradients), ill-conditioning (steep in some directions, flat in others, so one learning rate both oscillates and crawls), vanishing/exploding gradients through depth, and noisy gradient estimates. Momentum, adaptive methods, normalization, residual connections and good initialization address these.
+
+**9. Why is the learning rate the most sensitive hyperparameter?**
+It directly scales every update. Too high diverges or bounces around; too low barely moves or gets stuck. Its good range spans orders of magnitude and interacts with batch size, optimizer and schedule. Tune it first, on a log scale.
+
+## A3. Regularization (CH9)
+
+**1. How does Dropout prevent overfitting? Typical rate?**
+During training it zeros each activation with probability $p$, so units can't rely on specific partners (no co-adaptation). It acts like training an ensemble of thinned networks that share weights. Typical $p$ = 0.1–0.3 for large models and Transformers, 0.2–0.5 for dense layers in small nets. It is off in `eval()` mode, and PyTorch scales survivors by $1/(1-p)$ during training.
+
+**2. L1 vs L2; when is L1 preferred?**
+L2 adds $\lambda\sum w^2$: shrinks all weights smoothly toward 0. L1 adds $\lambda\sum|w|$: its constant-size gradient pushes small weights exactly to 0, giving sparse models. Prefer L1 when you want feature selection or a compact model; L2 is the default for neural nets.
+
+**3. What is BatchNorm and how does it help?**
+It normalizes each feature over the mini-batch to zero mean and unit variance, then applies a learned scale $\gamma$ and shift $\beta$. It keeps activation scales stable, permits higher learning rates, reduces sensitivity to initialization, and adds slight regularizing noise. At inference it uses running averages of the statistics.
+
+**4. Early stopping and patience?**
+Monitor validation loss each epoch, keep the best weights, and stop if it hasn't improved for `patience` epochs (e.g. 5–10). Patience tolerates noisy plateaus. Always restore the best checkpoint, not the last one.
+
+**5. How do BatchNorm and Dropout complement each other?**
+BatchNorm stabilizes optimization; Dropout fights overfitting. Used carelessly together they can conflict: dropout changes activation variance between train and eval, which shifts BatchNorm's statistics ("variance shift"). Common practice: BatchNorm in conv blocks, dropout only near the classifier head, or after the last BatchNorm.
+
+**6. Compute the L1 term and its gradient manually in PyTorch?**
+```python
+l1 = sum(p.abs().sum() for p in model.parameters())
+loss = criterion(out, y) + lam * l1
+loss.backward()           # autograd adds lam * sign(w) to each grad
+```
+Manually, the subgradient is $\lambda\,\mathrm{sign}(w)$ (0 at $w=0$).
+
+**7. Why `train()` vs `eval()` with Dropout/BatchNorm?**
+Leaving `train()` on during evaluation makes predictions random (dropout) and dependent on the batch (BatchNorm), and it corrupts BatchNorm's running stats. Forgetting to switch back to `train()` disables regularization during training.
+
+**8. Why is data augmentation especially important for CNNs?**
+Convolutions are translation-equivariant but not invariant to rotation, scale, colour or viewpoint. Augmentation (flips, crops, colour jitter, small rotations) teaches those invariances and effectively enlarges a small dataset. It's often the single highest-return regularizer for vision.
+
+## A4. Hyperparameter Tuning (CH10)
+
+**1. GridSearchCV vs RandomizedSearchCV?**
+Grid tries every combination of listed values: exhaustive, but cost grows exponentially and it wastes trials on unimportant parameters. Random samples combinations from distributions: for the same budget it tries more distinct values of the parameters that matter, and usually finds good regions faster.
+
+**2. What is Optuna and how does it improve on grid/random?**
+A hyperparameter optimization framework with define-by-run search spaces. Its default sampler (TPE) uses past trial results to propose promising values, and pruners stop bad trials early. Result: fewer full training runs for the same quality.
+
+**3. Bayesian optimization for tuning?**
+Fit a cheap surrogate model (Gaussian process or TPE) of "hyperparameters → validation score", then choose the next trial by maximizing an acquisition function that balances exploring uncertain regions and exploiting good ones. Update the surrogate and repeat.
+
+**4. Pruning in Optuna?**
+Trials report intermediate scores (e.g. per epoch) with `trial.report`; a pruner (e.g. median pruner) stops a trial whose curve is worse than others at the same step (`trial.should_prune()`). This saves the budget for promising configurations.
+
+**5. Most sensitive hyperparameters?**
+Learning rate first, then batch size (interacts with LR), optimizer and schedule, weight decay/dropout, then architecture width/depth. Number of epochs is best handled with early stopping.
+
+**6. Use Optuna to tune a FashionMNIST classifier?**
+```python
+def objective(trial):
+    lr = trial.suggest_float("lr", 1e-4, 1e-1, log=True)
+    p = trial.suggest_float("dropout", 0.0, 0.5)
+    n = trial.suggest_int("layers", 1, 3)
+    model = build(n, p); acc = 0
+    for epoch in range(5):
+        acc = train_one_epoch_and_eval(model, lr)
+        trial.report(acc, epoch)
+        if trial.should_prune(): raise optuna.TrialPruned()
+    return acc
+study = optuna.create_study(direction="maximize")
+study.optimize(objective, n_trials=30)
+```
+Evaluate on a validation split, then retrain the best configuration and test once.
+
+## A5. Convolutional Neural Networks (CH11)
+
+**1. What is a kernel/filter and how does it extract features?**
+A small learned weight tensor (e.g. 3×3×C) slid across the input. At each position it computes a dot product with the patch, producing a feature map that is high where the patch matches its pattern (edge, texture, part). The same weights are reused everywhere (weight sharing), giving few parameters and translation equivariance.
+
+**2. Role of pooling; Max vs Average?**
+Pooling downsamples feature maps, cutting compute and growing the receptive field, and adds a little translation invariance. Max pooling keeps the strongest activation (detects "is the feature present"); average pooling smooths. Global average pooling at the end replaces big fully-connected layers.
+
+**3. Why do CNNs struggle with scale and rotation?**
+Convolution is equivariant only to translation. A rotated or rescaled object produces different activation patterns, and pooling gives only small local invariance. Fixes: augmentation, multi-scale features (feature pyramids), or specialised equivariant architectures.
+
+**4. Hierarchical feature learning?**
+Early layers detect edges and colour blobs, middle layers combine them into textures and parts, deeper layers into objects. Each layer builds on the previous one with a larger receptive field. This is also why pretrained early layers transfer well across tasks.
+
+**5. How does the receptive field grow with depth?**
+Each layer adds $(k-1)$ times the product of the strides before it. Three stacked 3×3 stride-1 convs see 7×7; strides and pooling make it grow much faster. See [05_cnn_shapes_and_resnet_block.py](../concepts_code/05_cnn_shapes_and_resnet_block.py).
+
+**6. Typical CNN block?**
+Conv (often without bias) → BatchNorm → ReLU, repeated, then downsample with pooling or a stride-2 conv. Modern blocks add a residual connection.
+
+**7. Transfer learning: when and why freeze the backbone?**
+Start from a model pretrained on a large dataset (ImageNet) because its features are general. Freeze the backbone and train a new head when you have little data or a similar domain: fast, little overfitting. Unfreeze the top blocks (or all) at a lower LR when you have more data or the domain is different (e.g. medical images).
+
+**8. Why do residual connections help very deep networks?**
+A block learns $F(x)$ and outputs $F(x)+x$. The identity path lets gradients flow directly to earlier layers, avoiding vanishing gradients, and makes it easy for a block to approximate identity when extra depth isn't useful. This fixed the "deeper is worse" degradation problem.
+
+**9. Why do fully-connected networks struggle with raw images?**
+Flattening throws away spatial structure, there is no weight sharing (a 224×224×3 input into 1000 units is about 150M weights), and a pattern learned in one location doesn't transfer to another. This means huge parameter counts, heavy overfitting and poor sample efficiency.
+
+**10. What is Group Normalization and when is it useful?**
+It splits channels into groups and normalizes within each group per sample, independent of batch size. Useful when batches are tiny (detection, segmentation, 3-D medical, high-resolution images), where BatchNorm's statistics are too noisy.
+
+## A6. Sequence Models: RNN, LSTM, GRU (CH12)
+
+**1. Types of RNN architectures?**
+One-to-one (plain classifier), one-to-many (image captioning, music generation), many-to-one (sentiment classification: the repo's IMDB model), many-to-many aligned (POS tagging, per-frame labels), and many-to-many unaligned / encoder-decoder (translation).
+
+**2. Vanishing gradients and how LSTM solves it?**
+Backprop through time multiplies by the recurrent Jacobian at every step; if its norm is below 1 the gradient shrinks exponentially, so early inputs can't influence learning. The LSTM's cell state is updated additively ($c_t = f_t\odot c_{t-1} + i_t\odot\tilde c_t$), so with the forget gate near 1 the gradient flows almost unchanged over many steps. [06_rnn_lstm_gru_pytorch.py](../concepts_code/06_rnn_lstm_gru_pytorch.py) measures this.
+
+**3. The three LSTM gates?**
+Forget gate $f_t$: how much of the old cell state to keep. Input gate $i_t$: how much of the new candidate $\tilde c_t$ to write. Output gate $o_t$: how much of $\tanh(c_t)$ to expose as the hidden state $h_t$. All are sigmoids of $[h_{t-1}, x_t]$.
+
+**4. GRU vs LSTM; when GRU?**
+GRU merges the forget and input gates into an update gate, adds a reset gate, and has no separate cell state: about 25% fewer parameters and faster. Accuracy is usually similar. Choose GRU for smaller data or tighter compute; LSTM when very long memory matters or as the safe default.
+
+**5. Why have Transformers largely replaced LSTMs in NLP?**
+Attention connects any two positions in one step (no long gradient path), processes all tokens in parallel (fast on GPUs, unlike sequential RNNs), and scales very well with data and parameters, enabling large pretraining. LSTMs remain useful for small streaming or time-series problems.
+
+## A7. Transformers and Attention (CH13)
+
+**1. Self-attention with Q, K, V?**
+Each token is projected into a query (what it is looking for), a key (what it offers) and a value (its content). The attention weights are $\mathrm{softmax}(QK^\top/\sqrt{d_k})$, and each output is the weighted sum of values. Every token builds a context-aware representation from all others.
+
+**2. Multi-head attention and why it helps?**
+Run $h$ attention operations in parallel on lower-dimensional projections ($d_k = d/h$), concatenate and project. Different heads can specialise (syntax, coreference, position) at about the same cost as one full-width head.
+
+**3. Encoder vs Decoder?**
+The encoder uses bidirectional self-attention to build representations of the input. The decoder uses masked (causal) self-attention over what it has generated, plus, in encoder-decoder models, cross-attention to the encoder outputs. Encoder-only: BERT. Decoder-only: GPT. Both: T5, the original Transformer.
+
+**4. Masked self-attention in the decoder?**
+A causal mask sets the scores for future positions to $-\infty$ before the softmax, so position $t$ only sees tokens $\le t$. This prevents peeking at the target during training and matches step-by-step generation at inference.
+
+**5. CLM vs MLM?**
+Causal LM (GPT): predict the next token from the left context; natural for generation. Masked LM (BERT): mask about 15% of tokens and predict them from both sides; gives strong bidirectional representations for understanding tasks but isn't a direct generator.
+
+**6. How do positional encodings work?**
+Attention is order-agnostic, so position information is added to the token embeddings. The original Transformer uses fixed sinusoids at different frequencies ($\sin(pos/10000^{2i/d})$, $\cos(\cdot)$); BERT/GPT-2 learn a position embedding table; modern LLMs often use rotary (RoPE) or ALiBi, which encode relative positions inside attention.
+
+**7. Why do Transformers capture long-range dependencies better than RNNs?**
+The path between any two tokens has length 1 (one attention step) instead of $n$ recurrent steps, so information and gradients don't decay with distance. The cost is $O(n^2)$ attention in sequence length.
+
+**8. Fine-tune BERT for classification in PyTorch?**
+Tokenize with `AutoTokenizer` (padding, truncation, `max_length`), load `BertForSequenceClassification.from_pretrained(..., num_labels=K)`, train a few epochs with `AdamW` at LR 2e-5 to 5e-5 (the repo uses 1e-5), often with linear warmup and decay, and feed `input_ids` and `attention_mask`. Evaluate with `model.eval()` and `no_grad`. See [Transformers_Solutions_Clean.ipynb](../Transformers_Exercise/Transformers_Solutions_Clean.ipynb).
+
+**9. Role of `input_ids` and `attention_mask`?**
+`input_ids` are the token indices from the tokenizer's vocabulary (including special tokens like [CLS] and [SEP]). `attention_mask` is 1 for real tokens and 0 for padding, so attention ignores the pad positions and batching sequences of different lengths doesn't change results.
+
+**10. Scaled dot-product vs Bahdanau attention?**
+Bahdanau (additive) scores with a small feed-forward network, $v^\top\tanh(W_s s + W_h h)$, applied to RNN states. Scaled dot-product uses $q\cdot k/\sqrt{d_k}$: just matrix multiplies, much faster on GPUs. The $\sqrt{d_k}$ keeps the scores from growing with dimension and saturating the softmax.
+
+**11. Why a very low learning rate when fine-tuning Transformers?**
+The pretrained weights already encode useful knowledge; large updates destroy it (catastrophic forgetting) and can make training diverge, especially with a randomly initialised head. Small LRs (1e-5 to 5e-5), warmup, and few epochs adapt gently.
+
+## A8. Broader ML Concepts
+
+**1. Bias-variance tradeoff and overfitting?**
+Expected error = bias² + variance + irreducible noise. High bias (too simple) underfits: both train and validation error are high. High variance (too flexible for the data) overfits: low train error, high validation error. Regularization, more data and ensembling reduce variance; larger models and better features reduce bias.
+
+**2. Bagging vs Boosting?**
+Bagging trains models independently on bootstrap samples and averages them (Random Forest): reduces variance and parallelizes. Boosting trains models sequentially, each correcting the previous errors (AdaBoost, gradient boosting, XGBoost): reduces bias and is usually more accurate, but more sensitive to noise and needs tuning.
+
+**3. How does XGBoost handle missing values and regularization?**
+At each split it learns a default direction for missing values (whichever side reduces the loss more). Regularization: L1/L2 penalties on leaf weights (`alpha`, `lambda`), minimum split gain (`gamma`), max depth, min child weight, shrinkage (learning rate) and row/column subsampling.
+
+**4. Isolation Forest vs DBSCAN for anomalies?**
+Isolation Forest isolates points with random splits; anomalies need fewer splits. It scales well, works in high dimensions and gives an anomaly score. DBSCAN is density clustering; points in no dense region are labelled noise. It's good for spatial data with arbitrary cluster shapes, but sensitive to `eps` and weaker in high dimensions or with varying densities.
+
+**5. PCA: when useful vs when it hurts?**
+Useful for compression, visualisation, denoising, and removing correlated features before linear models. It hurts when the useful signal is non-linear or lies in low-variance directions (PCA keeps high-variance directions, not predictive ones), when features aren't scaled, and when interpretability of original features matters.
+
+## A9. Additional Concepts from Fundamentals of Deep Learning
+
+**1. Discriminative vs generative model?**
+Discriminative models learn $p(y\mid x)$ or a decision boundary directly (logistic regression, most classifiers). Generative models learn $p(x)$ or $p(x, y)$ and can sample new data (VAEs, GANs, diffusion models, LLMs, Naive Bayes).
+
+**2. Basic idea of a GAN?**
+A generator maps noise to samples; a discriminator classifies real vs generated. They train adversarially: D learns to tell them apart, G learns to fool D. At equilibrium G's samples match the data distribution. See [10_gan_1d.py](../concepts_code/10_gan_1d.py).
+
+**3. VAE vs standard autoencoder?**
+A standard AE maps each input to a single code and only minimizes reconstruction, so its latent space can have holes and isn't meant for sampling. A VAE encodes a distribution, samples with the reparameterization trick, and adds a KL term pulling codes toward $\mathcal N(0,I)$, giving a smooth latent space you can sample from to generate data.
+
+**4. What is an autoencoder; when a denoising autoencoder?**
+A network trained to reproduce its input through a narrow bottleneck, learning a compressed representation. A denoising AE gets corrupted input and must output the clean version. Use it to remove noise, learn robust features, or pretrain.
+
+**5. Explore vs exploit in RL?**
+Exploit: take the action currently believed best. Explore: try other actions to learn whether they are better. Too much exploitation gets stuck in suboptimal behaviour; too much exploration wastes reward. Common strategies: ε-greedy, softmax/Boltzmann, UCB, entropy bonuses.
+
+**6. What is an MDP?**
+A Markov Decision Process $(S, A, P, R, \gamma)$: states, actions, transition probabilities $P(s'\mid s,a)$, rewards, and discount factor. Markov means the next state depends only on the current state and action. The goal is a policy maximizing expected discounted return.
+
+**7. What does experience replay solve in DQN?**
+Consecutive transitions are highly correlated, which destabilizes gradient training. Storing transitions in a buffer and sampling random mini-batches breaks the correlation and reuses each experience many times. DQN also uses a target network for stability.
+
+**8. Saliency mapping?**
+Compute the gradient of the class score with respect to the input pixels; large magnitudes show which pixels most affect the prediction. It helps check whether the model looks at the object or at spurious cues (watermarks, background). Variants: SmoothGrad, Integrated Gradients, Grad-CAM.
+
+**9. Why is residual learning useful for very deep networks?**
+Same as A5.8: learning a residual $F(x) = H(x) - x$ is easier than learning $H(x)$ directly, identity mappings are trivial to represent, and the skip connections give gradients a direct path, so 100+ layer networks train.
+
+**10. Role of the bottleneck in an autoencoder?**
+It forces compression: the network can't just copy the input, so it must keep the most informative factors of variation. Too wide a bottleneck learns near-identity; too narrow loses detail. Alternatives to a narrow layer are sparsity penalties or noise (denoising).
+
+**11. AdaGrad vs RMSProp?**
+AdaGrad divides by the square root of the **sum** of all past squared gradients, so its effective LR only decreases and can shrink to nearly zero in long training. RMSProp uses an **exponential moving average** of squared gradients, so it forgets old history and the LR stays useful.
+
+**12. Why add positional encodings in Transformers?**
+Self-attention is permutation-equivariant: shuffling the tokens just shuffles the outputs, so without positional information "dog bites man" and "man bites dog" look the same. Positional encodings inject order. See A7.6.
+
+---
+
+# Part B: new questions for the gaps
+
+Levels: 🟢 basic · 🟡 intermediate · 🔴 advanced.
+
+## B1. Foundations
+
+**1. 🟢 What can a single perceptron not learn, and why?**
+Anything not linearly separable, such as XOR. A perceptron draws one hyperplane. Adding a hidden layer with a non-linear activation lets the network combine several hyperplanes. [01_mlp_from_scratch_numpy.py](../concepts_code/01_mlp_from_scratch_numpy.py) shows a linear model stuck near 50% on XOR while a small MLP reaches about 99%.
+
+**2. 🟢 What are logits, and why do PyTorch losses want them?**
+Logits are the raw, unnormalised outputs before sigmoid/softmax. `CrossEntropyLoss` and `BCEWithLogitsLoss` apply log-softmax / log-sigmoid internally using the log-sum-exp trick, which is numerically stable and avoids $\log(0)$.
+
+**3. 🟢 ReLU vs Leaky ReLU vs GELU?**
+ReLU is $\max(0,x)$: cheap and non-saturating for positives, but units can "die" if they always receive negative input. Leaky ReLU keeps a small slope (e.g. 0.01) for negatives so gradients never vanish completely. GELU, $x\,\Phi(x)$, is a smooth version used in BERT/GPT.
+
+**4. 🟡 What does the universal approximation theorem say, and what doesn't it say?**
+A network with one hidden layer and enough units can approximate any continuous function on a compact set to any accuracy. It doesn't say how many units you need (possibly exponentially many), that gradient descent will find the weights, or that the result will generalize. Depth makes many functions far more parameter-efficient.
+
+**5. 🟡 Why do we need a bias term?**
+Without it, every neuron's decision boundary passes through the origin, and a ReLU unit's activation threshold is fixed at 0. The bias shifts the activation, adding a degree of freedom per unit. (It can be dropped right before BatchNorm, whose $\beta$ plays that role.)
+
+**6. 🔴 How does autograd compute gradients?**
+During the forward pass PyTorch records a dynamic graph of operations on tensors with `requires_grad=True`. `backward()` traverses that graph in reverse topological order, applying each operation's vector-Jacobian product (reverse-mode automatic differentiation), and accumulates the results into `.grad`. That is why you must `zero_grad()` each step.
+
+## B2. Initialization and gradient flow
+
+**7. 🟢 Why not initialize all weights to zero?**
+All units in a layer would compute the same output and receive the same gradient, so they stay identical forever (symmetry is never broken). Random initialization is required; biases can start at zero.
+
+**8. 🟡 Xavier vs Kaiming initialization?**
+Both pick the weight variance so signal variance is preserved across layers. Xavier/Glorot uses $2/(n_{in}+n_{out})$ and suits tanh/sigmoid. Kaiming/He uses $2/n_{in}$ because ReLU zeroes about half the activations. [02_weight_init_and_gradient_flow.py](../concepts_code/02_weight_init_and_gradient_flow.py) prints the per-layer gradient norms for each.
+
+**9. 🟡 How do you detect vanishing or exploding gradients?**
+Log the gradient norm per layer (`p.grad.norm()`): vanishing shows near-zero norms in early layers and a loss that barely moves; exploding shows huge norms, loss spikes, or NaN. Activation statistics per layer (mean/std, fraction of dead ReLUs) also help.
+
+**10. 🟡 What is gradient clipping, and clip-by-norm vs clip-by-value?**
+It caps gradients before the update. Clip-by-norm rescales the whole gradient vector if its global norm exceeds $c$, which keeps its direction; clip-by-value clamps each element, which can change the direction. Norm clipping (e.g. 1.0) is standard for RNNs and Transformers.
+
+**11. 🔴 Why does initializing the LSTM forget-gate bias to 1 help?**
+With bias 0 the forget gate starts around 0.5, so the cell state halves every step and early information still vanishes. A bias of 1 makes the gate start near 0.73, so memory is kept by default and gradients flow over long ranges from the start of training.
+
+## B3. Optimization and learning-rate schedules
+
+**12. 🟢 What is an epoch, an iteration, and a batch?**
+A batch is the subset used for one gradient step; an iteration is one such step; an epoch is one full pass over the training set, i.e. $\lceil N/\text{batch size}\rceil$ iterations.
+
+**13. 🟢 Why use a learning-rate schedule?**
+A high LR early makes fast progress and explores; a lower LR later lets the model settle into a good minimum instead of bouncing around it. Schedules (step, cosine, OneCycle, plateau) usually improve final accuracy for free.
+
+**14. 🟡 What is learning-rate warmup and why do Transformers need it?**
+Start with a tiny LR and increase it linearly over the first few hundred or thousand steps. Early on, Adam's second-moment estimates are unreliable and the randomly initialized model produces large gradients; warmup avoids early divergence, particularly with post-norm Transformers and large batches.
+
+**15. 🟡 How should the learning rate change with batch size?**
+Larger batches give less noisy gradients, so you can take bigger steps. A common heuristic is the linear scaling rule (double the batch, double the LR) with warmup, valid up to a point. Very large batches can generalize worse without extra tricks (e.g. LARS/LAMB).
+
+**16. 🟡 What is the LR range test?**
+Train briefly while increasing the LR exponentially from very small to large, and plot loss vs LR. Pick a value somewhat below where the loss decreases fastest and well before it explodes. It's a quick way to find a good maximum LR for OneCycle or cosine schedules.
+
+**17. 🔴 What is the "generalization gap" between Adam and SGD?**
+On some vision benchmarks, well-tuned SGD with momentum reached better test accuracy than Adam, even though Adam trained faster. One explanation was improper L2 regularization in Adam (fixed by AdamW); another is that SGD's noise favours flatter minima. With AdamW and good schedules the gap is often small, and AdamW dominates for Transformers.
+
+## B4. Normalization and regularization
+
+**18. 🟢 BatchNorm vs LayerNorm?**
+BatchNorm normalizes each feature across the batch and needs running statistics for inference; LayerNorm normalizes across features within each sample and behaves the same in training and inference. BatchNorm suits CNNs with decent batch sizes; LayerNorm suits Transformers, RNNs and small batches. [04_batchnorm_layernorm_dropout.py](../concepts_code/04_batchnorm_layernorm_dropout.py) checks both against manual formulas.
+
+**19. 🟡 What is label smoothing?**
+Replace one-hot targets with $(1-\varepsilon)$ on the true class and $\varepsilon/(K-1)$ spread over the others (PyTorch: `CrossEntropyLoss(label_smoothing=0.1)`). It discourages over-confident logits and often improves calibration and accuracy.
+
+**20. 🟡 Pre-norm vs post-norm Transformers?**
+Post-norm (original): $\mathrm{LN}(x + f(x))$. Pre-norm: $x + f(\mathrm{LN}(x))$. Pre-norm keeps a clean residual path, so deep stacks train stably with less warmup; most modern LLMs use pre-norm (often RMSNorm).
+
+**21. 🟡 Why can weight decay and BatchNorm interact strangely?**
+A weight followed by BatchNorm is scale-invariant: scaling it doesn't change the output. Weight decay then mainly shrinks the weight norm, which increases the effective learning rate rather than regularizing the function. Many recipes exclude BatchNorm/LayerNorm parameters and biases from weight decay.
+
+**22. 🔴 Mixup and CutMix?**
+Data augmentation that mixes training examples: Mixup blends two images and their labels linearly; CutMix pastes a patch from one image into another and mixes labels by area. Both regularize strongly and improve calibration in image classification.
+
+## B5. CNN architectures
+
+**23. 🟢 What does a 1×1 convolution do?**
+It mixes channels at each pixel without looking at neighbours: a per-pixel fully-connected layer across channels. Used to change channel count cheaply (bottlenecks in ResNet/Inception) and to add non-linearity.
+
+**24. 🟢 Compute the output size of a conv layer.**
+$\lfloor (n + 2p - d(k-1) - 1)/s \rfloor + 1$. Example: 32×32 input, $k=5$, $p=2$, $s=2$ gives 16×16. Parameters: $C_{out}(C_{in}k^2 + 1)$. Verified in [05_cnn_shapes_and_resnet_block.py](../concepts_code/05_cnn_shapes_and_resnet_block.py).
+
+**25. 🟡 Why do VGG-style networks stack 3×3 convs instead of using 5×5 or 7×7?**
+Two 3×3 layers cover a 5×5 receptive field and three cover 7×7, with fewer parameters ($2\cdot 9C^2 = 18C^2$ vs $25C^2$) and extra non-linearities in between.
+
+**26. 🟡 What is global average pooling and why use it?**
+It averages each final feature map to a single number, giving a $C$-length vector. It replaces large fully-connected layers (far fewer parameters, less overfitting) and lets the network accept different input sizes.
+
+**27. 🟡 Depthwise-separable convolution?**
+Split a standard conv into a depthwise conv (one $k\times k$ filter per channel) and a pointwise 1×1 conv that mixes channels. The cost drops by roughly a factor of $k^2$ for large channel counts. It is the core of MobileNet and EfficientNet.
+
+**28. 🔴 How does a Vision Transformer (ViT) process an image?**
+Split the image into fixed patches (e.g. 16×16), flatten and linearly embed each, add position embeddings and a [CLS] token, and run a standard Transformer encoder. It has weaker built-in inductive bias than CNNs, so it needs more data or pretraining, but scales very well.
+
+## B6. Sequence models, seq2seq and decoding
+
+**29. 🟢 What is teacher forcing?**
+While training a decoder, feed the ground-truth previous token as input instead of the model's own prediction. It speeds up and stabilizes training. Used in [07_seq2seq_attention.py](../concepts_code/07_seq2seq_attention.py).
+
+**30. 🟡 What is exposure bias?**
+Because of teacher forcing, the model never sees its own mistakes during training, so at inference one wrong token can push it into unfamiliar states and errors compound. Mitigations: scheduled sampling, sequence-level training, or simply large-scale training.
+
+**31. 🟡 Greedy decoding vs beam search vs sampling?**
+Greedy picks the most likely token each step: fast but can miss better sequences. Beam search keeps the top-$k$ partial sequences: better for translation and summarization. Sampling (temperature, top-k, nucleus/top-p) adds diversity for open-ended generation.
+
+**32. 🟡 When use a bidirectional RNN?**
+When the whole sequence is available at prediction time and both past and future context help (tagging, classification, speech recognition offline). Not for real-time streaming or autoregressive generation, where the future isn't known.
+
+**33. 🔴 Why pack padded sequences in PyTorch RNNs?**
+Without packing, the RNN processes pad tokens and the final hidden state of short sequences is taken after the padding, which corrupts it. `pack_padded_sequence` skips padded steps, so `h_n` is each sequence's state at its real last step, and compute isn't wasted.
+
+## B7. Transformers and LLMs (advanced)
+
+**34. 🟡 What is the computational complexity of self-attention?**
+$O(n^2 d)$ time and $O(n^2)$ memory for sequence length $n$ (the $n\times n$ score matrix). That's why long contexts are expensive; efficient variants (FlashAttention, sparse/linear attention, sliding windows) attack this.
+
+**35. 🟡 How does subword tokenization (BPE/WordPiece) work, and why use it?**
+Start from characters and repeatedly merge the most frequent adjacent pairs (BPE) or the merges that most increase likelihood (WordPiece), up to a fixed vocabulary size. Rare words split into known pieces, so there are no out-of-vocabulary tokens while common words stay single tokens.
+
+**36. 🟡 What does the [CLS] token do in BERT?**
+A special token prepended to every input. Its final hidden state serves as a summary representation of the sequence, which the classification head uses (the repo's spam notebook takes `last_hidden_state[:, 0, :]`). Mean pooling over tokens is a common alternative.
+
+**37. 🔴 What is the KV cache in autoregressive generation?**
+When generating token by token, the keys and values of earlier tokens don't change, so they're cached and only the new token's Q/K/V are computed each step. This turns per-token cost from re-processing the whole prefix into one step, at the cost of memory that grows with context length.
+
+**38. 🔴 What is RoPE (rotary positional embedding)?**
+It rotates the query and key vectors by an angle proportional to position, in pairs of dimensions. Their dot product then depends only on the relative distance between tokens. Used in LLaMA and many modern LLMs; it extrapolates to longer contexts better than learned absolute positions.
+
+**39. 🔴 What are LoRA and parameter-efficient fine-tuning (PEFT)?**
+Freeze the pretrained weights and learn a low-rank update $\Delta W = BA$ ($r \ll d$) for selected matrices (often attention projections). Typically under 1% of parameters are trained, memory drops sharply, and one base model can host many small task adapters. QLoRA adds 4-bit quantization of the frozen base.
+
+**40. 🔴 Feature extraction vs full fine-tuning vs prompting for an NLP task?**
+Feature extraction (frozen encoder + small head): cheapest, good baseline, little data. Full fine-tuning: best accuracy with enough labelled data, but costly per task. PEFT (LoRA): close to full fine-tuning at a fraction of the cost. Prompting/in-context learning with a large LLM: no training, quick to iterate, but higher inference cost and less control.
+
+## B8. Generative models
+
+**41. 🟢 What is the reparameterization trick?**
+Sampling $z\sim\mathcal N(\mu,\sigma^2)$ isn't differentiable with respect to $\mu,\sigma$. Rewrite it as $z=\mu+\sigma\epsilon$ with $\epsilon\sim\mathcal N(0,I)$, so randomness sits in $\epsilon$ and gradients flow through $\mu$ and $\sigma$. See [09_autoencoder_and_vae.py](../concepts_code/09_autoencoder_and_vae.py).
+
+**42. 🟡 What do the two terms of the VAE loss do?**
+The reconstruction term makes decoded samples match the input. The KL term pulls each encoded distribution toward $\mathcal N(0,I)$, keeping the latent space smooth and filled, so random samples decode to realistic data. Too much KL weight gives blurry reconstructions; too little gives an AE that can't generate (β-VAE tunes this trade-off).
+
+**43. 🟡 What is mode collapse in GANs, and how do you spot it?**
+The generator produces only a few kinds of samples that fool the discriminator, ignoring other modes of the data. Spot it by checking sample diversity (e.g. the share of each mode in [10_gan_1d.py](../concepts_code/10_gan_1d.py), or FID and visual inspection). Remedies: minibatch discrimination, WGAN-GP, spectral normalization, unrolled GANs.
+
+**44. 🟡 Why use the non-saturating generator loss?**
+Early on the discriminator easily rejects fakes, so $\log(1-D(G(z)))$ is flat and gives the generator almost no gradient. Maximizing $\log D(G(z))$ instead (labelling fakes as real in BCE) gives strong gradients exactly when the generator is bad.
+
+**45. 🔴 How do diffusion models differ from GANs and VAEs?**
+They learn to reverse a gradual noising process: a network is trained to predict the noise added at each step, and generation starts from pure noise and denoises step by step. Training is stable (a simple regression loss, no adversary) and sample quality and diversity are excellent, but sampling needs many steps (reduced by DDIM and distillation). They power Stable Diffusion, DALL·E 2/3 and Imagen.
+
+## B9. Evaluation and imbalanced data
+
+**46. 🟢 Precision vs recall, and which matters more for churn or fraud?**
+Precision is $TP/(TP+FP)$: how many flagged cases are real. Recall is $TP/(TP+FN)$: how many real cases you caught. For fraud and churn, missing a positive is usually costlier, so recall matters more, subject to an acceptable precision (alert fatigue). The business cost of each error decides.
+
+**47. 🟢 Why can 95% accuracy be useless?**
+With 5% positives, predicting "negative" always scores 95% accuracy and 0% recall. Use precision, recall, F1, PR-AUC and the confusion matrix. [11_metrics_and_overfitting.py](../concepts_code/11_metrics_and_overfitting.py) shows this.
+
+**48. 🟡 ROC-AUC vs PR-AUC?**
+ROC-AUC measures ranking quality: the probability a random positive scores above a random negative. It can look optimistic when negatives dominate, because the false-positive rate stays small. PR-AUC focuses on the positive class and is more informative for rare positives.
+
+**49. 🟡 How should you choose a classification threshold?**
+Not by default 0.5. Pick it on the validation set to optimize the metric or cost that matters (F1, recall at a minimum precision, expected cost), then report test performance at that fixed threshold. Class weighting shifts the best threshold, so retune it after changing the loss.
+
+**50. 🔴 What is calibration and how do you fix a miscalibrated network?**
+A model is calibrated if, among predictions with confidence 0.8, about 80% are correct. Modern deep nets are often over-confident. Measure with reliability diagrams or ECE; fix with temperature scaling (learn one scalar $T$ dividing the logits on validation data), label smoothing, or isotonic regression.
+
+## B10. Debugging and practical training
+
+**51. 🟢 Your loss is NaN. What do you check?**
+Learning rate too high; exploding gradients (add clipping); $\log(0)$ or division by zero (use logits-based losses, add epsilon); bad input values (NaN/inf, unscaled features); mixed-precision overflow (use GradScaler or bfloat16). Check the first batch where it happens.
+
+**52. 🟢 Training accuracy is high but validation accuracy is low. What do you do?**
+That's overfitting (or a train/validation distribution mismatch or leakage). Add data or augmentation, regularize (dropout, weight decay, early stopping), simplify the model, use transfer learning, and check that preprocessing is identical in both splits.
+
+**53. 🟡 Why "overfit a single batch" first?**
+A correct model and training loop should drive the loss on one small batch to near zero. If it can't, there's a bug (wrong labels, loss/activation mismatch, frozen parameters, missing `optimizer.step()`, data not matching targets) and there's no point tuning hyperparameters yet.
+
+**54. 🟡 What is data leakage? Give a deep-learning example.**
+Information from the validation/test set influencing training. Examples: fitting the scaler on all data before splitting; augmenting before splitting so near-duplicates land in both sets; near-duplicate images across splits; early stopping and threshold tuning on the test set. (Several notebooks in this repo have small examples; see [GAP_ANALYSIS.md](./GAP_ANALYSIS.md#bugs-and-quirks-found-in-existing-code).)
+
+**55. 🔴 What is gradient accumulation and when do you need it?**
+When the desired batch doesn't fit in GPU memory: run $k$ smaller batches, call `backward()` on each (with the loss divided by $k$), and call `optimizer.step()` and `zero_grad()` only every $k$ batches. The gradients equal one big batch, except for BatchNorm statistics, which still see the small batches.
+
+## B11. Deployment and MLOps
+
+**56. 🟢 `torch.save(model)` vs `torch.save(model.state_dict())`?**
+Saving the whole model pickles the class by reference to its source file path, so it breaks when code is moved or refactored. Saving the state_dict stores only tensors; you rebuild the class and call `load_state_dict`. The state_dict is the recommended way.
+
+**57. 🟢 What must be saved alongside the model weights?**
+Everything needed to reproduce the inference pipeline: preprocessing (scaler, encoders, tokenizer), label mapping, decision threshold, input schema, library versions, and ideally the training config and commit. The repo's churn app loads the scaler and encoder pickles for this reason.
+
+**58. 🟡 What's the difference between `torch.no_grad()` and `torch.inference_mode()`?**
+Both disable gradient tracking. `inference_mode` also skips view and version-counter bookkeeping, so it's a little faster; tensors created inside it can't be used later in autograd. Use `inference_mode` for pure serving and `no_grad` inside training loops (validation).
+
+**59. 🟡 How do you make inference faster or smaller?**
+Batch requests; use a GPU or an optimized runtime (ONNX Runtime, TensorRT, `torch.compile`); use half precision; apply quantization (int8), pruning, or knowledge distillation into a smaller student model; cache repeated results.
+
+**60. 🔴 What is data drift and how do you monitor a deployed model?**
+Data drift: the input distribution changes from training (new customer segments, seasonality). Concept drift: the input-to-label relationship changes. Monitor input feature statistics (PSI, KS test), prediction distributions and, when labels arrive, live accuracy. Trigger alerts and retraining, and log inputs and outputs for audits.
+
+---
+
+## Counts
+
+| Part | Sections | Questions answered |
+|---|---|---|
+| A: existing bank (previously unanswered) | 9 | 73 |
+| B: new gap questions | 11 | 60 |
+| **Total** | | **133** |
+
+*Last updated: 2026-12-14*

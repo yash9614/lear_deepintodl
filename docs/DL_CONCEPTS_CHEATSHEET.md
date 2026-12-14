@@ -21,6 +21,19 @@ A compact, formula-first reference for the ideas this repository actually practi
 13. [Reading training curves](#13-reading-training-curves)
 14. [Concept to notebook map](#14-concept-to-notebook-map)
 
+**Part 2: added with runnable code** ([concepts_code/](../concepts_code/README.md))
+
+15. [Weight initialization and gradient flow](#15-weight-initialization-and-gradient-flow)
+16. [Learning-rate schedules](#16-learning-rate-schedules)
+17. [Normalization layers: BatchNorm vs LayerNorm](#17-normalization-layers-batchnorm-vs-layernorm)
+18. [Classic CNN architectures](#18-classic-cnn-architectures)
+19. [Autoencoders and VAEs](#19-autoencoders-and-vaes)
+20. [GANs](#20-gans)
+21. [Evaluation metrics and class imbalance](#21-evaluation-metrics-and-class-imbalance)
+22. [Word embeddings](#22-word-embeddings)
+23. [Saving, loading and deployment basics](#23-saving-loading-and-deployment-basics)
+24. [Practical training tricks (reference)](#24-practical-training-tricks-reference)
+
 ---
 
 ## 1. Neuron, layer, network
@@ -104,7 +117,7 @@ for X, y in loader:
     optimizer.step()           # 4. update weights
 ```
 
-**Where to practice:** this exact loop is in the habitat, CNN, transfer-learning and BERT notebooks. See also [FOUNDATIONS_SUPPLEMENT.md](../Krish_Naik_Bootcamp_DL/FOUNDATIONS_SUPPLEMENT.md) for backprop intuition and mini-batch theory.
+**Where to practice:** this exact loop is in the habitat, CNN, transfer-learning and BERT notebooks. See also [FOUNDATIONS_SUPPLEMENT.md](../Krish_Naik_Bootcamp_DL/FOUNDATIONS_SUPPLEMENT.md) for backprop intuition and mini-batch theory. Backprop written by hand in NumPy, with gradient checking: [01_mlp_from_scratch_numpy.py](../concepts_code/01_mlp_from_scratch_numpy.py).
 
 **Gotchas**
 - Gradients **accumulate** in PyTorch. Forgetting `zero_grad()` silently corrupts training.
@@ -127,7 +140,7 @@ Adam in short, with $g_t=\nabla L$, moments $m_t=\beta_1 m_{t-1}+(1-\beta_1)g_t$
 
 $$\theta_{t}=\theta_{t-1}-\eta\,\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}$$
 
-**Where to practice:** [Training_Algorithms_Solutions_Clean.ipynb](../Model_Optimization_Training_Exercises/Training_Algorithms_Solutions_Clean.ipynb) compares SGD, SGD+Momentum and RMSProp on FashionMNIST, each from a fresh model. The CNN notebook uses Adam and the BERT notebook uses AdamW. Deeper notes: [BOOK_CONCEPTS_EXPANDED.md](../Krish_Naik_Bootcamp_DL/BOOK_CONCEPTS_EXPANDED.md).
+**Where to practice:** [Training_Algorithms_Solutions_Clean.ipynb](../Model_Optimization_Training_Exercises/Training_Algorithms_Solutions_Clean.ipynb) compares SGD, SGD+Momentum and RMSProp on FashionMNIST, each from a fresh model. The CNN notebook uses Adam and the BERT notebook uses AdamW. Deeper notes: [BOOK_CONCEPTS_EXPANDED.md](../Krish_Naik_Bootcamp_DL/BOOK_CONCEPTS_EXPANDED.md). All five optimizers plus LR schedules side by side: [03_optimizers_and_lr_schedules.py](../concepts_code/03_optimizers_and_lr_schedules.py).
 
 **Gotchas**
 - The learning rate is the most sensitive hyperparameter. Sweep it on a log scale first.
@@ -155,7 +168,7 @@ $$\hat x=\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}},\qquad y=\gamma\hat x+\beta$
 
 Dropout in PyTorch is "inverted": surviving activations are scaled by $1/(1-p)$ during training, so nothing changes at inference.
 
-**Where to practice:** [Regularization_Solutions_Clean.ipynb](../Model_Optimization_Regularization_Exercise/Regularization_Solutions_Clean.ipynb) compares a base model, Dropout ($p=0.4$) and L2 weight decay ($10^{-4}$) on the churn data, and revisits L1 and manual batch norm.
+**Where to practice:** [Regularization_Solutions_Clean.ipynb](../Model_Optimization_Regularization_Exercise/Regularization_Solutions_Clean.ipynb) compares a base model, Dropout ($p=0.4$) and L2 weight decay ($10^{-4}$) on the churn data, and revisits L1 and manual batch norm. BatchNorm vs LayerNorm and train/eval behaviour: [04_batchnorm_layernorm_dropout.py](../concepts_code/04_batchnorm_layernorm_dropout.py).
 
 **Gotchas**
 - Call `model.eval()` and `torch.no_grad()` for validation and inference. Otherwise Dropout stays active and BatchNorm uses batch statistics.
@@ -194,7 +207,7 @@ Pooling downsamples (max pooling keeps the strongest response). Early layers lea
 
 **Transfer learning:** start from a network pretrained on a large dataset, replace the final layer, and train only that head (feature extraction) or also unfreeze deeper layers at a low learning rate (fine-tuning). The transfer-learning notebook loads ResNet18 with ImageNet weights, sets `requires_grad=False` on the backbone, swaps `model.fc` for a 102-class linear layer, and gives the optimizer only `model.fc.parameters()`.
 
-**Where to practice:** [CNNs_Solutions_Clean.ipynb](../CNN_Exercise/CNNs_Solutions_Clean.ipynb), [Transfer_Learning_Solutions_Clean.ipynb](../CNN_Exercise/Transfer_Learning_Solutions_Clean.ipynb), and the worked study in [SelfStudy_IndustryCV_VisualSort](../SelfStudy_IndustryCV_VisualSort/README.md).
+**Where to practice:** [CNNs_Solutions_Clean.ipynb](../CNN_Exercise/CNNs_Solutions_Clean.ipynb), [Transfer_Learning_Solutions_Clean.ipynb](../CNN_Exercise/Transfer_Learning_Solutions_Clean.ipynb), and the worked study in [SelfStudy_IndustryCV_VisualSort](../SelfStudy_IndustryCV_VisualSort/README.md). Shape math and a residual block: [05_cnn_shapes_and_resnet_block.py](../concepts_code/05_cnn_shapes_and_resnet_block.py).
 
 **Gotchas**
 - Use the **same input size and normalization** the backbone was trained with (ImageNet mean and std, about 224 px).
@@ -223,7 +236,7 @@ $$\tilde c_t=\tanh(W_c[h_{t-1},x_t]+b_c),\quad c_t=f_t\odot c_{t-1}+i_t\odot\til
 
 Common text pipeline: tokenize, map to ids, **pad** to a fixed length, embed, recurrent layer, dense output.
 
-**Where to practice:** the Streamlit apps in [Krish_Naik_Bootcamp_DL](../Krish_Naik_Bootcamp_DL/README.md#practical-dl-projects-streamlit-apps-included) (`simple_rnn_imdb`, `lstm_next_word`). The notebooks that train their models live in the reference repo; see the [reference-repo map](./REFERENCE_REPO_MAP.md). Course material: [DL_Takeaways_CH12.pdf](../DL_Takeaways_CH12.pdf).
+**Where to practice:** the Streamlit apps in [Krish_Naik_Bootcamp_DL](../Krish_Naik_Bootcamp_DL/README.md#practical-dl-projects-streamlit-apps-included) (`simple_rnn_imdb`, `lstm_next_word`). The notebooks that train their models live in the reference repo; see the [reference-repo map](./REFERENCE_REPO_MAP.md). Course material: [DL_Takeaways_CH12.pdf](../DL_Takeaways_CH12.pdf). PyTorch RNN/LSTM/GRU with gradient-flow measurement: [06_rnn_lstm_gru_pytorch.py](../concepts_code/06_rnn_lstm_gru_pytorch.py); embeddings: [12_word_embeddings_skipgram.py](../concepts_code/12_word_embeddings_skipgram.py).
 
 **Gotchas**
 - Keras `pad_sequences` pads at the **front** by default (`padding='pre'`), which suits RNNs because the last time steps are real tokens.
@@ -242,6 +255,8 @@ An **encoder-decoder** model compresses the input sequence into a context vector
 $$\alpha_{t,i}=\operatorname{softmax}_i\big(\operatorname{score}(s_t,h_i)\big),\qquad c_t=\sum_i\alpha_{t,i}h_i$$
 
 Bahdanau (additive) and Luong (multiplicative) attention differ only in the score function. Scaled dot-product attention, below, is the Transformer's version.
+
+**Code:** [07_seq2seq_attention.py](../concepts_code/07_seq2seq_attention.py) trains a GRU encoder-decoder with additive attention and prints the attention map.
 
 ---
 
@@ -263,7 +278,7 @@ A Transformer block is: multi-head attention, add and norm (residual), feed-forw
 
 **Fine-tuning recipe:** load pretrained weights, add or reuse a task head, use a **small learning rate** (about $10^{-5}$) with AdamW for a few epochs, and use the tokenizer's `attention_mask` so padding is ignored.
 
-**Where to practice:** [Transformers_Solutions_Clean.ipynb](../Transformers_Exercise/Transformers_Solutions_Clean.ipynb) fine-tunes `bert-base-cased` with AdamW at $10^{-5}$ for COVID-tweet classification; [bert_spam_classification.ipynb](../Download%20files/bert_spam_classification.ipynb) freezes BERT and trains a small head for SMS spam; [gpt2_next_word_prediction.ipynb](../gpt2_next_word_prediction.ipynb) shows next-token prediction with GPT-2. Deep dive: [TRANSFORMERS_IN_DEPTH.md](../Krish_Naik_Bootcamp_DL/TRANSFORMERS_IN_DEPTH.md).
+**Where to practice:** [Transformers_Solutions_Clean.ipynb](../Transformers_Exercise/Transformers_Solutions_Clean.ipynb) fine-tunes `bert-base-cased` with AdamW at $10^{-5}$ for COVID-tweet classification; [bert_spam_classification.ipynb](../Download%20files/bert_spam_classification.ipynb) freezes BERT and trains a small head for SMS spam; [gpt2_next_word_prediction.ipynb](../gpt2_next_word_prediction.ipynb) shows next-token prediction with GPT-2. Deep dive: [TRANSFORMERS_IN_DEPTH.md](../Krish_Naik_Bootcamp_DL/TRANSFORMERS_IN_DEPTH.md). From scratch (attention, masks, multi-head, positional encoding, encoder block): [08_transformer_from_scratch.py](../concepts_code/08_transformer_from_scratch.py).
 
 **Gotchas**
 - Attention cost grows as $O(n^2)$ in sequence length.
@@ -310,5 +325,156 @@ Always plot **train and validation loss together**.
 | Tabular ANN app | [ann_churn/](../Krish_Naik_Bootcamp_DL/ann_churn) |
 | RNN sentiment app | [simple_rnn_imdb/](../Krish_Naik_Bootcamp_DL/simple_rnn_imdb) |
 | LSTM text app | [lstm_next_word/](../Krish_Naik_Bootcamp_DL/lstm_next_word) |
+| Backprop by hand, init, clipping | [01](../concepts_code/01_mlp_from_scratch_numpy.py), [02](../concepts_code/02_weight_init_and_gradient_flow.py) |
+| Optimizers and LR schedules | [03_optimizers_and_lr_schedules.py](../concepts_code/03_optimizers_and_lr_schedules.py) |
+| BatchNorm vs LayerNorm | [04_batchnorm_layernorm_dropout.py](../concepts_code/04_batchnorm_layernorm_dropout.py) |
+| Conv math, ResNet block | [05_cnn_shapes_and_resnet_block.py](../concepts_code/05_cnn_shapes_and_resnet_block.py) |
+| RNN/LSTM/GRU in PyTorch | [06_rnn_lstm_gru_pytorch.py](../concepts_code/06_rnn_lstm_gru_pytorch.py) |
+| Seq2seq + attention | [07_seq2seq_attention.py](../concepts_code/07_seq2seq_attention.py) |
+| Transformer from scratch | [08_transformer_from_scratch.py](../concepts_code/08_transformer_from_scratch.py) |
+| Autoencoder, VAE | [09_autoencoder_and_vae.py](../concepts_code/09_autoencoder_and_vae.py) |
+| GAN | [10_gan_1d.py](../concepts_code/10_gan_1d.py) |
+| Metrics, early stopping | [11_metrics_and_overfitting.py](../concepts_code/11_metrics_and_overfitting.py) |
+| Word embeddings | [12_word_embeddings_skipgram.py](../concepts_code/12_word_embeddings_skipgram.py) |
+| Save, load, export | [13_save_load_and_deploy_basics.py](../concepts_code/13_save_load_and_deploy_basics.py) |
 
-*Last updated: 2026-12-14*
+
+---
+
+# Part 2: Concepts added with runnable code
+
+Each section below has a small CPU-friendly script in [concepts_code/](../concepts_code/README.md).
+
+## 15. Weight initialization and gradient flow
+
+The scale of the initial weights decides whether signals (forward) and gradients (backward) keep a stable size through depth. With $n_{in}$ inputs per unit:
+
+| Scheme | Weight variance | Pairs with |
+|---|---|---|
+| Xavier / Glorot | $\mathrm{Var}(w)=\dfrac{2}{n_{in}+n_{out}}$ | tanh, sigmoid, linear |
+| Kaiming / He | $\mathrm{Var}(w)=\dfrac{2}{n_{in}}$ | ReLU family (ReLU zeroes half the inputs, hence the factor 2) |
+
+- **All-zero init** makes every unit in a layer identical (symmetry is never broken). Biases can be zero; weights cannot.
+- **Too small:** activations and gradients shrink layer by layer (vanishing). **Too large:** they blow up, or saturating activations pin at $\pm1$.
+- **Gradient clipping** rescales the gradient when its global norm exceeds a threshold: $g \leftarrow g\cdot\min\left(1,\dfrac{c}{\lVert g\rVert}\right)$. Call `clip_grad_norm_` between `backward()` and `step()`.
+- PyTorch's `nn.Linear` default (Kaiming-uniform with $a=\sqrt5$) is fine for shallow nets; set init explicitly for deep custom stacks.
+
+**Code:** [01_mlp_from_scratch_numpy.py](../concepts_code/01_mlp_from_scratch_numpy.py) (manual backprop and gradient checking), [02_weight_init_and_gradient_flow.py](../concepts_code/02_weight_init_and_gradient_flow.py) (per-layer gradient norms for each init and activation, clipping).
+
+## 16. Learning-rate schedules
+
+| Schedule | Shape | Typical use |
+|---|---|---|
+| StepLR | Multiply by $\gamma$ every $k$ epochs | Classic CNN training |
+| Cosine annealing | $\eta_t=\eta_{min}+\tfrac12(\eta_{max}-\eta_{min})(1+\cos\frac{\pi t}{T})$ | Default modern choice |
+| Linear warmup + cosine | Ramp up for the first few % of steps, then cosine | Transformers, large batches, fine-tuning |
+| OneCycle | Up to a max LR, then down below the start | Fast training of CNNs/MLPs |
+| ReduceLROnPlateau | Cut the LR when a monitored metric stalls | When you don't know the schedule in advance |
+
+**Gotchas:** epoch-based schedulers step once per epoch, per-batch ones (OneCycle, warmup) step after every `optimizer.step()`. `ReduceLROnPlateau.step()` needs the validation metric. Warmup matters for Adam-family optimizers because their early variance estimates are noisy.
+
+**Code:** [03_optimizers_and_lr_schedules.py](../concepts_code/03_optimizers_and_lr_schedules.py).
+
+## 17. Normalization layers: BatchNorm vs LayerNorm
+
+| | BatchNorm | LayerNorm |
+|---|---|---|
+| Normalizes over | The batch, per feature/channel | The features, per sample |
+| Train vs eval | Different: batch stats in training, running averages in eval | Identical |
+| Small batches | Noisy, breaks down at batch size 1-2 | Unaffected |
+| Typical home | CNNs | Transformers, RNNs |
+
+GroupNorm (channels split into groups, per sample) is the usual CNN choice when batches are tiny. In Transformers, **pre-norm** blocks ($x + f(\mathrm{LN}(x))$) train more stably than the original post-norm layout.
+
+**Code:** [04_batchnorm_layernorm_dropout.py](../concepts_code/04_batchnorm_layernorm_dropout.py).
+
+## 18. Classic CNN architectures
+
+| Model | Year | Key idea |
+|---|---|---|
+| LeNet-5 | 1998 | Conv, pool, conv, pool, FC: the template |
+| AlexNet | 2012 | Deeper, ReLU, Dropout, GPU training; started the deep learning wave on ImageNet |
+| VGG-16/19 | 2014 | Only 3x3 convs stacked deep (two 3x3 = one 5x5 receptive field with fewer parameters) |
+| GoogLeNet / Inception | 2014 | Parallel 1x1, 3x3, 5x5 branches; 1x1 convs to cut channels |
+| ResNet | 2015 | Residual connections $y=F(x)+x$ make 50-150+ layers trainable |
+| MobileNet | 2017 | Depthwise-separable convs for phones |
+| EfficientNet | 2019 | Scale depth, width and resolution together |
+| Vision Transformer (ViT) | 2020 | Split images into patches and use a Transformer encoder |
+
+Useful building blocks: **1x1 convolution** (mixes channels, changes channel count cheaply), **global average pooling** (replaces large FC layers and accepts any input size), and the **receptive field**, which grows by $(k-1)\times$(product of earlier strides) per layer.
+
+**Code:** [05_cnn_shapes_and_resnet_block.py](../concepts_code/05_cnn_shapes_and_resnet_block.py) (shape formula checked against `nn.Conv2d`, parameter counts, receptive field, a ResNet BasicBlock with a 1x1 projection shortcut).
+
+## 19. Autoencoders and VAEs
+
+- **Autoencoder:** encoder $\to$ low-dimensional bottleneck $z$ $\to$ decoder, trained to reconstruct the input. Uses: compression, denoising, anomaly detection (high reconstruction error = unusual), pretraining.
+- **Denoising AE:** corrupt the input, reconstruct the clean version, so the model learns structure rather than identity.
+- **VAE:** the encoder outputs a distribution $q(z\mid x)=\mathcal N(\mu,\sigma^2)$. Sample with the **reparameterization trick** $z=\mu+\sigma\odot\epsilon,\ \epsilon\sim\mathcal N(0,I)$ so gradients reach $\mu,\sigma$. Minimize the negative ELBO:
+
+$$\mathcal L = \underbrace{\mathbb E_{q}\big[-\log p(x\mid z)\big]}_{\text{reconstruction}} + \underbrace{\mathrm{KL}\big(q(z\mid x)\,\|\,\mathcal N(0,I)\big)}_{=\,-\frac12\sum(1+\log\sigma^2-\mu^2-\sigma^2)}$$
+
+The KL term keeps the latent space smooth, so decoding random $z\sim\mathcal N(0,I)$ produces realistic samples. A plain AE has no such guarantee.
+
+**Code:** [09_autoencoder_and_vae.py](../concepts_code/09_autoencoder_and_vae.py). Theory: [GENERATIVE_AND_INTERPRETABILITY.md](../Krish_Naik_Bootcamp_DL/GENERATIVE_AND_INTERPRETABILITY.md).
+
+## 20. GANs
+
+A generator $G(z)$ tries to fool a discriminator $D(x)$ that separates real from fake:
+
+$$\min_G\max_D\ \mathbb E_{x}\big[\log D(x)\big]+\mathbb E_{z}\big[\log(1-D(G(z)))\big]$$
+
+- Train alternately: a D step on real (label 1) and **detached** fakes (label 0), then a G step.
+- Use the **non-saturating** generator loss (maximize $\log D(G(z))$, i.e. label fakes as real); the original $\log(1-D(G(z)))$ gives tiny gradients early on.
+- Failure modes: **mode collapse** (G produces only a few kinds of output), oscillation, D winning too fast. Common fixes: Adam with $\beta_1=0.5$, label smoothing, spectral norm, WGAN-GP.
+- Diffusion models have overtaken GANs for most image generation, but GANs remain fast at sampling.
+
+**Code:** [10_gan_1d.py](../concepts_code/10_gan_1d.py).
+
+## 21. Evaluation metrics and class imbalance
+
+| Metric | Formula | Use when |
+|---|---|---|
+| Precision | $\dfrac{TP}{TP+FP}$ | False alarms are costly (spam filter) |
+| Recall | $\dfrac{TP}{TP+FN}$ | Misses are costly (fraud, disease, churn) |
+| F1 | $\dfrac{2PR}{P+R}$ | You need one number balancing both |
+| ROC-AUC | P(score of a random positive > random negative) | Ranking quality, threshold-free |
+| PR-AUC / average precision | Area under precision-recall curve | Rare positives (more informative than ROC-AUC there) |
+| MAE / RMSE / $R^2$ | | Regression; RMSE punishes large errors more |
+
+- On imbalanced data accuracy misleads: predicting "negative" always can score 95%.
+- Fixes: class weights (`BCEWithLogitsLoss(pos_weight=neg/pos)`, `CrossEntropyLoss(weight=...)`), resampling, focal loss, and **tuning the decision threshold on the validation set** (never the test set).
+
+**Code:** [11_metrics_and_overfitting.py](../concepts_code/11_metrics_and_overfitting.py) (metrics from scratch, threshold tuning, `pos_weight`, learning curves, an `EarlyStopping` class that restores the best weights).
+
+## 22. Word embeddings
+
+- **One-hot** vectors are huge and orthogonal: every pair of words has similarity 0.
+- **word2vec** (skip-gram or CBOW) learns dense vectors by predicting context words; negative sampling replaces the full softmax with a few "noise" words. **GloVe** factorizes co-occurrence counts. Both give one static vector per word.
+- **Contextual embeddings** (ELMo, BERT) give a different vector for each occurrence ("bank" of a river vs a bank account).
+- In PyTorch, `nn.Embedding(V, d)` is a trainable lookup table; `nn.Embedding.from_pretrained(weights, freeze=True)` loads GloVe/word2vec. Similarity is measured with cosine similarity.
+
+**Code:** [12_word_embeddings_skipgram.py](../concepts_code/12_word_embeddings_skipgram.py).
+
+## 23. Saving, loading and deployment basics
+
+- Save the **state_dict** (`torch.save(model.state_dict(), path)`), not the pickled model object, which breaks when code moves.
+- For resuming, checkpoint **model + optimizer + scheduler + epoch**.
+- Load with `map_location="cpu"` when the model was trained on GPU.
+- Serve with `model.eval()` and `torch.inference_mode()`; apply exactly the training preprocessing (scaler, encoders, tokenizer), stored next to the weights.
+- Export for Python-free serving with `torch.export` (current), TorchScript (older), or ONNX (`torch.onnx.export`) for ONNX Runtime/TensorRT.
+- Wrap `predict()` in FastAPI/Flask/Streamlit; validate inputs, pin versions, log predictions and monitor drift.
+
+**Code:** [13_save_load_and_deploy_basics.py](../concepts_code/13_save_load_and_deploy_basics.py).
+
+## 24. Practical training tricks (reference)
+
+| Trick | What it does | PyTorch |
+|---|---|---|
+| Mixed precision | float16/bfloat16 math for speed and memory | `torch.autocast` + `torch.amp.GradScaler` |
+| Gradient accumulation | Simulate a bigger batch: call `step()` every $k$ batches, divide loss by $k$ | manual loop |
+| Label smoothing | Targets like 0.9/0.1 instead of 1/0; reduces over-confidence | `CrossEntropyLoss(label_smoothing=0.1)` |
+| Overfit one batch first | If the model can't drive one batch to ~0 loss, the code has a bug | debugging habit |
+| LR range test | Increase LR exponentially for a few hundred steps; pick a value just below where loss explodes | manual loop |
+| Seeds and determinism | Reproducible experiments | `torch.manual_seed`, `cudnn.deterministic=True` |
+
+*Part 2 added: 2026-12-14*
