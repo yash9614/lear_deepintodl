@@ -5,7 +5,9 @@ Concepts: manual BatchNorm and LayerNorm checked against nn modules, running
 statistics, why model.eval() matters, inverted dropout scaling, and a quick
 training comparison of a deep MLP with and without normalization.
 
-Run:  python 04_batchnorm_layernorm_dropout.py         (a few seconds on CPU)
+Run:     python 04_batchnorm_layernorm_dropout.py   (~3 s on CPU)
+Expect:  manual BatchNorm/LayerNorm match the nn modules; the 8-layer MLP trains far better with normalization.
+Docs:    cheat sheet §6, §17 | DL_MATH §8, §13 | diagrams 22, 26 (see docs/README.md)
 """
 import torch
 import torch.nn as nn

@@ -5,7 +5,9 @@ Concepts: optimizer comparison on the same model and data, StepLR,
 CosineAnnealingLR, linear warmup + cosine, OneCycleLR, ReduceLROnPlateau,
 and where scheduler.step() goes.
 
-Run:  python 03_optimizers_and_lr_schedules.py        (about 10 seconds on CPU)
+Run:     python 03_optimizers_and_lr_schedules.py   (~5 s on CPU)
+Expect:  validation accuracy for each optimizer and the LR trace of each schedule.
+Docs:    cheat sheet §5, §16 | DL_MATH §7 | diagram 24 (see docs/README.md)
 """
 import math
 import torch

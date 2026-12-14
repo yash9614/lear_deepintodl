@@ -9,7 +9,9 @@ seeds, and a tiny predict() function shaped like an API handler.
 
 Files are written to a temporary folder and deleted at the end.
 
-Run:  python 13_save_load_and_deploy_basics.py         (a few seconds on CPU)
+Run:     python 13_save_load_and_deploy_basics.py   (~3 s on CPU)
+Expect:  checkpoint round-trips, exported model matches eager output, deployment checklist.
+Docs:    cheat sheet §23 | diagram 32 (see docs/README.md)
 """
 import json
 import os

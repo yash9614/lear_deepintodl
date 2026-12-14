@@ -4,7 +4,9 @@
 Concepts: why init scale matters, Xavier/Glorot vs Kaiming/He, sigmoid vs ReLU
 in deep stacks, per-layer gradient norms, clip_grad_norm_.
 
-Run:  python 02_weight_init_and_gradient_flow.py     (a few seconds on CPU)
+Run:     python 02_weight_init_and_gradient_flow.py   (~2 s on CPU)
+Expect:  per-layer gradient norms collapse with tiny weights or sigmoid, stay healthy with ReLU + Kaiming; clipping rescales the global norm to 1.
+Docs:    cheat sheet §15 | DL_MATH §13 | diagram 35 (see docs/README.md)
 """
 import torch
 import torch.nn as nn

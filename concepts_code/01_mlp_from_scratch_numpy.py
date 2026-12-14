@@ -4,7 +4,9 @@
 Concepts: perceptron -> MLP, forward pass, chain rule, gradient descent,
 numerical gradient checking, why non-linearity matters (XOR).
 
-Run:  python 01_mlp_from_scratch_numpy.py            (about 2 seconds on CPU)
+Run:     python 01_mlp_from_scratch_numpy.py   (~1 s on CPU)
+Expect:  a linear model stays near 50% on XOR; analytic and numeric gradients agree to ~1e-9; the MLP reaches ~99%.
+Docs:    cheat sheet §1, §4 | DL_MATH §2, §6 | diagram 23 (see docs/README.md)
 """
 import numpy as np
 

@@ -12,7 +12,9 @@ using the last hidden state, gradient clipping, parameter counts
 (LSTM has 4 gate matrices, GRU 3, RNN 1), forget-gate bias init,
 gradient flow through time, packed sequences for variable length.
 
-Run:  python 06_rnn_lstm_gru_pytorch.py                (about 30 seconds on CPU)
+Run:     python 06_rnn_lstm_gru_pytorch.py   (~10 s on CPU)
+Expect:  gradient reaching t=0 is ~0 for the plain RNN, ~1e-23 for the GRU, but ~1e-3 for the LSTM with forget-bias 1.
+Docs:    cheat sheet §9 | DL_MATH §10 | diagrams 10, 11 (see docs/README.md)
 """
 import torch
 import torch.nn as nn

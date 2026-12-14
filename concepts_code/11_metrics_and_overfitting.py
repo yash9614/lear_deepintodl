@@ -6,7 +6,9 @@ by hand, why accuracy misleads on imbalanced data, threshold tuning on a
 validation set, class weighting (pos_weight), learning curves, and a reusable
 EarlyStopping helper that keeps the best weights.
 
-Run:  python 11_metrics_and_overfitting.py             (about 10 seconds on CPU)
+Run:     python 11_metrics_and_overfitting.py   (~5 s on CPU)
+Expect:  "always negative" scores 95% accuracy with 0 recall; early stopping restores the best epoch.
+Docs:    cheat sheet §13, §21 | DL_MATH §4 | diagrams 21, 25 (see docs/README.md)
 """
 import copy
 import torch
