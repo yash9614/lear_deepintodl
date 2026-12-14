@@ -1,107 +1,118 @@
 # lear_deepintodl
 
-A hands-on **Deep Learning study repository**: a structured learning path, concept notes with formulas and diagrams, solved PyTorch practice notebooks, quizzes, and small Streamlit apps.
+**A hands-on deep learning study repo:** one roadmap, concept notes with formulas and diagrams, solved PyTorch notebooks, 16 runnable concept scripts, and 203 interview questions with answers.
 
-It combines Krish Naik bootcamp materials (sourced from [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience)), Codebasics Deep Learning exercises and takeaway PDFs, and foundational concepts from *Fundamentals of Deep Learning* (Buduma et al.).
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20demos-EE4C2C?logo=pytorch&logoColor=white)
+![Roadmap](https://img.shields.io/badge/roadmap-11%20phases-blueviolet)
+![Cheat sheet](https://img.shields.io/badge/cheat%20sheet-28%20sections-informational)
+![Diagrams](https://img.shields.io/badge/diagrams-41-informational)
+![Interview Q&A](https://img.shields.io/badge/interview%20Q%26A-203-success)
+![Concept scripts](https://img.shields.io/badge/concept%20scripts-16-success)
 
-> 🗺️ **Start here: [the Deep Learning Roadmap (ROADMAP.md)](ROADMAP.md)**: 11 phases from prerequisites to deployment/MLOps and a capstone, each with goals, must-know concepts, links to the notebooks and scripts in this repo, a checklist, a mini-project and a time estimate.
+It combines Krish Naik bootcamp material (from [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience)), Codebasics Deep Learning exercises and takeaway PDFs, and notes on *Fundamentals of Deep Learning* (Buduma, Buduma and Papa).
 
-> **Fastest way in:** read the [Concepts Cheat Sheet](docs/DL_CONCEPTS_CHEATSHEET.md), skim the [Diagrams](docs/DL_DIAGRAMS.md), then follow the [Learning Roadmap](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md) phase by phase.
+## Start here
+
+1. **Pick your pace in the [ROADMAP](ROADMAP.md):** 11 phases, prerequisites to deployment and a capstone, about 14 to 18 weeks at 1 to 2 hours a day.
+2. **Learn a phase:** read its [cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) sections, glance at the [diagram](docs/DL_DIAGRAMS.md), run the matching [script](concepts_code/README.md) and notebook.
+3. **Check yourself:** tick the [must-know items](docs/MUST_KNOW_CONCEPTS.md) and answer the [interview questions](docs/DL_INTERVIEW_QUESTIONS.md) out loud.
+4. **Lost?** The [docs map](docs/README.md) says which document answers which question.
+
+In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/run_all.py` to see every concept in action (about a minute on a laptop CPU).
 
 ## Contents
 
+- [Start here](#start-here)
 - [What is in this repo](#what-is-in-this-repo)
 - [Learning path](#learning-path)
-- [Concepts and diagrams](#concepts-and-diagrams)
+- [Docs map](#docs-map)
 - [Practice notebooks](#practice-notebooks)
 - [Concept code](#concept-code)
 - [Streamlit apps](#streamlit-apps)
-- [Prerequisites and setup](#prerequisites-and-setup)
+- [Setup](#setup)
+- [How to use this repo](#how-to-use-this-repo)
 - [Repository structure](#repository-structure)
 - [Reference repository](#reference-repository)
-- [How to study with this repo](#how-to-study-with-this-repo)
+- [Maintenance](#maintenance)
 
 ---
 
 ## What is in this repo
 
-| Area | What you get | Start with |
+| Area | What you get | Open |
 |---|---|---|
-| Roadmap | 11-phase path (prerequisites → deployment/MLOps → capstone), 14 to 18 weeks, with checklists and mini-projects | [ROADMAP.md](ROADMAP.md) |
-| Concepts | Formula-first cheat sheet (24 sections) with gotchas, plus 41 Mermaid diagrams | [docs/DL_CONCEPTS_CHEATSHEET.md](docs/DL_CONCEPTS_CHEATSHEET.md) |
-| Math | Derivations: backprop, softmax + CE, Adam, BatchNorm/LayerNorm, conv arithmetic, LSTM, attention and √d_k, VAE ELBO, GAN minimax | [docs/DL_MATH.md](docs/DL_MATH.md) |
-| Must-know concepts | 50-item checklist (40 core + 10 book extras) with formulas and links | [docs/MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md) |
-| Concept code | 16 small runnable PyTorch scripts: loss landscape and momentum, interpretability and score matching on top of backprop by hand, init, LR schedules, LayerNorm, ResNet block, LSTM, attention, Transformer, VAE, GAN, metrics, embeddings, deployment | [concepts_code/](concepts_code/README.md) |
-| Learning path (original) | 7-phase roadmap with checkpoints, 4 to 8 weeks | [DL_LEARNING_ROADMAP.md](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md) |
-| Practice | Solved PyTorch notebooks (clean versions plus full solutions) | [Practice notebooks](#practice-notebooks) |
-| Revision | 32 DL MCQs, 40 ML MCQs, 203 interview questions with answers | [DL_INTERVIEW_QUESTIONS.md](docs/DL_INTERVIEW_QUESTIONS.md) · [QUIZ.md](Krish_Naik_Bootcamp_DL/QUIZ.md) |
-| Gap analysis | What is covered, what was added, bugs found in existing notebooks (now fixed) and a changelog | [docs/GAP_ANALYSIS.md](docs/GAP_ANALYSIS.md) |
-| Projects | Streamlit apps and a must-do project list | [MUST_DO_PROJECTS.md](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md) |
-| Course material | Codebasics takeaway PDFs for chapters 7 to 13 | [Repository structure](#repository-structure) |
-| Resources | Free books, courses, key papers and free compute (links checked) | [docs/RESOURCES.md](docs/RESOURCES.md) |
-| Book notes | Chapter-by-chapter notes (ch. 1-11) on *Fundamentals of Deep Learning* (Buduma et al., 2nd ed.), mapped to the math, diagrams, questions and code in this repo | [docs/pdf_notes/fundamentals_of_dl/](docs/pdf_notes/fundamentals_of_dl/README.md) |
+| Roadmap | 11 phases with goals, checklists, mini-projects and time estimates | [ROADMAP.md](ROADMAP.md) |
+| Concepts | 28-section formula-first cheat sheet with gotchas | [Cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) |
+| Math | 20 sections of short derivations (backprop to score matching) | [Math for DL](docs/DL_MATH.md) |
+| Diagrams | 41 Mermaid diagrams: flows, architectures, "what to do when" trees | [Diagrams](docs/DL_DIAGRAMS.md) |
+| Checklist | 50 must-know concepts to tick off | [Must-know](docs/MUST_KNOW_CONCEPTS.md) |
+| Interview prep | 203 questions with spoken-length answers, in four parts | [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) |
+| Code | 16 runnable CPU demos plus solved notebooks | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
+| Book notes | Chapters 1–11 of *Fundamentals of Deep Learning*, mapped to the rest | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) |
+| Course notes | Original Krish Naik notes, quizzes (32 DL + 40 ML MCQs), project ideas | [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md) |
+| Resources | Free books, courses and papers (links checked) | [Resources](docs/RESOURCES.md) |
 
 ---
 
 ## Learning path
 
-The detailed, up-to-date version with checklists, mini-projects and time estimates is **[ROADMAP.md](ROADMAP.md)**. The overview below follows the original 7-phase plan.
+The [ROADMAP](ROADMAP.md) is the single source for the path; this table only points into it. Vision (phases 4–5) and sequence (6–7) branches can be done in either order.
 
 ```mermaid
-flowchart TD
-    A["Phase 0: Prerequisites"] --> B["Phase 1: Neural Networks"]
-    B --> C["Phase 2: Training and Regularization"]
-    C --> D["Phase 3: CNNs and Transfer Learning"]
-    D --> E["Phase 4: Sequence Models"]
-    E --> F["Phase 5: Attention and Transformers"]
-    F --> G["Phase 6: Consolidation and Projects"]
-
-    style A fill:#e1f5fe
-    style B fill:#fff3e0
-    style C fill:#fff3e0
-    style D fill:#e8f5e9
-    style E fill:#e8f5e9
-    style F fill:#f3e5f5
-    style G fill:#fce4ec
+flowchart LR
+    P0["0 Prerequisites"] --> P1["1 Neural networks"] --> P2["2 Optimization"] --> P3["3 Regularization<br/>and tuning"]
+    P3 --> P4["4 CNNs"] --> P5["5 Transfer<br/>learning"]
+    P3 --> P6["6 RNN, LSTM,<br/>GRU"] --> P7["7 Transformers"]
+    P5 --> P8["8 Generative<br/>models"]
+    P7 --> P8
+    P8 --> P9["9 Deployment<br/>and MLOps"] --> P10["10 Capstone"]
 ```
 
-| Phase | Focus | Concepts | Key practice |
-|---|---|---|---|
-| 0 | Prerequisites | Supervised learning, validation split, bias-variance | [ML_QUIZ.md](Krish_Naik_Bootcamp_DL/ML_QUIZ.md) as a self-check |
-| 1 | Neural networks | Neuron, activations, losses, backprop, training loop | [Neural Networks notebook](NeuralNetworks_PyTorch_Exercise/Neural_Networks_PyTorch_Solutions_Clean.ipynb) |
-| 2 | Training and regularization | Optimizers, Dropout, weight decay, BatchNorm, tuning | [Training Algorithms](Model_Optimization_Training_Exercises/Training_Algorithms_Solutions_Clean.ipynb) · [Regularization](Model_Optimization_Regularization_Exercise/Regularization_Solutions_Clean.ipynb) · [Hyperparameter Tuning](Model_Optimization_HyperparameterTuning_Exercise/Hyperparameter_Tuning_Solutions_Clean.ipynb) |
-| 3 | CNNs | Convolution, pooling, augmentation, transfer learning | [CNN notebook](CNN_Exercise/CNNs_Solutions_Clean.ipynb) · [Transfer Learning](CNN_Exercise/Transfer_Learning_Solutions_Clean.ipynb) · [Self-study: Visual Sort](SelfStudy_IndustryCV_VisualSort/README.md) |
-| 4 | Sequence models | Embeddings, RNN, LSTM, GRU, seq2seq | [Streamlit apps](#streamlit-apps) · [Reference repo notebooks](docs/REFERENCE_REPO_MAP.md) · [CH12 takeaways](DL_Takeaways_CH12.pdf) |
-| 5 | Transformers | Attention, multi-head, BERT fine-tuning, GPT-2 | [Transformers notebook](Transformers_Exercise/Transformers_Solutions_Clean.ipynb) · [GPT-2 notebook](gpt2_next_word_prediction.ipynb) |
-| 6 | Consolidation | Revision and an end-to-end project | [Quizzes](Krish_Naik_Bootcamp_DL/QUIZ.md) · [Must-do projects](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md) |
+| Phase | Focus | Practice in this repo |
+|---|---|---|
+| 0 | [Prerequisites](ROADMAP.md#phase-0-prerequisites-python-numpy-and-math) | [ML quiz](Krish_Naik_Bootcamp_DL/ML_QUIZ.md) as a self-check · [Math §1–3](docs/DL_MATH.md#1-vectors-matrices-and-shapes) |
+| 1 | [Neural networks](ROADMAP.md#phase-1-neural-networks-ann) | [Neural networks notebook](NeuralNetworks_PyTorch_Exercise/Neural_Networks_PyTorch_Solutions_Clean.ipynb) · script [01](concepts_code/01_mlp_from_scratch_numpy.py) |
+| 2 | [Optimization](ROADMAP.md#phase-2-optimization) | [Training algorithms notebook](Model_Optimization_Training_Exercises/Training_Algorithms_Solutions_Clean.ipynb) · scripts [02](concepts_code/02_weight_init_and_gradient_flow.py), [03](concepts_code/03_optimizers_and_lr_schedules.py), [14](concepts_code/14_loss_landscape_and_momentum.py) |
+| 3 | [Regularization and tuning](ROADMAP.md#phase-3-regularization-and-tuning) | [Regularization](Model_Optimization_Regularization_Exercise/Regularization_Solutions_Clean.ipynb) · [Hyperparameter tuning](Model_Optimization_HyperparameterTuning_Exercise/Hyperparameter_Tuning_Solutions_Clean.ipynb) · script [04](concepts_code/04_batchnorm_layernorm_dropout.py) |
+| 4 | [Convolutional neural networks](ROADMAP.md#phase-4-convolutional-neural-networks) | [CNN notebook](CNN_Exercise/CNNs_Solutions_Clean.ipynb) · script [05](concepts_code/05_cnn_shapes_and_resnet_block.py) |
+| 5 | [Transfer learning](ROADMAP.md#phase-5-transfer-learning) | [Transfer learning notebook](CNN_Exercise/Transfer_Learning_Solutions_Clean.ipynb) · [Visual Sort self-study](SelfStudy_IndustryCV_VisualSort/README.md) |
+| 6 | [Sequence models](ROADMAP.md#phase-6-sequence-models-rnn-lstm-gru) | [Streamlit apps](#streamlit-apps) · scripts [06](concepts_code/06_rnn_lstm_gru_pytorch.py), [12](concepts_code/12_word_embeddings_skipgram.py) |
+| 7 | [Attention and Transformers](ROADMAP.md#phase-7-attention-and-transformers) | [Transformers notebook](Transformers_Exercise/Transformers_Solutions_Clean.ipynb) · [GPT-2 notebook](gpt2_next_word_prediction.ipynb) · scripts [07](concepts_code/07_seq2seq_attention.py), [08](concepts_code/08_transformer_from_scratch.py) |
+| 8 | [Generative models](ROADMAP.md#phase-8-generative-models) | Scripts [09](concepts_code/09_autoencoder_and_vae.py), [10](concepts_code/10_gan_1d.py), [16](concepts_code/16_score_matching_and_langevin.py) |
+| 9 | [Evaluation, deployment and MLOps basics](ROADMAP.md#phase-9-evaluation-deployment-and-mlops-basics) | Scripts [11](concepts_code/11_metrics_and_overfitting.py), [13](concepts_code/13_save_load_and_deploy_basics.py), [15](concepts_code/15_interpretability_permutation_and_pdp.py) |
+| 10 | [Capstone and interview prep](ROADMAP.md#phase-10-capstone-and-interview-prep) | [Must-do projects](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md) · [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) |
+
+The shorter, course-only version (7 phases, 4 to 8 weeks) is [DL_LEARNING_ROADMAP.md](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md).
 
 ---
 
-## Concepts and diagrams
+## Docs map
 
-New in the `docs/` folder:
+Each document has one job; they link to each other instead of repeating. Full guide: [docs/README.md](docs/README.md).
 
-| Document | What it covers |
-|---|---|
-| [DL Concepts Cheat Sheet](docs/DL_CONCEPTS_CHEATSHEET.md) | Neurons, activations, losses, backprop, optimizers, regularization, tuning, CNNs, RNN/LSTM/GRU, attention, Transformers, data preparation, reading loss curves; Part 2 adds initialization, LR schedules, LayerNorm, classic CNN architectures, autoencoders/VAE, GANs, metrics, embeddings, deployment and training tricks. Each section has formulas, the notebook or script to practice in, and common gotchas. |
-| [DL Diagrams](docs/DL_DIAGRAMS.md) | 41 diagrams: roadmap, training loop, forward and backward flow, activation and loss chooser, curve diagnosis, regularization map, this repo's CNN shapes, ResNet18 transfer learning, text pipeline, LSTM cell, attention, Transformer block, BERT fine-tuning, tabular deployment flow, repo map, residual block, VAE, GAN step, causal mask, early stopping, normalization chooser; Part 3 adds a backprop computational graph, optimizer family tree, bias-variance flow, BatchNorm vs LayerNorm axes, QKV attention, multi-head attention, Transformer families, LoRA, RAG, MLOps pipeline, a debugging flowchart and the KV cache; Part 4 adds why training is hard, style transfer, PCA vs autoencoders, word2vec, beam search, the three generative families and an interpretability chooser. |
-| [Math for DL](docs/DL_MATH.md) | 20 sections of derivations in GitHub math (sections 16-20 add the Hessian, information theory, Gram matrices, PCA/SVD and score matching): shapes, chain rule, Jacobians, losses, softmax + CE gradient, 2-layer backprop, GD/momentum/Adam, BatchNorm/LayerNorm, conv arithmetic, RNN/LSTM, attention, positional encoding, initialization, KL and the VAE ELBO, GAN minimax. |
-| [Must-Know Concepts](docs/MUST_KNOW_CONCEPTS.md) | 50 concepts as a checklist (40 core + 10 extras from the book notes), each with a formula or one-line explanation and a link to the math, diagram or code. |
-| [Resources](docs/RESOURCES.md) | Free books, courses, explainers, key papers by roadmap phase, and free compute. |
-| [DL Interview Questions](docs/DL_INTERVIEW_QUESTIONS.md) | 203 questions with answers: all 73 in the original bank, 60 new questions (basic to advanced) on initialization, schedules, normalization, architectures, generative models, metrics, debugging and deployment, and Part C (40) on math derivations, coding, debugging scenarios and recent topics (LoRA, RAG, quantization, mixed precision, KV cache), and Part D (30) from *Fundamentals of Deep Learning*. |
-| [Gap Analysis](docs/GAP_ANALYSIS.md) | Coverage matrix against a full DL curriculum, run log for the concept scripts, bugs found in existing code (fixed in update 3) and a changelog. |
-| [Reference Repo Map](docs/REFERENCE_REPO_MAP.md) | What lives in the reference repo's `DL/` folder, how Keras maps to PyTorch, notes on the reference notebooks, and how to run the apps. |
+| Document | Role | Size |
+|---|---|---|
+| [Cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) | Quick reference: idea → formula → gotcha → where to practise | 28 sections |
+| [Math for DL](docs/DL_MATH.md) | Why the formulas hold (includes the [notation box](docs/DL_MATH.md#notation-used-in-this-repo)) | 20 sections |
+| [Diagrams](docs/DL_DIAGRAMS.md) | Pictures of processes, architectures and decisions | 41 diagrams |
+| [Must-know concepts](docs/MUST_KNOW_CONCEPTS.md) | Self-test checklist, one line each | 50 items (40 core + 10 book extras) |
+| [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) | Practise answering out loud | 203 questions (A 73 · B 60 · C 40 · D 30) |
+| [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) | Chapter-level depth, each linked back to the sections above | 11 chapters |
+| [Resources](docs/RESOURCES.md) | Free books, courses, papers, compute | checked links |
+| [Gap analysis](docs/GAP_ANALYSIS.md) · [CHANGELOG](CHANGELOG.md) | What is covered, bugs found and fixed, history of each update | |
+| [Reference repo map](docs/REFERENCE_REPO_MAP.md) | Keras → PyTorch table for the source repo | |
 
-Existing deep-dive notes (all in [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md)):
+Original course notes (all in [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md)):
 
 | Document | Description |
 |---|---|
 | [Most Important Concepts](Krish_Naik_Bootcamp_DL/MOST_IMPORTANT_CONCEPTS.md) | Highlighted must-master ideas and beginner mistakes |
 | [Industry Practical Patterns](Krish_Naik_Bootcamp_DL/INDUSTRY_PRACTICAL_PATTERNS.md) | Common techniques and sensible defaults |
-| [Interview Questions](Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md) | Questions with industrial relevance |
+| [Interview Questions](Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md) | The original 73-question list (answers are in Interview Q&A, Part A) |
 | [Transformers in Depth](Krish_Naik_Bootcamp_DL/TRANSFORMERS_IN_DEPTH.md) | Attention math, architecture, variants |
 | [Fundamentals DL Summary](Krish_Naik_Bootcamp_DL/FUNDAMENTALS_DL_SUMMARY.md) | High-level book takeaways |
-| [Foundations Supplement](Krish_Naik_Bootcamp_DL/FOUNDATIONS_SUPPLEMENT.md) | Entropy and KL, backprop intuition, mini-batch theory, linear algebra |
+| [Foundations Supplement](Krish_Naik_Bootcamp_DL/FOUNDATIONS_SUPPLEMENT.md) | Entropy and KL, backprop intuition, minibatch theory, linear algebra |
 | [Expanded Concepts](Krish_Naik_Bootcamp_DL/BOOK_CONCEPTS_EXPANDED.md) | Optimizers, CNNs, autoencoders |
 | [Generative and Interpretability](Krish_Naik_Bootcamp_DL/GENERATIVE_AND_INTERPRETABILITY.md) | GANs, VAEs, interpretability |
 | [Reinforcement Learning](Krish_Naik_Bootcamp_DL/REINFORCEMENT_LEARNING_SUMMARY.md) | MDPs, policy gradients, DQN |
@@ -111,34 +122,20 @@ Existing deep-dive notes (all in [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL
 
 ```mermaid
 flowchart LR
-    DATA["Data and preprocessing"] --> MODEL["Model: layers and activations"]
+    DATA["Data and<br/>preprocessing"] --> MODEL["Model:<br/>layers and activations"]
     MODEL --> LOSS["Loss function"]
     LOSS --> BP["Backpropagation"]
     BP --> OPT["Optimizer update"]
     OPT --> MODEL
-    MODEL --> EVAL["Validation: curves and metrics"]
-    EVAL --> REG["Regularization and tuning"]
+    MODEL --> EVAL["Validation:<br/>curves and metrics"]
+    EVAL --> REG["Regularization<br/>and tuning"]
     REG --> MODEL
-    MODEL --> ARCH["Architectures: CNN, RNN/LSTM, Transformer"]
+    MODEL --> ARCH["Architectures:<br/>CNN, RNN/LSTM, Transformer"]
 ```
 
 ---
 
 ## Practice notebooks
-
-```mermaid
-graph LR
-    A["Foundations"] --> B["Neural Nets"]
-    B --> C["Optimizers"]
-    C --> D["Regularization"]
-    D --> E["Tuning"]
-    E --> F["CNNs"]
-    F --> G["Transfer Learning"]
-    G --> H["Transformers"]
-
-    style A fill:#bbdefb
-    style H fill:#c8e6c9
-```
 
 | Topic | Clean solution notebook | Dataset |
 |---|---|---|
@@ -154,11 +151,13 @@ Each exercise folder also holds the blank exercise notebook and the full solutio
 
 Extra notebooks: [gpt2_next_word_prediction.ipynb](gpt2_next_word_prediction.ipynb) (GPT-2 next-token prediction) and [bert_spam_classification.ipynb](Download%20files/bert_spam_classification.ipynb) (frozen BERT plus a small head for SMS spam).
 
+Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scaler leakage, IMDB app word ids) have been fixed; details and verification are in [GAP_ANALYSIS](docs/GAP_ANALYSIS.md#bugs-and-quirks-found-in-existing-code).
+
 ---
 
 ## Concept code
 
-[concepts_code/](concepts_code/README.md) holds 16 small PyTorch scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds with synthetic data:
+[concepts_code/](concepts_code/README.md) holds 16 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
 
 | # | Script | Concept |
 |---|---|---|
@@ -175,8 +174,15 @@ Extra notebooks: [gpt2_next_word_prediction.ipynb](gpt2_next_word_prediction.ipy
 | 11 | [metrics_and_overfitting](concepts_code/11_metrics_and_overfitting.py) | Precision/recall/F1/AUC, thresholds, early stopping |
 | 12 | [word_embeddings_skipgram](concepts_code/12_word_embeddings_skipgram.py) | word2vec skip-gram |
 | 13 | [save_load_and_deploy_basics](concepts_code/13_save_load_and_deploy_basics.py) | Checkpoints, inference mode, export |
+| 14 | [loss_landscape_and_momentum](concepts_code/14_loss_landscape_and_momentum.py) | Identifiability, saddles, ill-conditioning vs momentum |
+| 15 | [interpretability_permutation_and_pdp](concepts_code/15_interpretability_permutation_and_pdp.py) | Permutation importance, partial dependence, correlated features |
+| 16 | [score_matching_and_langevin](concepts_code/16_score_matching_and_langevin.py) | Score function, Langevin dynamics, denoising score matching |
 
-Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scaler leakage, IMDB app word ids) have been fixed; details and verification are in [docs/GAP_ANALYSIS.md](docs/GAP_ANALYSIS.md#bugs-and-quirks-found-in-existing-code).
+```bash
+pip install -r concepts_code/requirements.txt
+python concepts_code/run_all.py            # all 16, pass/fail table
+python concepts_code/run_all.py 03 08      # just these
+```
 
 ---
 
@@ -192,7 +198,7 @@ Three small apps in [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md#pr
 
 ---
 
-## Prerequisites and setup
+## Setup
 
 **You should already know:** Python, NumPy, Pandas, basic supervised learning (train/validation/test, overfitting, metrics). The [ML quiz](Krish_Naik_Bootcamp_DL/ML_QUIZ.md) is a quick check.
 
@@ -214,44 +220,60 @@ For the Streamlit apps, use each app's own `requirements.txt` (it pins TensorFlo
 
 ---
 
+## How to use this repo
+
+**The study loop** (per roadmap phase):
+
+1. Read the matching [cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) section and look at its [diagram](docs/DL_DIAGRAMS.md).
+2. Run the matching [concept script](concepts_code/README.md) and the clean notebook.
+3. Change one thing (learning rate, a layer, Dropout) and note the effect on train and validation loss.
+4. Check the derivation in [Math for DL](docs/DL_MATH.md) when a formula feels like magic.
+5. Answer the matching [interview questions](Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md) out loud, then compare with the [answers](docs/DL_INTERVIEW_QUESTIONS.md).
+6. Tick the [must-know items](docs/MUST_KNOW_CONCEPTS.md); test yourself with the [DL quiz](Krish_Naik_Bootcamp_DL/QUIZ.md).
+7. After phase 7, build a project from [MUST_DO_PROJECTS.md](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md).
+
+**Other ways in**
+
+| If you want to… | Go to |
+|---|---|
+| Prepare for interviews in a week | [Docs map: reading orders](docs/README.md#suggested-reading-orders) |
+| Read the book alongside | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md), then the roadmap's [companion reading](ROADMAP.md#companion-reading-fundamentals-of-deep-learning) |
+| Look up one formula | [Cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md), then [Math](docs/DL_MATH.md) for the derivation |
+| Understand notation | [Notation box](docs/DL_MATH.md#notation-used-in-this-repo) |
+
+---
+
 ## Repository structure
 
 ```text
 lear_deepintodl/
 ├── README.md                              # you are here
 ├── ROADMAP.md                             # 11-phase study roadmap with checklists
-├── docs/                                  # concepts, math, diagrams, interview answers, gap analysis
-│   ├── DL_CONCEPTS_CHEATSHEET.md
-│   ├── DL_DIAGRAMS.md
-│   ├── DL_INTERVIEW_QUESTIONS.md
-│   ├── DL_MATH.md
-│   ├── MUST_KNOW_CONCEPTS.md
-│   ├── RESOURCES.md
-│   ├── pdf_notes/fundamentals_of_dl/      # chapter notes (ch. 1-11) + index
-│   ├── GAP_ANALYSIS.md
-│   └── REFERENCE_REPO_MAP.md
-├── concepts_code/                         # 16 runnable PyTorch concept demos
-├── Krish_Naik_Bootcamp_DL/                # roadmap, notes, quizzes, interview prep, apps
-│   ├── DL_LEARNING_ROADMAP.md
-│   ├── MOST_IMPORTANT_CONCEPTS.md ...     # concept notes (see tables above)
-│   ├── QUIZ.md, ML_QUIZ.md
-│   └── ann_churn/, simple_rnn_imdb/, lstm_next_word/   # Streamlit apps
+├── CHANGELOG.md, CONTRIBUTING.md          # update history; conventions, checks, cleanup candidates
+├── docs/                                  # concepts, math, diagrams, interview answers (start at docs/README.md)
+│   ├── README.md                          # docs map
+│   ├── DL_CONCEPTS_CHEATSHEET.md, DL_MATH.md, DL_DIAGRAMS.md
+│   ├── MUST_KNOW_CONCEPTS.md, DL_INTERVIEW_QUESTIONS.md
+│   ├── RESOURCES.md, GAP_ANALYSIS.md, REFERENCE_REPO_MAP.md
+│   └── pdf_notes/fundamentals_of_dl/      # chapter notes (ch. 1-11) + index
+├── concepts_code/                         # 16 runnable concept demos, run_all.py, requirements.txt
+├── tools/                                 # doc checks (links, math, Mermaid) and a ready-to-enable CI workflow
+├── Krish_Naik_Bootcamp_DL/                # original notes, quizzes, interview prep, Streamlit apps
 ├── PyTorch_Exercise/                      # Phase 1: tensors and PyTorch basics
 ├── NeuralNetworks_PyTorch_Exercise/       # Phase 1: first network (habitat data)
-├── NeuralNetworks_Training_Exercise/      # Phase 1-2: training on agriculture data
+├── NeuralNetworks_Training_Exercise/      # Phases 1-2: training on agriculture data
 ├── Model_Optimization_Training_Exercises/       # Phase 2: optimizers
-├── Model_Optimization_Regularization_Exercise/  # Phase 2: Dropout, L2, BatchNorm
-├── Model_Optimization_HyperparameterTuning_Exercise/  # Phase 2: grid, random, Optuna
-├── CNN_Exercise/                          # Phase 3: CNN and transfer learning
-├── SelfStudy_IndustryCV_VisualSort/       # Phase 3: transfer-learning self-study
-├── Transformers_Exercise/                 # Phase 5: BERT fine-tuning
-├── gpt2_next_word_prediction.ipynb        # Phase 5: GPT-2 demo
+├── Model_Optimization_Regularization_Exercise/  # Phase 3: Dropout, L2, BatchNorm
+├── Model_Optimization_HyperparameterTuning_Exercise/  # Phase 3: grid, random, Optuna
+├── CNN_Exercise/                          # Phases 4-5: CNN and transfer learning
+├── SelfStudy_IndustryCV_VisualSort/       # Phase 5: transfer-learning self-study
+├── Transformers_Exercise/                 # Phase 7: BERT fine-tuning
+├── gpt2_next_word_prediction.ipynb        # Phase 7: GPT-2 demo
 ├── Download files/                        # BERT spam classification + SMS spam data
 ├── colab_solutions/                       # 10 Colab-ready solved notebooks
 ├── cmqs of ld/                            # extra DL/PyTorch quiz answers
 ├── DL_Takeaways_CH7.pdf ... CH13.pdf      # Codebasics chapter takeaways
-├── DeepLearning.docx                      # course notes document
-├── ML_Quiz_Txt.txt                        # plain-text ML quiz
+├── DeepLearning.docx, ML_Quiz_Txt.txt     # course notes document; plain-text ML quiz
 ├── TELUSKO_Plan.txt, Telusko_Agentic_AI_Python_Playbook.pdf  # agentic AI material (outside the DL core)
 └── random_files/                          # miscellaneous reference files
 ```
@@ -264,17 +286,10 @@ Codebasics chapter map: CH7 PyTorch neural networks, CH8 optimizers, CH9 regular
 
 The Keras notebooks, datasets, trained models and PDF slides that this repo's notes were built from live in [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/DL). The [Reference Repo Map](docs/REFERENCE_REPO_MAP.md) lists each file, the concept it teaches, where it is covered here, and a Keras to PyTorch translation table.
 
----
+## Maintenance
 
-## How to study with this repo
-
-1. Read the matching section of the [Concepts Cheat Sheet](docs/DL_CONCEPTS_CHEATSHEET.md), look at its diagram, and run the matching [concept script](concepts_code/README.md) if there is one.
-2. Follow the phase in the [Roadmap](ROADMAP.md) (or the original [Learning Roadmap](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md)), check the derivation in [DL_MATH.md](docs/DL_MATH.md), and run the clean notebook.
-3. Change one thing (learning rate, a layer, Dropout) and note the effect on train and validation loss.
-4. Answer the matching [interview questions](Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md), then check yourself against the [answers](docs/DL_INTERVIEW_QUESTIONS.md).
-5. Test yourself with the [DL quiz](Krish_Naik_Bootcamp_DL/QUIZ.md) and tick off the [must-know concepts](docs/MUST_KNOW_CONCEPTS.md).
-6. After Phase 5, build a small end-to-end project from [MUST_DO_PROJECTS.md](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md).
+Conventions, the checks to run before committing (`tools/check_links.py`, `tools/check_math.py`, `tools/check_mermaid.mjs`, `concepts_code/run_all.py`), how to enable CI, and a list of cleanup candidates are in [CONTRIBUTING.md](CONTRIBUTING.md). History of every update: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-**Last updated**: 2026-12-14
+**Last updated:** 2026-12-14

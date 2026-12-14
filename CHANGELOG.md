@@ -1,0 +1,86 @@
+# Changelog
+
+All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
+
+### Update 5 (2026-12-14): polish pass (this release)
+
+No new topics; the focus is consistency, navigation and checks.
+
+**Navigation**
+- New [README](./README.md) with a "Start here" path, table of contents, docs map and "how to use this repo".
+- New [docs/README.md](./docs/README.md): which doc to open for which question, how the docs avoid repeating each other, reading orders and conventions.
+- Every doc now has the same `← Back to README · Docs map · ← Prev · Next →` bar at the top and bottom; the 11 book-note chapters link to their neighbours.
+- Cheat sheet, diagrams and math each have explicit Part banners with section ranges.
+
+**Consolidation (cross-links instead of duplicates)**
+- Each doc has a one-line "Where this fits" role statement pointing to the doc that owns the detail.
+- "See also" lines (append-only) added to seven of the original `Krish_Naik_Bootcamp_DL/` notes.
+- Update history moved here from GAP_ANALYSIS.md (single source).
+
+**Fixes**
+- Notation: one convention (`DL_MATH` notation box). Learning rate is $\eta$ everywhere (§16 used the book's $\varepsilon$); the PyTorch and book momentum forms are both stated and shown to be equivalent.
+- Convolution output size is written the same way in the cheat sheet and DL_MATH: $\lfloor (n+2p-k)/s\rfloor+1$.
+- DL_MATH §9: "multiply-adds per output map" corrected to "for the whole layer".
+- Cheat sheet §25 momentum now uses the same form as §5.
+- Stale counts: cheat sheet is 28 sections (README said 24), concept code is 16 scripts (README table listed 13), interview bank is 203 questions in four parts (Krish README omitted Part D), must-know is 50 items.
+- Script 06 expected-output text corrected (RNN gradient at t=0 is exactly ~0, GRU about 4e-23).
+
+**Diagrams**
+- Diagram 1 now shows the 11-phase roadmap (it was the older 7-phase path); diagrams 16 and 35 redrawn.
+- Long labels wrapped, decision nodes share one style, all 48 Mermaid diagrams in the repo parse with Mermaid 10.
+
+**Code**
+- Every script has the same docstring header: concept, `Run:`, `Expect:`, `Docs:`.
+- New `concepts_code/run_all.py` runs all 16 and prints a pass/fail table; requirements annotated.
+
+**Housekeeping**
+- New CHANGELOG.md (this file) and CONTRIBUTING.md; broader .gitignore.
+- New `tools/`: `check_links.py` (links and anchors), `check_math.py` (GitHub math lint), `check_mermaid.mjs` (real Mermaid parser) and a ready-to-enable CI workflow `tools/ci/checks.yml`.
+- Recommended deletions (not done): see CONTRIBUTING.md and the PR description.
+
+### Update 4 (2026-12-14): content extracted from *Fundamentals of Deep Learning* (2nd ed.)
+
+Source: the PDF you supplied (299 pages, text-based; chapters 1 to 11, ending partway through chapter 11; chapters 12 and 13 are not in it). Only paraphrased notes were added; the PDF is not stored in the repo.
+
+- [docs/pdf_notes/fundamentals_of_dl/](./docs/pdf_notes/fundamentals_of_dl/README.md): index plus 11 chapter notes mapped to the repo.
+- [DL_MATH.md](./docs/DL_MATH.md): sections 16–20 (Hessian and curvature, information theory and Bayes, Gram matrices, eigenvectors/PCA/SVD, score matching and Langevin dynamics).
+- [DL_DIAGRAMS.md](./docs/DL_DIAGRAMS.md): 34 → 41 diagrams.
+- [MUST_KNOW_CONCEPTS.md](./docs/MUST_KNOW_CONCEPTS.md): 40 → 50 items.
+- [DL_INTERVIEW_QUESTIONS.md](./docs/DL_INTERVIEW_QUESTIONS.md): Part D adds 30 questions (173 → 203).
+- [DL_CONCEPTS_CHEATSHEET.md](./docs/DL_CONCEPTS_CHEATSHEET.md): sections 25–28.
+- [concepts_code/](./concepts_code/README.md): scripts 14–16, all run on CPU (loss landscape and momentum; permutation importance and PDP; score matching and Langevin).
+- [ROADMAP.md](./ROADMAP.md): a "Companion reading" table mapping book chapters to phases.
+- **Fixed a documentation corruption from update 3:** an earlier edit of this file had accidentally inserted a second copy of the document into the "Bugs and quirks" section (a replacement-string slip). The duplicate was removed; nothing else changed.
+
+### Update 3 (2026-12-14): bug fixes, roadmap, math, must-know concepts, more diagrams and questions
+
+**Bug fixes** (only the affected cells were edited; their outputs were cleared; every notebook passes `nbformat.validate`):
+
+| # | File | Change | How it was verified |
+|---|---|---|---|
+| 1 | `Model_Optimization_HyperparameterTuning_Exercise/Model_Optimization_Hyperparameter_Tunning_Excerise_Solution.ipynb` (cells 18, 33), `Model_Optimization_Training_Exercises/Model_Optimization_Training_Alogrithms_Excerise_1_solution.ipynb` (cell 12) | Removed `nn.Softmax(dim=1)`; models return logits | Ran the edited model classes: output shape (16, 10), no Softmax module, `CrossEntropyLoss` + `backward()` works (initial loss ≈ 2.30 = ln 10) |
+| 2 | `CNN_Exercise/CNNs_Solutions.ipynb` (cell 14), `CNN_Exercise/Transfer_Learning_Solutions.ipynb` (cell 8) | Removed redundant `nn.LogSoftmax` | Forward pass gives logits of shape (4, 10) and (2, 102); loss and backward work |
+| 3 | `NeuralNetworks_Training_Exercise/Neural_Network_Training_Solutions.ipynb` (cell 22) | Fit scaler on `X_train`, transform `X_val` | Ran the cell: `X_train` in [0, 1]; `X_val` ≈ [-0.006, 1.002] (expected for unseen data) |
+| 4 | Same notebook (cell 38) | Split before scaling; scaler fit on the train split | Ran with the agriculture CSV: `X_train` in [0, 1], shapes (8, 6) / (2, 6) |
+| 5 | `Krish_Naik_Bootcamp_DL/simple_rnn_imdb/app.py` | Known words → index + 3, unknown → 2, ids ≥ 10000 → 2 | Extracted `preprocess_text` and tested: "The movie was great zyzzyva" → `[4, 20, 2, 87, 2]`; file compiles |
+
+**Formatting:** `\( \)` and `\[ \]` math converted to `$ $` / `$$ $$` in four Krish_Naik_Bootcamp_DL notes so GitHub renders it (no wording changed).
+
+**New and updated docs:**
+
+- [ROADMAP.md](./ROADMAP.md): 11-phase roadmap (prerequisites → capstone) with goals, must-know concepts, links, checklists, mini-projects and time estimates.
+- [DL_MATH.md](./docs/DL_MATH.md): 15 sections of derivations (backprop, softmax + CE, optimizers, normalization, conv arithmetic, RNN/LSTM, attention and √d_k, positional encoding, initialization, VAE ELBO, GAN minimax).
+- [MUST_KNOW_CONCEPTS.md](./docs/MUST_KNOW_CONCEPTS.md): a 40-item checklist.
+- [RESOURCES.md](./docs/RESOURCES.md): free books, courses, papers and tools; every link checked.
+- [DL_DIAGRAMS.md](./docs/DL_DIAGRAMS.md): 22 → 34 diagrams (computational graph, optimizer tree, bias–variance flow, BN vs LN, QKV flow, multi-head attention, Transformer families, LoRA, RAG, MLOps pipeline, debugging flowchart, KV cache).
+- [DL_INTERVIEW_QUESTIONS.md](./docs/DL_INTERVIEW_QUESTIONS.md): Part C adds 40 questions (133 → 173).
+
+### Update 2 (2026-12-14): concept code and interview answers
+
+13 runnable scripts in [concepts_code/](./concepts_code/README.md), cheat-sheet sections 15–24, diagrams 17–22, and answers to all 133 Part A/B interview questions.
+
+### Update 1 (2026-12-14): first documentation layer
+
+[Concepts cheat sheet](./docs/DL_CONCEPTS_CHEATSHEET.md) (sections 1–14), the first 16 [diagrams](./docs/DL_DIAGRAMS.md), the [reference-repo map](./docs/REFERENCE_REPO_MAP.md) and a refreshed README.
+
+*Before this: the original course notebooks, Krish Naik notes, quizzes and Streamlit apps (2026-11-30 and earlier).*
