@@ -14,7 +14,10 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 | File | Purpose |
 |------|---------|
 | **[../docs/DL_CONCEPTS_CHEATSHEET.md](../docs/DL_CONCEPTS_CHEATSHEET.md)** | Formula-first concept cheat sheet with gotchas and notebook pointers |
-| **[../docs/DL_DIAGRAMS.md](../docs/DL_DIAGRAMS.md)** | 16 Mermaid diagrams: training loop, backprop, CNN, LSTM, attention, Transformer, BERT |
+| **[../docs/DL_DIAGRAMS.md](../docs/DL_DIAGRAMS.md)** | 22 Mermaid diagrams: training loop, backprop, CNN, ResNet block, LSTM, attention, Transformer, BERT, VAE, GAN |
+| **[../docs/DL_INTERVIEW_QUESTIONS.md](../docs/DL_INTERVIEW_QUESTIONS.md)** | Answers to all 73 questions in INTERVIEW_QUESTIONS.md + 60 new questions with answers |
+| **[../docs/GAP_ANALYSIS.md](../docs/GAP_ANALYSIS.md)** | Coverage matrix, bugs found in existing notebooks (with fixes), optional next topics |
+| **[../concepts_code/](../concepts_code/README.md)** | 13 runnable PyTorch demos for concepts not covered in the course notebooks |
 | **[../docs/REFERENCE_REPO_MAP.md](../docs/REFERENCE_REPO_MAP.md)** | Map of the reference repo's DL folder, Keras to PyTorch table |
 | **DL_LEARNING_ROADMAP.md** | 🚀 Structured learning path with practice steps (recommended start) |
 | **MUST_DO_PROJECTS.md** | Krish Naik-style project ideas with diagrams |

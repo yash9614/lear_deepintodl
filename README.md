@@ -12,6 +12,7 @@ It combines Krish Naik bootcamp materials (sourced from [Nrish_Karik_SataDience]
 - [Learning path](#learning-path)
 - [Concepts and diagrams](#concepts-and-diagrams)
 - [Practice notebooks](#practice-notebooks)
+- [Concept code](#concept-code)
 - [Streamlit apps](#streamlit-apps)
 - [Prerequisites and setup](#prerequisites-and-setup)
 - [Repository structure](#repository-structure)
@@ -24,10 +25,12 @@ It combines Krish Naik bootcamp materials (sourced from [Nrish_Karik_SataDience]
 
 | Area | What you get | Start with |
 |---|---|---|
-| Concepts | Formula-first cheat sheet with gotchas, plus 16 Mermaid diagrams | [docs/DL_CONCEPTS_CHEATSHEET.md](docs/DL_CONCEPTS_CHEATSHEET.md) |
+| Concepts | Formula-first cheat sheet (24 sections) with gotchas, plus 22 Mermaid diagrams | [docs/DL_CONCEPTS_CHEATSHEET.md](docs/DL_CONCEPTS_CHEATSHEET.md) |
+| Concept code | 13 small runnable PyTorch scripts: backprop by hand, init, LR schedules, LayerNorm, ResNet block, LSTM, attention, Transformer, VAE, GAN, metrics, embeddings, deployment | [concepts_code/](concepts_code/README.md) |
 | Learning path | 7-phase roadmap with checkpoints, 4 to 8 weeks | [DL_LEARNING_ROADMAP.md](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md) |
 | Practice | Solved PyTorch notebooks (clean versions plus full solutions) | [Practice notebooks](#practice-notebooks) |
-| Revision | 32 DL MCQs, 40 ML MCQs, interview questions | [QUIZ.md](Krish_Naik_Bootcamp_DL/QUIZ.md) |
+| Revision | 32 DL MCQs, 40 ML MCQs, 133 interview questions with answers | [DL_INTERVIEW_QUESTIONS.md](docs/DL_INTERVIEW_QUESTIONS.md) · [QUIZ.md](Krish_Naik_Bootcamp_DL/QUIZ.md) |
+| Gap analysis | What is covered, what was added, bugs found in existing notebooks | [docs/GAP_ANALYSIS.md](docs/GAP_ANALYSIS.md) |
 | Projects | Streamlit apps and a must-do project list | [MUST_DO_PROJECTS.md](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md) |
 | Course material | Codebasics takeaway PDFs for chapters 7 to 13 | [Repository structure](#repository-structure) |
 
@@ -71,8 +74,10 @@ New in the `docs/` folder:
 
 | Document | What it covers |
 |---|---|
-| [DL Concepts Cheat Sheet](docs/DL_CONCEPTS_CHEATSHEET.md) | Neurons, activations, losses, backprop, optimizers, regularization, tuning, CNNs, RNN/LSTM/GRU, attention, Transformers, data preparation, reading loss curves. Each section has formulas, the notebook to practice in, and common gotchas. |
-| [DL Diagrams](docs/DL_DIAGRAMS.md) | 16 diagrams: roadmap, training loop, forward and backward flow, activation and loss chooser, curve diagnosis, regularization map, this repo's CNN shapes, ResNet18 transfer learning, text pipeline, LSTM cell, attention, Transformer block, BERT fine-tuning, tabular deployment flow, repo map. |
+| [DL Concepts Cheat Sheet](docs/DL_CONCEPTS_CHEATSHEET.md) | Neurons, activations, losses, backprop, optimizers, regularization, tuning, CNNs, RNN/LSTM/GRU, attention, Transformers, data preparation, reading loss curves; Part 2 adds initialization, LR schedules, LayerNorm, classic CNN architectures, autoencoders/VAE, GANs, metrics, embeddings, deployment and training tricks. Each section has formulas, the notebook or script to practice in, and common gotchas. |
+| [DL Diagrams](docs/DL_DIAGRAMS.md) | 22 diagrams: roadmap, training loop, forward and backward flow, activation and loss chooser, curve diagnosis, regularization map, this repo's CNN shapes, ResNet18 transfer learning, text pipeline, LSTM cell, attention, Transformer block, BERT fine-tuning, tabular deployment flow, repo map, residual block, VAE, GAN step, causal mask, early stopping, normalization chooser. |
+| [DL Interview Questions](docs/DL_INTERVIEW_QUESTIONS.md) | Answers to all 73 questions in the original bank + 60 new questions (basic to advanced) on initialization, schedules, normalization, architectures, generative models, metrics, debugging and deployment. |
+| [Gap Analysis](docs/GAP_ANALYSIS.md) | Coverage matrix against a full DL curriculum, run log for the concept scripts, bugs found in existing code with fixes. |
 | [Reference Repo Map](docs/REFERENCE_REPO_MAP.md) | What lives in the reference repo's `DL/` folder, how Keras maps to PyTorch, notes on the reference notebooks, and how to run the apps. |
 
 Existing deep-dive notes (all in [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md)):
@@ -139,6 +144,30 @@ Extra notebooks: [gpt2_next_word_prediction.ipynb](gpt2_next_word_prediction.ipy
 
 ---
 
+## Concept code
+
+[concepts_code/](concepts_code/README.md) holds 13 small PyTorch scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds with synthetic data:
+
+| # | Script | Concept |
+|---|---|---|
+| 01 | [mlp_from_scratch_numpy](concepts_code/01_mlp_from_scratch_numpy.py) | Perceptron vs MLP, manual backprop, gradient check |
+| 02 | [weight_init_and_gradient_flow](concepts_code/02_weight_init_and_gradient_flow.py) | Xavier/Kaiming, vanishing/exploding gradients, clipping |
+| 03 | [optimizers_and_lr_schedules](concepts_code/03_optimizers_and_lr_schedules.py) | SGD to AdamW, StepLR, cosine, warmup, OneCycle, plateau |
+| 04 | [batchnorm_layernorm_dropout](concepts_code/04_batchnorm_layernorm_dropout.py) | Normalization layers and train/eval behaviour |
+| 05 | [cnn_shapes_and_resnet_block](concepts_code/05_cnn_shapes_and_resnet_block.py) | Conv math, receptive field, residual block |
+| 06 | [rnn_lstm_gru_pytorch](concepts_code/06_rnn_lstm_gru_pytorch.py) | RNN vs LSTM vs GRU, gradient flow through time, packing |
+| 07 | [seq2seq_attention](concepts_code/07_seq2seq_attention.py) | Encoder-decoder with additive attention |
+| 08 | [transformer_from_scratch](concepts_code/08_transformer_from_scratch.py) | Attention, masks, multi-head, positional encoding |
+| 09 | [autoencoder_and_vae](concepts_code/09_autoencoder_and_vae.py) | AE, denoising AE, VAE, anomaly detection |
+| 10 | [gan_1d](concepts_code/10_gan_1d.py) | GAN training and mode collapse |
+| 11 | [metrics_and_overfitting](concepts_code/11_metrics_and_overfitting.py) | Precision/recall/F1/AUC, thresholds, early stopping |
+| 12 | [word_embeddings_skipgram](concepts_code/12_word_embeddings_skipgram.py) | word2vec skip-gram |
+| 13 | [save_load_and_deploy_basics](concepts_code/13_save_load_and_deploy_basics.py) | Checkpoints, inference mode, export |
+
+Known issues in a few existing notebooks (with fixes) are listed in [docs/GAP_ANALYSIS.md](docs/GAP_ANALYSIS.md#bugs-and-quirks-found-in-existing-code).
+
+---
+
 ## Streamlit apps
 
 Three small apps in [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md#practical-dl-projects-streamlit-apps-included). They use TensorFlow/Keras and need trained model files that are not stored in this repo (`*.h5` and `*.pkl` are git-ignored). Copy them from the reference repo as described in the [Reference Repo Map](docs/REFERENCE_REPO_MAP.md#running-the-streamlit-apps-from-this-repo).
@@ -165,6 +194,7 @@ cd lear_deepintodl
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install torch torchvision pandas numpy scikit-learn matplotlib seaborn optuna transformers datasets jupyter
+# concept scripts only need: pip install -r concepts_code/requirements.txt
 jupyter lab
 ```
 
@@ -177,10 +207,13 @@ For the Streamlit apps, use each app's own `requirements.txt` (it pins TensorFlo
 ```text
 lear_deepintodl/
 ├── README.md                              # you are here
-├── docs/                                  # concepts, diagrams, reference-repo map
+├── docs/                                  # concepts, diagrams, interview answers, gap analysis
 │   ├── DL_CONCEPTS_CHEATSHEET.md
 │   ├── DL_DIAGRAMS.md
+│   ├── DL_INTERVIEW_QUESTIONS.md
+│   ├── GAP_ANALYSIS.md
 │   └── REFERENCE_REPO_MAP.md
+├── concepts_code/                         # 13 runnable PyTorch concept demos
 ├── Krish_Naik_Bootcamp_DL/                # roadmap, notes, quizzes, interview prep, apps
 │   ├── DL_LEARNING_ROADMAP.md
 │   ├── MOST_IMPORTANT_CONCEPTS.md ...     # concept notes (see tables above)
@@ -218,10 +251,10 @@ The Keras notebooks, datasets, trained models and PDF slides that this repo's no
 
 ## How to study with this repo
 
-1. Read the matching section of the [Concepts Cheat Sheet](docs/DL_CONCEPTS_CHEATSHEET.md) and look at its diagram.
+1. Read the matching section of the [Concepts Cheat Sheet](docs/DL_CONCEPTS_CHEATSHEET.md), look at its diagram, and run the matching [concept script](concepts_code/README.md) if there is one.
 2. Follow the phase in the [Roadmap](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md) and run the clean notebook.
 3. Change one thing (learning rate, a layer, Dropout) and note the effect on train and validation loss.
-4. Answer the matching [interview questions](Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md).
+4. Answer the matching [interview questions](Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md), then check yourself against the [answers](docs/DL_INTERVIEW_QUESTIONS.md).
 5. Test yourself with the [DL quiz](Krish_Naik_Bootcamp_DL/QUIZ.md).
 6. After Phase 5, build a small end-to-end project from [MUST_DO_PROJECTS.md](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md).
 
