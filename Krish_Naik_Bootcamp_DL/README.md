@@ -14,9 +14,13 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 | File | Purpose |
 |------|---------|
 | **[../docs/DL_CONCEPTS_CHEATSHEET.md](../docs/DL_CONCEPTS_CHEATSHEET.md)** | Formula-first concept cheat sheet with gotchas and notebook pointers |
-| **[../docs/DL_DIAGRAMS.md](../docs/DL_DIAGRAMS.md)** | 22 Mermaid diagrams: training loop, backprop, CNN, ResNet block, LSTM, attention, Transformer, BERT, VAE, GAN |
-| **[../docs/DL_INTERVIEW_QUESTIONS.md](../docs/DL_INTERVIEW_QUESTIONS.md)** | Answers to all 73 questions in INTERVIEW_QUESTIONS.md + 60 new questions with answers |
-| **[../docs/GAP_ANALYSIS.md](../docs/GAP_ANALYSIS.md)** | Coverage matrix, bugs found in existing notebooks (with fixes), optional next topics |
+| **[../ROADMAP.md](../ROADMAP.md)** | 11-phase roadmap (prerequisites → deployment/MLOps → capstone) with checklists, mini-projects and time estimates |
+| **[../docs/DL_MATH.md](../docs/DL_MATH.md)** | Math for DL: derivations of backprop, softmax + CE, Adam, normalization, conv arithmetic, LSTM, attention, VAE ELBO, GAN |
+| **[../docs/MUST_KNOW_CONCEPTS.md](../docs/MUST_KNOW_CONCEPTS.md)** | 40 must-know concepts as a checklist |
+| **[../docs/DL_DIAGRAMS.md](../docs/DL_DIAGRAMS.md)** | 34 Mermaid diagrams: training loop, backprop graph, CNN, ResNet block, LSTM, attention, multi-head attention, Transformer families, BERT, VAE, GAN, LoRA, RAG, KV cache, MLOps |
+| **[../docs/RESOURCES.md](../docs/RESOURCES.md)** | Free books, courses, key papers and free compute |
+| **[../docs/DL_INTERVIEW_QUESTIONS.md](../docs/DL_INTERVIEW_QUESTIONS.md)** | 173 answered questions: all 73 in INTERVIEW_QUESTIONS.md, 60 gap questions, and 40 on math, coding, debugging and recent topics |
+| **[../docs/GAP_ANALYSIS.md](../docs/GAP_ANALYSIS.md)** | Coverage matrix, bugs found in existing notebooks (now fixed), changelog, optional next topics |
 | **[../concepts_code/](../concepts_code/README.md)** | 13 runnable PyTorch demos for concepts not covered in the course notebooks |
 | **[../docs/REFERENCE_REPO_MAP.md](../docs/REFERENCE_REPO_MAP.md)** | Map of the reference repo's DL folder, Keras to PyTorch table |
 | **DL_LEARNING_ROADMAP.md** | 🚀 Structured learning path with practice steps (recommended start) |

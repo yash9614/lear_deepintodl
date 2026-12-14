@@ -132,3 +132,7 @@ Once you finish the 7 notebooks:
 - Interview questions: `INTERVIEW_QUESTIONS.md`
 
 Last updated: 2026-11-30
+
+---
+
+**See also (added 2026-12-14):** [Must-know concepts checklist](../docs/MUST_KNOW_CONCEPTS.md) (40 concepts) · [Math for DL](../docs/DL_MATH.md) · [Roadmap](../ROADMAP.md)

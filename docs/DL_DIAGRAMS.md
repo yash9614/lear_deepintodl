@@ -1,6 +1,6 @@
 # Deep Learning Diagrams
 
-All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders natively. Shapes and sizes are taken from the notebooks in this repository where noted. For the formulas behind each picture see the [Concepts Cheat Sheet](./DL_CONCEPTS_CHEATSHEET.md).
+All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders natively. Shapes and sizes are taken from the notebooks in this repository where noted. For the formulas behind each picture see the [Concepts Cheat Sheet](./DL_CONCEPTS_CHEATSHEET.md) and [Math for DL](./DL_MATH.md).
 
 ## Contents
 
@@ -26,6 +26,18 @@ All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders native
 20. [Causal (decoder) self-attention mask](#20-causal-decoder-self-attention-mask)
 21. [Early stopping and checkpointing](#21-early-stopping-and-checkpointing)
 22. [Choosing a normalization layer](#22-choosing-a-normalization-layer)
+23. [Computational graph and backprop for a 2-layer net](#23-computational-graph-and-backprop-for-a-2-layer-net)
+24. [Optimizer family tree](#24-optimizer-family-tree)
+25. [Bias-variance decision flow](#25-bias-variance-decision-flow)
+26. [BatchNorm vs LayerNorm axes](#26-batchnorm-vs-layernorm-axes)
+27. [Attention QKV flow](#27-attention-qkv-flow)
+28. [Multi-head attention](#28-multi-head-attention)
+29. [Encoder-only vs decoder-only vs encoder-decoder](#29-encoder-only-vs-decoder-only-vs-encoder-decoder)
+30. [LoRA adapter](#30-lora-adapter)
+31. [RAG pipeline](#31-rag-pipeline)
+32. [Deployment and MLOps pipeline](#32-deployment-and-mlops-pipeline)
+33. [Debugging a model that is not learning](#33-debugging-a-model-that-is-not-learning)
+34. [KV cache in autoregressive decoding](#34-kv-cache-in-autoregressive-decoding)
 
 ---
 
@@ -422,3 +434,227 @@ flowchart TD
 ```
 
 *Part 2 added: 2026-12-14*
+
+
+---
+
+**Part 3: math, modern architectures and practice.** The formulas behind these are in [DL_MATH.md](./DL_MATH.md); the concept checklist is [MUST_KNOW_CONCEPTS.md](./MUST_KNOW_CONCEPTS.md).
+
+## 23. Computational graph and backprop for a 2-layer net
+
+Forward pass left to right (solid), gradients right to left (dotted). Derivation in [DL_MATH §6](./DL_MATH.md#6-backpropagation-for-a-2-layer-network).
+
+```mermaid
+flowchart LR
+    X["x (n)"] --> Z1["z1 = W1 x + b1 (h)"]
+    W1["W1, b1"] --> Z1
+    Z1 --> A1["a1 = ReLU(z1)"]
+    A1 --> Z2["z2 = W2 a1 + b2 (K)"]
+    W2["W2, b2"] --> Z2
+    Z2 --> P["p = softmax(z2)"]
+    P --> L["L = -log p_c"]
+    L -. "dL/dz2 = p - y" .-> Z2
+    Z2 -. "dL/dW2 = d2 a1ᵀ" .-> W2
+    Z2 -. "dL/da1 = W2ᵀ d2" .-> A1
+    A1 -. "d1 = (W2ᵀ d2) ⊙ 1[z1 > 0]" .-> Z1
+    Z1 -. "dL/dW1 = d1 xᵀ" .-> W1
+```
+
+## 24. Optimizer family tree
+
+How the common optimizers build on each other. Update rules in [DL_MATH §7](./DL_MATH.md#7-gradient-descent-momentum-and-adam).
+
+```mermaid
+flowchart TD
+    GD["Gradient descent: θ -= η g"] --> SGD["Mini-batch SGD"]
+    SGD --> MOM["Momentum: velocity term"]
+    MOM --> NAG["Nesterov: look-ahead gradient"]
+    SGD --> ADAG["AdaGrad: per-parameter LR from sum of g²"]
+    ADAG --> RMS["RMSProp: moving average of g²"]
+    MOM --> ADAM["Adam: momentum + RMSProp + bias correction"]
+    RMS --> ADAM
+    ADAM --> ADAMW["AdamW: decoupled weight decay"]
+    ADAM --> NADAM["NAdam: Adam + Nesterov"]
+    ADAMW --> TIP["Default for Transformers; SGD+momentum still strong for CNNs"]
+```
+
+## 25. Bias-variance decision flow
+
+What to change after reading the train and validation curves.
+
+```mermaid
+flowchart TD
+    S["Train and evaluate"] --> T{"Training error high?"}
+    T -- yes --> HB["High bias / underfitting"]
+    HB --> B1["Bigger model, train longer, raise LR or tune optimizer, fewer regularizers"]
+    B1 --> S
+    T -- no --> V{"Validation error much higher than training?"}
+    V -- yes --> HV["High variance / overfitting"]
+    HV --> V1["More data or augmentation, dropout, weight decay, early stopping, smaller model"]
+    V1 --> S
+    V -- no --> TE{"Test error close to validation?"}
+    TE -- no --> SH["Validation overfit or distribution shift: re-split, check leakage"]
+    TE -- yes --> DONE["Ship it and monitor"]
+```
+
+## 26. BatchNorm vs LayerNorm axes
+
+Which values share one mean and variance, for activations of shape (batch B, features C). Formulas in [DL_MATH §8](./DL_MATH.md#8-normalization-batchnorm-and-layernorm).
+
+```mermaid
+flowchart LR
+    subgraph BN["BatchNorm: per feature, across the batch"]
+        direction TB
+        b1["sample 1: feature c"] --- b2["sample 2: feature c"] --- b3["sample B: feature c"]
+        b3 --> bs["μ_c, σ_c from B values; running stats at eval"]
+    end
+    subgraph LN["LayerNorm: per sample, across features"]
+        direction TB
+        l1["sample b: feature 1"] --- l2["sample b: feature 2"] --- l3["sample b: feature C"]
+        l3 --> ls["μ_b, σ_b from C values; same at train and eval"]
+    end
+```
+
+## 27. Attention QKV flow
+
+Scaled dot-product attention for one head. See [DL_MATH §11](./DL_MATH.md#11-scaled-dot-product-attention) for why we divide by √d_k.
+
+```mermaid
+flowchart LR
+    X["Input X (n × d)"] --> Q["Q = X W_Q"]
+    X --> K["K = X W_K"]
+    X --> V["V = X W_V"]
+    Q --> S["Scores = Q Kᵀ (n × n)"]
+    K --> S
+    S --> SC["Scale by 1/√d_k"]
+    SC --> M["Add mask (padding or causal: -inf)"]
+    M --> SM["Softmax over keys (rows sum to 1)"]
+    SM --> O["Output = weights · V (n × d_v)"]
+    V --> O
+```
+
+## 28. Multi-head attention
+
+```mermaid
+flowchart TD
+    X["X (n × d_model)"] --> H1["Head 1: Q1 K1 V1 (d_model/h each)"]
+    X --> H2["Head 2"]
+    X --> H3["..."]
+    X --> HH["Head h"]
+    H1 --> A1["Attention 1"]
+    H2 --> A2["Attention 2"]
+    H3 --> A3["..."]
+    HH --> AH["Attention h"]
+    A1 --> C["Concat (n × d_model)"]
+    A2 --> C
+    A3 --> C
+    AH --> C
+    C --> WO["Linear W_O"]
+    WO --> R["+ residual, LayerNorm"]
+```
+
+## 29. Encoder-only vs decoder-only vs encoder-decoder
+
+```mermaid
+flowchart TD
+    T["Transformer families"] --> E["Encoder-only"]
+    T --> D["Decoder-only"]
+    T --> ED["Encoder-decoder"]
+    E --> E1["Bidirectional attention, masked-LM pretraining"]
+    E1 --> E2["BERT, RoBERTa: classification, NER, embeddings"]
+    D --> D1["Causal mask, next-token prediction"]
+    D1 --> D2["GPT, Llama, Mistral: chat, code, generation"]
+    ED --> ED1["Encoder reads input; decoder uses cross-attention"]
+    ED1 --> ED2["T5, BART, original Transformer: translation, summarization"]
+```
+
+## 30. LoRA adapter
+
+Low-rank adaptation: the pretrained weight is frozen and only the small matrices A and B are trained.
+
+```mermaid
+flowchart LR
+    X["x (d_in)"] --> W["Frozen W (d_out × d_in)"]
+    X --> A["A (r × d_in), trainable"]
+    A --> B["B (d_out × r), trainable, init 0"]
+    B --> SC["scale α / r"]
+    W --> SUM(("+"))
+    SC --> SUM
+    SUM --> Y["h = W x + (α/r) B A x"]
+    Y --> MERGE["After training: merge W' = W + (α/r) B A, no extra latency"]
+```
+
+## 31. RAG pipeline
+
+Retrieval-augmented generation: indexing offline, answering online.
+
+```mermaid
+flowchart LR
+    subgraph OFF["Offline indexing"]
+        direction TB
+        DOC["Documents"] --> CH["Chunk (e.g. 300-800 tokens, overlap)"]
+        CH --> EMB["Embedding model"]
+        EMB --> VDB[("Vector store")]
+    end
+    subgraph ON["Online query"]
+        direction TB
+        Q["User question"] --> QE["Embed query"]
+        QE --> RET["Top-k similarity search"]
+        RET --> RR["Optional re-ranker"]
+        RR --> PR["Prompt = instructions + retrieved chunks + question"]
+        PR --> LLM["LLM"]
+        LLM --> ANS["Answer with citations"]
+    end
+    VDB --> RET
+```
+
+## 32. Deployment and MLOps pipeline
+
+```mermaid
+flowchart LR
+    DATA["Data + versioning"] --> TRAIN["Training with tracked config and seed"]
+    TRAIN --> EVAL{"Beats baseline on held-out test?"}
+    EVAL -- no --> DATA
+    EVAL -- yes --> REG["Model registry: weights + preprocessing + metrics"]
+    REG --> PKG["Package: state_dict / TorchScript / ONNX in a container"]
+    PKG --> SERVE["Serve: FastAPI, Streamlit, batch job"]
+    SERVE --> MON["Monitor latency, errors, input drift, live accuracy"]
+    MON -- "drift or decay" --> DATA
+```
+
+## 33. Debugging a model that is not learning
+
+```mermaid
+flowchart TD
+    S["Loss not going down"] --> N{"NaN or inf?"}
+    N -- yes --> N1["Lower LR, clip gradients, check log(0) and division, check input NaNs"]
+    N -- no --> O{"Can it overfit 1 small batch?"}
+    O -- no --> O1["Bug: check labels, loss input (logits vs probs), zero_grad, model.train(), shapes"]
+    O -- yes --> L{"Train loss flat from the start?"}
+    L -- yes --> L1["LR too low or too high, bad init, dead ReLUs, data not normalized"]
+    L -- no --> V{"Validation much worse than train?"}
+    V -- yes --> V1["Overfitting or leakage: see diagram 25"]
+    V -- no --> G["Training works: tune for more accuracy"]
+```
+
+## 34. KV cache in autoregressive decoding
+
+Each new token only computes its own query, key and value; past keys and values are reused.
+
+```mermaid
+sequenceDiagram
+    participant U as Prompt
+    participant M as Decoder
+    participant C as KV cache
+    U->>M: Prefill: all prompt tokens at once
+    M->>C: Store K and V for every layer and token
+    loop Each new token
+        M->>M: Compute q, k, v for the newest token only
+        M->>C: Append k, v
+        C-->>M: All past K, V
+        M->>M: Attention of q over cached K, V, then sample next token
+    end
+    Note over M,C: Cost per step O(n) instead of O(n²), and memory grows with sequence length
+```
+
+*Part 3 added: 2026-12-14*

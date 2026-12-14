@@ -1,9 +1,10 @@
 # Deep Learning Interview Questions: Answers
 
-This file has two parts:
+This file has three parts:
 
 - **Part A** answers every question in [Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md](../Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md). That file lists 73 questions across 9 sections, and none of them had written answers. Numbering matches the original file, so you can study the two side by side.
 - **Part B** adds 60 new questions with answers for topics the original list didn't cover (initialization, LR schedules, normalization, architectures, generative models, metrics, deployment, debugging). They are grouped by topic and ordered basic → advanced.
+- **Part C** adds 40 questions on math and derivations, coding (implement attention, LoRA, a KV-cache decoding loop), debugging scenarios, and recent topics (LoRA/PEFT, QLoRA, RAG, quantization, mixed precision, KV cache, FlashAttention, MoE). The derivations behind the math answers are in [DL_MATH.md](./DL_MATH.md).
 
 Answers are short on purpose: say them out loud in about 30 to 60 seconds, then go deeper if the interviewer asks. Code to back many answers is in [concepts_code/](../concepts_code/README.md).
 
@@ -20,6 +21,11 @@ Answers are short on purpose: say them out loud in about 30 to 60 seconds, then 
   - [A8. Broader ML](#a8-broader-ml-concepts)
   - [A9. Fundamentals of Deep Learning extras](#a9-additional-concepts-from-fundamentals-of-deep-learning)
 - [Part B: new questions for the gaps](#part-b-new-questions-for-the-gaps)
+- [Part C: math, coding, scenarios and recent topics](#part-c-math-coding-scenarios-and-recent-topics)
+  - [C1. Math and derivations](#c1-math-and-derivations)
+  - [C2. Coding](#c2-coding)
+  - [C3. Scenarios and debugging](#c3-scenarios-and-debugging)
+  - [C4. Recent topics](#c4-recent-topics)
 
 ---
 
@@ -498,12 +504,205 @@ Data drift: the input distribution changes from training (new customer segments,
 
 ---
 
+# Part C: math, coding, scenarios and recent topics
+
+Levels: 🟢 basic · 🟡 intermediate · 🔴 advanced. Derivations are worked out in [DL_MATH.md](./DL_MATH.md); the concept checklist is [MUST_KNOW_CONCEPTS.md](./MUST_KNOW_CONCEPTS.md).
+
+## C1. Math and derivations
+
+**1. 🟢 Derive the derivative of the sigmoid.**
+$\sigma(x)=(1+e^{-x})^{-1}$, so $\sigma'(x)=e^{-x}/(1+e^{-x})^2=\sigma(x)(1-\sigma(x))$. The maximum is 0.25 at $x=0$, so each sigmoid layer shrinks the gradient by at least 4×: one reason deep sigmoid nets suffer vanishing gradients. [DL_MATH §2](./DL_MATH.md#2-derivatives-and-the-chain-rule)
+
+**2. 🟡 Show that the gradient of softmax + cross-entropy w.r.t. the logits is $\hat{\mathbf p}-\mathbf y$.**
+Softmax Jacobian: $\partial\hat p_k/\partial z_j=\hat p_k(\delta_{kj}-\hat p_j)$. With $L=-\sum_k y_k\log\hat p_k$: $\partial L/\partial z_j=-\sum_k y_k(\delta_{kj}-\hat p_j)=\hat p_j-y_j$ because $\sum_k y_k=1$. [DL_MATH §5](./DL_MATH.md#5-softmax--cross-entropy-gradient)
+
+**3. 🟡 Why is BCE preferred over MSE for a sigmoid output?**
+With BCE the gradient w.r.t. the logit is $\hat y-y$. With MSE it is $(\hat y-y)\,\hat y(1-\hat y)$, which is near zero when the sigmoid saturates, even if the prediction is completely wrong. BCE is also the correct likelihood for a Bernoulli target.
+
+**4. 🟡 Write the backprop equations for a 2-layer ReLU network.**
+$\boldsymbol\delta_2=\hat{\mathbf p}-\mathbf y$; $\partial L/\partial W_2=\boldsymbol\delta_2\mathbf a_1^\top$; $\boldsymbol\delta_1=(W_2^\top\boldsymbol\delta_2)\odot\mathbb 1[\mathbf z_1>0]$; $\partial L/\partial W_1=\boldsymbol\delta_1\mathbf x^\top$. Biases get the $\boldsymbol\delta$s. Each gradient has the shape of its parameter. [DL_MATH §6](./DL_MATH.md#6-backpropagation-for-a-2-layer-network)
+
+**5. 🟡 Why divide attention scores by $\sqrt{d_k}$?**
+For independent unit-variance components, $\mathrm{Var}(\mathbf q\cdot\mathbf k)=d_k$. Large scores saturate the softmax into a near one-hot distribution with tiny gradients. Dividing by $\sqrt{d_k}$ brings the variance back to 1. [DL_MATH §11](./DL_MATH.md#11-scaled-dot-product-attention)
+
+**6. 🟡 Why does Adam need bias correction?**
+$\mathbf m$ and $\mathbf v$ start at zero, so early estimates are biased toward 0 (by a factor $1-\beta^t$). Without correction, $\mathbf v$ is tiny in the first steps, and the effective step is too large and erratic. Dividing by $1-\beta_1^t$ and $1-\beta_2^t$ removes the bias. [DL_MATH §7](./DL_MATH.md#7-gradient-descent-momentum-and-adam)
+
+**7. 🟢 Compute the output size and parameters of `Conv2d(3, 16, kernel_size=5, stride=2, padding=2)` on a 32×32 image.**
+$\lfloor(32+4-5)/2\rfloor+1=16$, so the output is $16\times16\times16$. Parameters: $16\cdot(3\cdot25+1)=1216$. [DL_MATH §9](./DL_MATH.md#9-convolution-arithmetic)
+
+**8. 🔴 Derive Kaiming initialization.**
+For $z=\sum_i w_ix_i$ with independent zero-mean weights, $\mathrm{Var}(z)=n_{in}\mathrm{Var}(w)\,\mathbb E[x^2]$. After ReLU, $\mathbb E[x^2]=\tfrac12\mathrm{Var}(z_{prev})$. Requiring equal variance across layers gives $\mathrm{Var}(w)=2/n_{in}$. [DL_MATH §13](./DL_MATH.md#13-initialization-and-regularization-math)
+
+**9. 🔴 What is the ELBO and why does a VAE maximize it?**
+$\log p(x)=\mathrm{ELBO}+\mathrm{KL}(q(z|x)\Vert p(z|x))$ and the KL is non-negative, so $\mathrm{ELBO}=\mathbb E_q[\log p(x|z)]-\mathrm{KL}(q(z|x)\Vert p(z))\le\log p(x)$. The true posterior is intractable; maximizing the ELBO both raises the likelihood and pulls $q$ toward the posterior. [DL_MATH §14](./DL_MATH.md#14-kl-divergence-and-the-vae-elbo)
+
+**10. 🔴 What is the optimal GAN discriminator, and what does the generator minimize then?**
+$D^*(x)=p_{data}/(p_{data}+p_g)$. Plugging it in gives $V=-\log4+2\,\mathrm{JS}(p_{data}\Vert p_g)$, so the generator minimizes the Jensen-Shannon divergence, which is minimal when $p_g=p_{data}$. [DL_MATH §15](./DL_MATH.md#15-gan-minimax-objective)
+
+## C2. Coding
+
+**11. 🟡 Implement scaled dot-product attention in PyTorch.**
+
+```python
+import math, torch
+
+def attention(q, k, v, mask=None):
+    # q: (..., n, d_k), k: (..., m, d_k), v: (..., m, d_v)
+    scores = q @ k.transpose(-2, -1) / math.sqrt(q.size(-1))
+    if mask is not None:                       # mask: True where attention is NOT allowed
+        scores = scores.masked_fill(mask, float("-inf"))
+    weights = scores.softmax(dim=-1)
+    return weights @ v, weights
+```
+
+A causal mask is `torch.triu(torch.ones(n, n, dtype=torch.bool), diagonal=1)`. Full Transformer in [08_transformer_from_scratch.py](../concepts_code/08_transformer_from_scratch.py).
+
+**12. 🟢 Write a minimal PyTorch training loop with validation.**
+
+```python
+for epoch in range(epochs):
+    model.train()
+    for xb, yb in train_loader:
+        optimizer.zero_grad()
+        loss = loss_fn(model(xb), yb)   # model returns logits
+        loss.backward()
+        optimizer.step()
+    model.eval()
+    with torch.no_grad():
+        val_loss = sum(loss_fn(model(xb), yb).item() for xb, yb in val_loader) / len(val_loader)
+```
+
+**13. 🟡 Implement a numerically stable softmax and log-softmax in NumPy.**
+
+```python
+def softmax(z):
+    z = z - z.max(axis=-1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(axis=-1, keepdims=True)
+
+def log_softmax(z):
+    z = z - z.max(axis=-1, keepdims=True)
+    return z - np.log(np.exp(z).sum(axis=-1, keepdims=True))
+```
+
+**14. 🟡 How do you check a hand-written gradient?**
+Central finite differences: $(L(\theta+h)-L(\theta-h))/2h$ with $h\approx10^{-5}$ in float64, compared via relative error $\lvert a-b\rvert/\max(\lvert a\rvert,\lvert b\rvert)$; below $10^{-6}$ is good. `torch.autograd.gradcheck` does this for custom ops. Done in [01_mlp_from_scratch_numpy.py](../concepts_code/01_mlp_from_scratch_numpy.py).
+
+**15. 🟡 Implement a LoRA linear layer.**
+
+```python
+class LoRALinear(nn.Module):
+    def __init__(self, base: nn.Linear, r=8, alpha=16):
+        super().__init__()
+        self.base = base.requires_grad_(False)          # frozen pretrained weight
+        self.A = nn.Parameter(torch.randn(r, base.in_features) * 0.01)
+        self.B = nn.Parameter(torch.zeros(base.out_features, r))  # starts as a no-op
+        self.scale = alpha / r
+
+    def forward(self, x):
+        return self.base(x) + (x @ self.A.T @ self.B.T) * self.scale
+```
+
+**16. 🟡 Count the parameters of a model and freeze a backbone.**
+`sum(p.numel() for p in model.parameters() if p.requires_grad)`. To freeze: `for p in model.backbone.parameters(): p.requires_grad = False`, then pass only trainable parameters to the optimizer. Done in the transfer-learning notebook.
+
+**17. 🔴 Implement greedy decoding with a KV cache (pseudo-code).**
+
+```python
+past = None
+ids = prompt_ids
+for _ in range(max_new_tokens):
+    inp = ids if past is None else ids[:, -1:]       # only the newest token after prefill
+    logits, past = model(inp, past_key_values=past)  # past holds K, V for each layer
+    next_id = logits[:, -1].argmax(-1, keepdim=True)
+    ids = torch.cat([ids, next_id], dim=1)
+    if next_id.item() == eos_id:
+        break
+```
+
+**18. 🟢 Fix this model: `nn.Sequential(nn.Linear(784, 10), nn.Softmax(dim=1))` trained with `nn.CrossEntropyLoss()`.**
+Remove the Softmax. `CrossEntropyLoss` applies log-softmax internally, so the model would be softmaxing twice, squashing gradients and slowing training. Use `torch.softmax(logits, 1)` only when you need probabilities at inference. This exact bug was fixed in two notebooks in this repo ([GAP_ANALYSIS changelog](./GAP_ANALYSIS.md#changelog)).
+
+## C3. Scenarios and debugging
+
+**19. 🟢 Training loss becomes NaN after a few hundred steps. What do you check?**
+Lower the learning rate; add gradient clipping; look for `log(0)` or division by zero in custom losses (use logits-based losses); check inputs for NaN/inf; with fp16, make sure loss scaling is on or switch to bf16.
+
+**20. 🟢 Loss doesn't move at all from the first epoch.**
+Try to overfit one small batch. If that fails: labels are wrong or misaligned, `zero_grad`/`step` missing, parameters not passed to the optimizer, frozen layers, wrong loss input (probabilities vs logits), or an LR that is far off. See [diagram 33](./DL_DIAGRAMS.md#33-debugging-a-model-that-is-not-learning).
+
+**21. 🟡 Validation accuracy is suspiciously higher than expected (e.g. 99% on a hard task).**
+Suspect leakage: preprocessing fit on all data before the split, duplicates across splits, future information in time series, a feature that encodes the label, or patient/user overlap between train and test. Use group or time-based splits.
+
+**22. 🟡 Your model scores 95% accuracy on a fraud dataset. Is that good?**
+Not necessarily. If 95% of transactions are legitimate, predicting "not fraud" always gives 95%. Report precision, recall, F1 and PR-AUC for the positive class, use class weights or resampling, and pick a threshold from the business cost of false positives vs false negatives.
+
+**23. 🟡 The model works in the notebook but gives garbage in the deployed app.**
+Training/serving skew: different preprocessing (scaler not saved, different tokenizer or vocabulary indices, wrong image normalization or channel order), the model left in train mode (dropout and BatchNorm active), or a different label mapping. Save the whole pipeline and test the app on known inputs. (The IMDB app in this repo had a vocabulary-offset bug of exactly this type.)
+
+**24. 🟡 GPU runs out of memory. Options, cheapest first?**
+Smaller batch + gradient accumulation; mixed precision (bf16/fp16); gradient checkpointing; shorter sequences or smaller images; freeze layers or use LoRA; `torch.no_grad()` for evaluation; delete references to large tensors you no longer need.
+
+**25. 🟡 Fine-tuning a pretrained model makes it worse than the frozen baseline.**
+LR too high is destroying pretrained features (catastrophic forgetting). Use a 10–100× smaller LR for the backbone, warm up, unfreeze gradually, and use the same input normalization the backbone was pretrained with.
+
+**26. 🟡 Training accuracy is 99%, validation 70%. Your next three steps?**
+Classic overfitting: (1) more data or stronger augmentation, (2) regularization: dropout, weight decay, early stopping, (3) a smaller model or a pretrained backbone. Also check that validation data really comes from the same distribution. See [diagram 25](./DL_DIAGRAMS.md#25-bias-variance-decision-flow).
+
+**27. 🔴 Loss curve has periodic spikes every epoch.**
+Usually data ordering: data not shuffled, so each epoch walks through sorted or grouped data; or a final small, weird batch (use `drop_last=True`); or an LR schedule restart. Occasional big spikes in large models also come from bad samples or Adam instability; clipping and lower β2 help.
+
+**28. 🔴 Your LLM-based RAG system answers confidently but wrongly.**
+Check each stage separately: is the right chunk retrieved (measure recall@k on labeled questions)? Is the chunk size sensible? Does the prompt tell the model to answer only from the context and say "I don't know" otherwise? Add a re-ranker, hybrid (BM25 + vector) search, and show citations so answers can be verified.
+
+## C4. Recent topics
+
+**29. 🟢 What is transfer learning in the LLM era (pretraining, fine-tuning, instruction tuning)?**
+Pretraining learns language from huge unlabeled text via next-token prediction. Supervised fine-tuning (SFT) on instruction–response pairs teaches the model to follow instructions. Preference tuning (RLHF, DPO) aligns outputs with human preferences.
+
+**30. 🟡 What is LoRA and why is it popular?**
+Freeze $W$ and learn $\Delta W=BA$ with rank $r\ll d$ (often 4–64). Trainable parameters drop by 100–1000×, optimizer memory shrinks accordingly, adapters are small files you can swap per task, and after training $BA$ can be merged into $W$ for zero extra latency. [Diagram 30](./DL_DIAGRAMS.md#30-lora-adapter)
+
+**31. 🟡 What is QLoRA?**
+Load the frozen base model in 4-bit (NF4) quantization and train LoRA adapters in higher precision on top. Combined with double quantization and paged optimizers, it lets you fine-tune large models on a single consumer or free-tier GPU.
+
+**32. 🟡 Name other PEFT methods.**
+Prompt tuning and prefix tuning (learn virtual tokens), adapters (small bottleneck MLPs inserted in each block), IA³ (learned scaling vectors), and BitFit (train only biases). LoRA is the most widely used.
+
+**33. 🟡 Explain quantization. What is the difference between PTQ and QAT?**
+Store weights (and possibly activations) in int8/int4 instead of fp16/fp32: $x\approx s\,(q-z)$ with scale $s$ and zero-point $z$. Post-training quantization (PTQ) quantizes a trained model using a small calibration set; quantization-aware training (QAT) simulates quantization during training and keeps accuracy better at low bit widths. LLM methods such as GPTQ and AWQ are PTQ.
+
+**34. 🟡 How does mixed-precision training work?**
+Compute forward and backward in fp16 or bf16 while keeping an fp32 master copy of the weights for updates. fp16 needs **loss scaling** to stop small gradients underflowing; bf16 has fp32's exponent range, so it usually doesn't. In PyTorch: `torch.autocast` plus `torch.amp.GradScaler` for fp16.
+
+**35. 🟡 What is the KV cache and what does it cost?**
+During autoregressive decoding, keys and values of earlier tokens don't change, so they are stored and reused; each step computes only the new token's q, k, v. This turns per-step attention from recomputing the whole prefix into $O(n)$ work. The price is memory: $2\cdot L\cdot n\cdot d_{model}$ values per sequence (for $L$ layers and $n$ tokens), which is why grouped-query attention, paged attention and KV quantization exist. [Diagram 34](./DL_DIAGRAMS.md#34-kv-cache-in-autoregressive-decoding)
+
+**36. 🟡 What is RAG and when would you choose it over fine-tuning?**
+Retrieval-augmented generation retrieves relevant document chunks and puts them in the prompt. Choose RAG for knowledge that changes or must be cited (docs, policies); choose fine-tuning to change style, format or behavior. They combine well. [Diagram 31](./DL_DIAGRAMS.md#31-rag-pipeline)
+
+**37. 🟡 What is FlashAttention?**
+An exact attention algorithm that computes attention in tiles kept in fast on-chip SRAM, using an online softmax, so the $n\times n$ score matrix is never written to GPU memory. Same result, much less memory traffic: faster and $O(n)$ memory. Available via `F.scaled_dot_product_attention` in PyTorch.
+
+**38. 🟡 What are RoPE and grouped-query attention (GQA)?**
+RoPE rotates query and key vectors by position-dependent angles so their dot product depends only on relative position; it extrapolates better than learned absolute positions. GQA shares each key/value head among a group of query heads, shrinking the KV cache with little quality loss. Both are standard in Llama-style models. [DL_MATH §12](./DL_MATH.md#12-positional-encoding)
+
+**39. 🔴 What is a Mixture of Experts (MoE) layer?**
+The MLP in each block is replaced by many expert MLPs plus a router that sends each token to the top-$k$ (often 2) experts. Total parameters grow a lot while compute per token stays small. Challenges: load balancing (auxiliary loss), communication cost and memory for all experts.
+
+**40. 🔴 What are knowledge distillation and speculative decoding?**
+Distillation trains a small student to match a large teacher's softened output distribution (temperature $T$, KL loss), giving a cheaper model. Speculative decoding uses a small draft model to propose several tokens, which the large model verifies in one forward pass; accepted tokens are kept, so outputs match the large model while generation is faster.
+
+---
+
 ## Counts
 
 | Part | Sections | Questions answered |
 |---|---|---|
 | A: existing bank (previously unanswered) | 9 | 73 |
 | B: new gap questions | 11 | 60 |
-| **Total** | | **133** |
+| C: math, coding, scenarios, recent topics | 4 | 40 |
+| **Total** | | **173** |
 
 *Last updated: 2026-12-14*

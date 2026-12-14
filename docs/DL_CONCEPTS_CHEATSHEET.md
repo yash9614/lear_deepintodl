@@ -2,7 +2,7 @@
 
 A compact, formula-first reference for the ideas this repository actually practices. Each section ends with a **Where to practice** pointer to a notebook or app already in the repo, and with the **gotchas** that cause most real bugs.
 
-> Companion docs: [Diagrams](./DL_DIAGRAMS.md) · [Reference-repo map](./REFERENCE_REPO_MAP.md) · [Most Important Concepts](../Krish_Naik_Bootcamp_DL/MOST_IMPORTANT_CONCEPTS.md) · [Interview Questions](../Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md)
+> Companion docs: [Math for DL](./DL_MATH.md) · [Must-know concepts](./MUST_KNOW_CONCEPTS.md) · [Roadmap](../ROADMAP.md) · [Diagrams](./DL_DIAGRAMS.md) · [Reference-repo map](./REFERENCE_REPO_MAP.md) · [Most Important Concepts](../Krish_Naik_Bootcamp_DL/MOST_IMPORTANT_CONCEPTS.md) · [Interview Questions](../Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md)
 
 ## Contents
 
