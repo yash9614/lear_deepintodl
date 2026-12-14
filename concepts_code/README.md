@@ -33,8 +33,11 @@ To install the CPU-only PyTorch wheel: `pip install torch --index-url https://do
 | 11 | [11_metrics_and_overfitting.py](11_metrics_and_overfitting.py) | Precision, recall, F1, ROC-AUC, PR-AUC from scratch; threshold tuning; `pos_weight`; EarlyStopping helper | "Always negative" gets 95% accuracy and 0 recall; learning curves show overfitting and early stopping restores the best epoch |
 | 12 | [12_word_embeddings_skipgram.py](12_word_embeddings_skipgram.py) | One-hot vs embeddings, skip-gram with negative sampling, cosine similarity | Animals cluster with animals and vehicles with vehicles |
 | 13 | [13_save_load_and_deploy_basics.py](13_save_load_and_deploy_basics.py) | state_dict, checkpoints for resuming, `map_location`, `inference_mode`, `torch.export`, seeds, a `predict()` handler | Exported model matches eager output; deployment checklist |
+| 14 | [14_loss_landscape_and_momentum.py](14_loss_landscape_and_momentum.py) | Model identifiability (permuting units, ReLU rescaling), init-to-solution interpolation, saddle point, ill-conditioning vs momentum | Output changes about 1e-8 under permutation/rescaling; loss falls smoothly along the interpolation line; GD needs 240 steps vs 95 with momentum on a condition-number-50 quadratic |
+| 15 | [15_interpretability_permutation_and_pdp.py](15_interpretability_permutation_and_pdp.py) | Permutation importance, partial dependence, the correlated-feature pitfall (needs scikit-learn) | One sensor of six: MSE rise about 39; all six together: about 1,400 |
+| 16 | [16_score_matching_and_langevin.py](16_score_matching_and_langevin.py) | Score function, Langevin dynamics, denoising score matching in 1-D | Both modes (-2, 2) are found with the exact and the learned score; mode weights are not recovered (known Langevin limitation) |
 
-Numbers vary a little between machines and PyTorch versions. All 13 scripts were run end to end on CPU with PyTorch 2.x before being committed.
+Numbers vary a little between machines and PyTorch versions. All 16 scripts were run end to end on CPU with PyTorch 2.x before being committed (script 15 also needs scikit-learn). Scripts 14–16 accompany the notes on *Fundamentals of Deep Learning* in [docs/pdf_notes/fundamentals_of_dl/](../docs/pdf_notes/fundamentals_of_dl/README.md).
 
 ## Suggested order
 

@@ -1,2 +1,3 @@
 torch>=2.2
 numpy
+scikit-learn  # only needed by 15_interpretability_permutation_and_pdp.py

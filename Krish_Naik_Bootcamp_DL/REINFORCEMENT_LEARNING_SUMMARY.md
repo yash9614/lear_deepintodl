@@ -8,7 +8,7 @@ High-level overview of core RL ideas covered in the book.
 ## 1. What Is Reinforcement Learning?
 
 - Agent interacts with an environment.
-- At each step: observe state \( s \), take action \( a \), receive reward \( r \), transition to new state \( s' \).
+- At each step: observe state $s$, take action $a$, receive reward $r$, transition to new state $s'$.
 - Goal: learn a **policy** that maximizes expected cumulative reward over time.
 - Distinct from supervised learning (no labeled “correct” actions; only sparse reward signal).
 
@@ -19,11 +19,11 @@ Classic examples: Atari games, pole-cart balancing, robotics.
 ## 2. Markov Decision Processes (MDPs)
 
 Formal framework for RL:
-- **State space** \( S \)
-- **Action space** \( A \)
-- **Transition function** \( P(s'|s,a) \)
-- **Reward function** \( R(s,a,s') \)
-- **Discount factor** \( \gamma \in [0,1) \)
+- **State space** $S$
+- **Action space** $A$
+- **Transition function** $P(s'|s,a)$
+- **Reward function** $R(s,a,s')$
+- **Discount factor** $\gamma \in [0,1)$
 
 **Markov property**: future depends only on current state (not full history).
 
@@ -34,9 +34,9 @@ Formal framework for RL:
 - **Future return**: sum of rewards from a time step onward.
 - **Discounted future return**:
 
-\[
+$$
 G_t = r_t + \gamma r_{t+1} + \gamma^2 r_{t+2} + \cdots = \sum_{k=0}^{\infty} \gamma^k r_{t+k}
-\]
+$$
 
 Discounting prioritizes nearer rewards and keeps the sum finite.
 
@@ -53,7 +53,7 @@ Discounting prioritizes nearer rewards and keeps the sum finite.
 
 ## 5. Policy vs Value Methods
 
-- **Policy-based**: directly learn the policy \( \pi(a|s) \).
+- **Policy-based**: directly learn the policy $\pi(a|s)$.
   - Example: Policy Gradients.
 - **Value-based**: learn a value function (how good a state or state-action pair is), then derive the policy.
   - Example: Q-Learning / DQN.
@@ -71,12 +71,12 @@ Discounting prioritizes nearer rewards and keeps the sum finite.
 
 ## 7. Q-Learning and Deep Q-Networks (DQN)
 
-- **Q-function** \( Q(s,a) \): expected return of taking action \( a \) in state \( s \) and then following the optimal policy.
+- **Q-function** $Q(s,a)$: expected return of taking action $a$ in state $s$ and then following the optimal policy.
 - **Bellman equation**:
 
-\[
+$$
 Q(s,a) = \mathbb{E}\left[ r + \gamma \max_{a'} Q(s',a') \right]
-\]
+$$
 
 - **DQN**: approximate Q-function with a deep neural network.
 - Key innovations for stability:

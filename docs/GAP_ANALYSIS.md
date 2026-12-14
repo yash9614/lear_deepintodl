@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14. **Scope:** every notebook (43), Streamlit app (3), Markdown note (23) and PDF title in the repo, compared against a standard deep learning curriculum (perceptron → MLP → training → regularization → CNNs → sequence models → attention/Transformers → generative models → evaluation → deployment).
 
-**Summary:** the repo was already strong on the Codebasics course path (PyTorch basics, optimizers, regularization, tuning, CNNs, transfer learning, BERT fine-tuning) and on written theory. The main gaps were **runnable code** for foundations and advanced topics (backprop by hand, initialization, LR schedules, LayerNorm, PyTorch RNN/LSTM, attention and Transformers from scratch, autoencoders/VAE, GANs, metrics, deployment) and **answers** for the 73-question interview bank. This update fills those gaps with 13 small scripts in [concepts_code/](../concepts_code/README.md), 10 new cheat-sheet sections, 6 new diagrams, and 133 answered interview questions. No existing notebook or script was edited; bugs are documented below with fixes instead.
+**Summary:** the repo was already strong on the Codebasics course path (PyTorch basics, optimizers, regularization, tuning, CNNs, transfer learning, BERT fine-tuning) and on written theory. The main gaps were **runnable code** for foundations and advanced topics (backprop by hand, initialization, LR schedules, LayerNorm, PyTorch RNN/LSTM, attention and Transformers from scratch, autoencoders/VAE, GANs, metrics, deployment) and **answers** for the 73-question interview bank. This update fills those gaps with 13 small scripts in [concepts_code/](../concepts_code/README.md), 10 new cheat-sheet sections, 6 new diagrams, and 133 answered interview questions. No existing notebook or script was edited in that update; bugs were documented below with fixes instead. (Update 3 then fixed bugs 1–5; see the [Changelog](#changelog).)
 
 ## Contents
 
@@ -12,6 +12,7 @@
 - [Bugs and quirks found in existing code](#bugs-and-quirks-found-in-existing-code)
 - [Interview questions: pending vs completed](#interview-questions-pending-vs-completed)
 - [Still optional (not added)](#still-optional-not-added)
+- [Changelog](#changelog)
 
 ---
 
@@ -68,7 +69,7 @@ Legend: ✅ covered with code · 📝 covered in notes only · ❌ missing. "Now
 
 | Added | Details |
 |---|---|
-| [concepts_code/](../concepts_code/README.md) | 13 runnable scripts (see the run log below) + README + requirements |
+| [concepts_code/](../concepts_code/README.md) | 16 runnable scripts (13 in update 2, 3 more in update 4; see the run log below) + README + requirements |
 | [DL_CONCEPTS_CHEATSHEET.md](./DL_CONCEPTS_CHEATSHEET.md) | Part 2: sections 15-24 (initialization, LR schedules, normalization, classic CNNs, AE/VAE, GANs, metrics, embeddings, deployment, training tricks) plus code links in sections 4-11 and the concept map |
 | [DL_DIAGRAMS.md](./DL_DIAGRAMS.md) | Diagrams 17-22: residual block, VAE, GAN step, causal mask, early stopping/checkpointing, normalization chooser |
 | [DL_INTERVIEW_QUESTIONS.md](./DL_INTERVIEW_QUESTIONS.md) | 73 answers for the existing bank + 60 new questions with answers |
@@ -98,9 +99,11 @@ Exact numbers can vary slightly across machines and versions. In script 06, whic
 
 ## Bugs and quirks found in existing code
 
-None of these files were edited. Each entry gives the fix to apply yourself if you want to.
+Bugs 1–5 were **fixed in update 3** (2026-12-14) with minimal edits to only the affected cells; outputs of the edited cells were cleared and each fix was smoke-tested. See the [Changelog](#changelog). Items 6–7 are notes only.
 
 ### 1. Softmax inside the model + `CrossEntropyLoss` (real bug, slows learning)
+
+**Status: ✅ fixed.** `nn.Softmax` removed from the model cells (cell 18 and the Optuna model in cell 33 of the tuning solution; cell 12 of the training-algorithms solution). The markdown exercise text was left unchanged.
 
 - **Files:** `Model_Optimization_HyperparameterTuning_Exercise/Model_Optimization_Hyperparameter_Tunning_Excerise_Solution.ipynb` (model cells with `nn.Softmax(dim=1)`, used with `nn.CrossEntropyLoss()`) and `Model_Optimization_Training_Exercises/Model_Optimization_Training_Alogrithms_Excerise_1_solution.ipynb` (same pattern).
 - **Why it's wrong:** `CrossEntropyLoss` applies log-softmax itself. Feeding it probabilities computes $\log\mathrm{softmax}(\mathrm{softmax}(z))$; the inputs are squeezed into $[0,1]$, so the loss can't get close to 0 and gradients are weak, which makes training slow and makes optimizer comparisons misleading.
@@ -108,11 +111,15 @@ None of these files were edited. Each entry gives the fix to apply yourself if y
 
 ### 2. `LogSoftmax` + `CrossEntropyLoss` (redundant, harmless)
 
+**Status: ✅ fixed.** `nn.LogSoftmax` removed so both models output raw logits for the existing `CrossEntropyLoss` (CNNs_Solutions cell 14, Transfer_Learning_Solutions cell 8).
+
 - **Files:** `CNN_Exercise/CNNs_Solutions.ipynb`, `CNN_Exercise/Transfer_Learning_Solutions.ipynb` (the from-scratch CNN).
 - **Why:** log-softmax applied twice equals log-softmax once (the outputs are already normalized log-probabilities), so results are correct, just redundant and confusing.
 - **Fix:** use either `LogSoftmax` + `NLLLoss` (as the clean notebooks do) or raw logits + `CrossEntropyLoss`.
 
 ### 3. Scaler fitted but never applied (real bug)
+
+**Status: ✅ fixed** (cell 22): the scaler is fitted on `X_train` and applied to `X_val`.
 
 - **File:** `NeuralNetworks_Training_Exercise/Neural_Network_Training_Solutions.ipynb`, task 2 (efficiency score).
 - **What happens:** the data is split into `X_train`/`X_val` first, then `X = scaler.fit_transform(X)` scales the unsplit `X`, which is never used again. The model trains on **unscaled** features even though the step says "normalize".
@@ -120,11 +127,15 @@ None of these files were edited. Each entry gives the fix to apply yourself if y
 
 ### 4. Scaling before the split (minor leakage)
 
+**Status: ✅ fixed** (cell 38): split first, then fit the scaler on the training split only.
+
 - **File:** same notebook, task 3 (crop yield): `features = scaler.fit_transform(features)` runs before `train_test_split`.
 - **Why:** min/max are computed using validation rows, so validation scores are slightly optimistic.
 - **Fix:** split first, fit the scaler on the training split only (as in `colab_solutions/03`).
 
 ### 5. IMDB Streamlit app: unknown and rare words (real bug)
+
+**Status: ✅ fixed** in `app.py` (`MAX_FEATURES = 10000`, `OOV_INDEX = 2`). The reference repo was not changed.
 
 - **File:** `Krish_Naik_Bootcamp_DL/simple_rnn_imdb/app.py`, `preprocess_text`: `word_index.get(word, 2) + 3`.
 - **What happens:** (a) unknown words get id $2+3=5$, a real word, instead of the out-of-vocabulary id 2; (b) the model was trained with `num_words=10000`, but known rare words get ids up to about 88,000, which are out of range for `Embedding(10000, 128)`. On CPU that can raise an error; on GPU it can silently return zeros.
@@ -144,7 +155,7 @@ See [REFERENCE_REPO_MAP.md](./REFERENCE_REPO_MAP.md#things-worth-knowing-in-the-
 - `~$epLearning.docx` in the root is a Microsoft Office lock file left over from an open document; safe to delete if you want.
 - `PyTorch_Exercise/` contains duplicate copies with `(2)` in the name (same file sizes as the originals).
 - Folder/file names have typos (`Excerise`, `Alogrithms`, `Tunning`); renaming would break existing links, so they were left as is.
-- `TRANSFORMERS_IN_DEPTH.md` writes math as `\( ... \)`, which GitHub doesn't render; GitHub uses `$...$` and `$$...$$`.
+- ~~`TRANSFORMERS_IN_DEPTH.md` writes math as `\( ... \)`, which GitHub doesn't render; GitHub uses `$...$` and `$$...$$`.~~ ✅ Fixed in update 3 (formatting only), together with the same issue in `REINFORCEMENT_LEARNING_SUMMARY.md`, `BOOK_CONCEPTS_EXPANDED.md` and `GENERATIVE_AND_INTERPRETABILITY.md`.
 - `SelfStudy_IndustryCV_VisualSort/README.md` mentions `visual_sort_colab_session.ipynb`, which isn't in the repo.
 
 ---
@@ -164,6 +175,7 @@ See [REFERENCE_REPO_MAP.md](./REFERENCE_REPO_MAP.md#things-worth-knowing-in-the-
 | §9 Fundamentals of DL extras | 12 | 0 | 12 |
 | **Subtotal (pending → completed)** | **73** | **0** | **73** |
 | New gap questions (Part B, 11 topics) | 60 | n/a | 60 |
+| Math, coding, scenarios, recent topics (Part C, 4 topics, update 3) | 40 | n/a | 40 |
 | QUIZ.md, ML_QUIZ.md, cmqs of ld, Visual Sort notes A-H, TRANSFORMERS_IN_DEPTH §9 | already answered | ✅ | unchanged |
 
 All answers are in [DL_INTERVIEW_QUESTIONS.md](./DL_INTERVIEW_QUESTIONS.md); the original question file got only a one-line pointer to it.
@@ -179,3 +191,48 @@ All answers are in [DL_INTERVIEW_QUESTIONS.md](./DL_INTERVIEW_QUESTIONS.md); the
 - Object detection / segmentation (YOLO, U-Net), and time-series forecasting with LSTMs.
 - RL code (the repo has a summary only; it's outside the core DL path).
 - Applying the fixes above to the original notebooks (left untouched on purpose).
+
+---
+
+## Changelog
+
+### Update 4 (2026-12-14): content extracted from *Fundamentals of Deep Learning* (2nd ed.)
+
+Source: the PDF you supplied (299 pages, text-based; chapters 1 to 11, ending partway through chapter 11; chapters 12 and 13 are not in it). Only paraphrased notes were added; the PDF is not stored in the repo.
+
+- [docs/pdf_notes/fundamentals_of_dl/](./pdf_notes/fundamentals_of_dl/README.md): index plus 11 chapter notes mapped to the repo.
+- [DL_MATH.md](./DL_MATH.md): sections 16–20 (Hessian and curvature, information theory and Bayes, Gram matrices, eigenvectors/PCA/SVD, score matching and Langevin dynamics).
+- [DL_DIAGRAMS.md](./DL_DIAGRAMS.md): 34 → 41 diagrams.
+- [MUST_KNOW_CONCEPTS.md](./MUST_KNOW_CONCEPTS.md): 40 → 50 items.
+- [DL_INTERVIEW_QUESTIONS.md](./DL_INTERVIEW_QUESTIONS.md): Part D adds 30 questions (173 → 203).
+- [DL_CONCEPTS_CHEATSHEET.md](./DL_CONCEPTS_CHEATSHEET.md): sections 25–28.
+- [concepts_code/](../concepts_code/README.md): scripts 14–16, all run on CPU (loss landscape and momentum; permutation importance and PDP; score matching and Langevin).
+- [ROADMAP.md](../ROADMAP.md): a "Companion reading" table mapping book chapters to phases.
+- **Fixed a documentation corruption from update 3:** an earlier edit of this file had accidentally inserted a second copy of the document into the "Bugs and quirks" section (a replacement-string slip). The duplicate was removed; nothing else changed.
+
+### Update 3 (2026-12-14): bug fixes, roadmap, math, must-know concepts, more diagrams and questions
+
+**Bug fixes** (only the affected cells were edited; their outputs were cleared; every notebook passes `nbformat.validate`):
+
+| # | File | Change | How it was verified |
+|---|---|---|---|
+| 1 | `Model_Optimization_HyperparameterTuning_Exercise/Model_Optimization_Hyperparameter_Tunning_Excerise_Solution.ipynb` (cells 18, 33), `Model_Optimization_Training_Exercises/Model_Optimization_Training_Alogrithms_Excerise_1_solution.ipynb` (cell 12) | Removed `nn.Softmax(dim=1)`; models return logits | Ran the edited model classes: output shape (16, 10), no Softmax module, `CrossEntropyLoss` + `backward()` works (initial loss ≈ 2.30 = ln 10) |
+| 2 | `CNN_Exercise/CNNs_Solutions.ipynb` (cell 14), `CNN_Exercise/Transfer_Learning_Solutions.ipynb` (cell 8) | Removed redundant `nn.LogSoftmax` | Forward pass gives logits of shape (4, 10) and (2, 102); loss and backward work |
+| 3 | `NeuralNetworks_Training_Exercise/Neural_Network_Training_Solutions.ipynb` (cell 22) | Fit scaler on `X_train`, transform `X_val` | Ran the cell: `X_train` in [0, 1]; `X_val` ≈ [-0.006, 1.002] (expected for unseen data) |
+| 4 | Same notebook (cell 38) | Split before scaling; scaler fit on the train split | Ran with the agriculture CSV: `X_train` in [0, 1], shapes (8, 6) / (2, 6) |
+| 5 | `Krish_Naik_Bootcamp_DL/simple_rnn_imdb/app.py` | Known words → index + 3, unknown → 2, ids ≥ 10000 → 2 | Extracted `preprocess_text` and tested: "The movie was great zyzzyva" → `[4, 20, 2, 87, 2]`; file compiles |
+
+**Formatting:** `\( \)` and `\[ \]` math converted to `$ $` / `$$ $$` in four Krish_Naik_Bootcamp_DL notes so GitHub renders it (no wording changed).
+
+**New and updated docs:**
+
+- [ROADMAP.md](../ROADMAP.md): 11-phase roadmap (prerequisites → capstone) with goals, must-know concepts, links, checklists, mini-projects and time estimates.
+- [DL_MATH.md](./DL_MATH.md): 15 sections of derivations (backprop, softmax + CE, optimizers, normalization, conv arithmetic, RNN/LSTM, attention and √d_k, positional encoding, initialization, VAE ELBO, GAN minimax).
+- [MUST_KNOW_CONCEPTS.md](./MUST_KNOW_CONCEPTS.md): a 40-item checklist.
+- [RESOURCES.md](./RESOURCES.md): free books, courses, papers and tools; every link checked.
+- [DL_DIAGRAMS.md](./DL_DIAGRAMS.md): 22 → 34 diagrams (computational graph, optimizer tree, bias–variance flow, BN vs LN, QKV flow, multi-head attention, Transformer families, LoRA, RAG, MLOps pipeline, debugging flowchart, KV cache).
+- [DL_INTERVIEW_QUESTIONS.md](./DL_INTERVIEW_QUESTIONS.md): Part C adds 40 questions (133 → 173).
+
+### Update 2 (2026-12-14): concept code and interview answers
+
+13 runnable scripts in [concepts_code/](../concepts_code/README.md), cheat-sheet sections 15–24, diagrams 17–22, and answers to all 133 Part A/B interview questions.
