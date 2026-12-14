@@ -1,6 +1,6 @@
 # Must-Know Deep Learning Concepts
 
-A checklist of the 40 concepts every deep learning practitioner should be able to explain without notes. Tick a box when you can explain the concept in about a minute, write its key formula, and point to code that uses it.
+A checklist of the 40 core concepts (plus 10 book-derived extras at the end) every deep learning practitioner should be able to explain without notes. Tick a box when you can explain the concept in about a minute, write its key formula, and point to code that uses it.
 
 > Related: [Math for DL](./DL_MATH.md) (derivations) · [Concepts cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) (formulas and gotchas) · [Diagrams](./DL_DIAGRAMS.md) · [Interview questions](./DL_INTERVIEW_QUESTIONS.md) · [Roadmap](../ROADMAP.md) · [Most important concepts (original notes)](../Krish_Naik_Bootcamp_DL/MOST_IMPORTANT_CONCEPTS.md)
 
@@ -11,6 +11,7 @@ A checklist of the 40 concepts every deep learning practitioner should be able t
 - [Generalization and regularization (17–22)](#generalization-and-regularization-1722)
 - [Architectures (23–32)](#architectures-2332)
 - [Modern practice and deployment (33–40)](#modern-practice-and-deployment-3340)
+- [Book-derived extras (41–50)](#book-derived-extras-4150)
 
 ---
 
@@ -68,6 +69,22 @@ A checklist of the 40 concepts every deep learning practitioner should be able t
 - [ ] **38. Retrieval-augmented generation (RAG).** Embed documents, retrieve the top-$k$ chunks for a query, and put them in the LLM prompt. → [Diagram 31](./DL_DIAGRAMS.md#31-rag-pipeline)
 - [ ] **39. Efficient inference: KV cache and quantization.** Reuse past keys/values during decoding; store weights in int8/int4 to cut memory. → [Diagram 34](./DL_DIAGRAMS.md#34-kv-cache-in-autoregressive-decoding)
 - [ ] **40. Deployment and monitoring.** Save state_dict + preprocessing, serve behind an API, monitor drift and retrain. → [Diagram 32](./DL_DIAGRAMS.md#32-deployment-and-mlops-pipeline) · [13_save_load_and_deploy_basics.py](../concepts_code/13_save_load_and_deploy_basics.py)
+
+## Book-derived extras (41–50)
+
+Added from *Fundamentals of Deep Learning* (Buduma, Buduma, Papa, 2nd ed.). Chapter notes: [pdf_notes/fundamentals_of_dl](./pdf_notes/fundamentals_of_dl/README.md).
+
+- [ ] **41. Linear-algebra toolbox.** Matrix product shapes, column space, null space, rank, eigenvectors ($A\mathbf v=c\mathbf v$); PCA = top eigenvectors of the covariance. → [Math §19](./DL_MATH.md#19-eigenvectors-pca-and-the-svd) · [notes ch. 1](./pdf_notes/fundamentals_of_dl/01_linear_algebra.md)
+- [ ] **42. Entropy, cross-entropy, KL and Bayes.** $H(p,q)=H(p)+\mathrm{KL}(p\Vert q)$, so minimizing cross-entropy minimizes KL to the data. Posterior ∝ likelihood × prior. → [Math §17](./DL_MATH.md#17-information-theory-and-bayes-in-one-page) · [notes ch. 2](./pdf_notes/fundamentals_of_dl/02_probability.md)
+- [ ] **43. Saddle points beat local minima.** In high dimensions a minimum needs positive curvature in every direction, so saddles and flat regions dominate; they slow training more than bad minima do. → [Math §16](./DL_MATH.md#16-curvature-the-hessian-and-why-plain-gradient-descent-struggles) · [Diagram 35](./DL_DIAGRAMS.md#35-why-training-is-hard-and-what-fixes-it)
+- [ ] **44. Hessian, ill-conditioning and why momentum helps.** The gradient can point nearly 90° from the minimum on elongated contours; the step limit is $2/\lambda_{\max}$ and the speed is set by $\lambda_{\min}$. Velocity averages out the zig-zag. → [14_loss_landscape_and_momentum.py](../concepts_code/14_loss_landscape_and_momentum.py)
+- [ ] **45. Model identifiability.** Permuting a layer's units, or rescaling in/out weights of a ReLU unit, gives equivalent networks: many "different" minima are the same function, hence harmless. The straight-line interpolation from init to solution shows no barrier. → [notes ch. 6](./pdf_notes/fundamentals_of_dl/06_beyond_gradient_descent.md)
+- [ ] **46. Regularizer variants.** L2 = weight decay (diffuse weights), L1 = sparse weights, max-norm = projected bound on each unit's weight norm, **inverted** dropout = rescale at train time. Know the book's keep-probability convention vs PyTorch's drop probability. → [notes ch. 4](./pdf_notes/fundamentals_of_dl/04_training_feedforward_networks.md)
+- [ ] **47. Group normalization.** Normalize groups of channels per sample, so it works with tiny batches; LayerNorm is one group; BatchNorm needs reasonable batch sizes. → [Diagram 26](./DL_DIAGRAMS.md#26-batchnorm-vs-layernorm-axes) · [notes ch. 7](./pdf_notes/fundamentals_of_dl/07_convolutional_neural_networks.md)
+- [ ] **48. Score-based generative models.** Learn $\nabla_x\log p(x)$ (the partition function drops out), sample with Langevin dynamics, train with denoising score matching. → [Math §20](./DL_MATH.md#20-score-functions-langevin-dynamics-and-denoising-score-matching) · [Diagram 40](./DL_DIAGRAMS.md#40-three-families-of-generative-models) · [16_score_matching_and_langevin.py](../concepts_code/16_score_matching_and_langevin.py)
+- [ ] **49. Model-agnostic interpretability.** Permutation importance and partial dependence; both mislead when features are correlated. → [Diagram 41](./DL_DIAGRAMS.md#41-choosing-an-interpretability-method) · [15_interpretability_permutation_and_pdp.py](../concepts_code/15_interpretability_permutation_and_pdp.py)
+- [ ] **50. Beam search and label bias.** Keep the best $b$ hypotheses (expand, prune); globally normalized models score whole sequences instead of normalizing each step. → [Diagram 39](./DL_DIAGRAMS.md#39-beam-search-expand-and-prune) · [notes ch. 9](./pdf_notes/fundamentals_of_dl/09_models_for_sequence_analysis.md)
+
 
 ---
 

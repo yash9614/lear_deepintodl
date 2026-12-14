@@ -1,10 +1,11 @@
 # Deep Learning Interview Questions: Answers
 
-This file has three parts:
+This file has four parts:
 
 - **Part A** answers every question in [Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md](../Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md). That file lists 73 questions across 9 sections, and none of them had written answers. Numbering matches the original file, so you can study the two side by side.
 - **Part B** adds 60 new questions with answers for topics the original list didn't cover (initialization, LR schedules, normalization, architectures, generative models, metrics, deployment, debugging). They are grouped by topic and ordered basic → advanced.
 - **Part C** adds 40 questions on math and derivations, coding (implement attention, LoRA, a KV-cache decoding loop), debugging scenarios, and recent topics (LoRA/PEFT, QLoRA, RAG, quantization, mixed precision, KV cache, FlashAttention, MoE). The derivations behind the math answers are in [DL_MATH.md](./DL_MATH.md).
+- **Part D** adds 30 questions drawn from *Fundamentals of Deep Learning* (2nd ed.): linear algebra and probability basics, backprop and regularization, the optimization landscape (saddles, Hessian, momentum), CNN/normalization/residual ideas, autoencoders and word2vec, RNN gradients and beam search, GANs, score-based models and interpretability.
 
 Answers are short on purpose: say them out loud in about 30 to 60 seconds, then go deeper if the interviewer asks. Code to back many answers is in [concepts_code/](../concepts_code/README.md).
 
@@ -26,6 +27,11 @@ Answers are short on purpose: say them out loud in about 30 to 60 seconds, then 
   - [C2. Coding](#c2-coding)
   - [C3. Scenarios and debugging](#c3-scenarios-and-debugging)
   - [C4. Recent topics](#c4-recent-topics)
+- [Part D: from Fundamentals of Deep Learning](#part-d-from-fundamentals-of-deep-learning)
+  - [D1. Fundamentals and PyTorch practice](#d1-fundamentals-and-pytorch-practice)
+  - [D2. Optimization landscape](#d2-optimization-landscape)
+  - [D3. CNNs, representations and sequences](#d3-cnns-representations-and-sequences)
+  - [D4. Generative models and interpretability](#d4-generative-models-and-interpretability)
 
 ---
 
@@ -694,6 +700,111 @@ The MLP in each block is replaced by many expert MLPs plus a router that sends e
 **40. 🔴 What are knowledge distillation and speculative decoding?**
 Distillation trains a small student to match a large teacher's softened output distribution (temperature $T$, KL loss), giving a cheaper model. Speculative decoding uses a small draft model to propose several tokens, which the large model verifies in one forward pass; accepted tokens are kept, so outputs match the large model while generation is faster.
 
+
+---
+
+# Part D: from *Fundamentals of Deep Learning*
+
+Thirty questions drawn from the chapters of *Fundamentals of Deep Learning* (Buduma, Buduma, Papa; O'Reilly, 2nd ed., 2022), answered in my own words. Chapter notes: [pdf_notes/fundamentals_of_dl/](./pdf_notes/fundamentals_of_dl/README.md). Levels: 🟢 basic · 🟡 intermediate · 🔴 advanced.
+
+## D1. Fundamentals and PyTorch practice
+
+**1. 🟢 When can two matrices be multiplied, what is the result's shape, and is the product commutative?**
+$A$ ($m\times k$) times $B$ ($k\times n$) needs matching inner dimensions and gives $m\times n$; entry $(i,j)$ is row $i$ of $A$ dotted with column $j$ of $B$. It is associative and distributive but **not** commutative ($B A$ may not even exist, and when both are square the products generally differ). There is no division; the substitute is the inverse of a square, full-rank matrix. [Notes ch. 1](./pdf_notes/fundamentals_of_dl/01_linear_algebra.md)
+
+**2. 🟡 What are the column space and null space of a weight matrix, and why do they matter for a layer?**
+The column space is the set of all outputs $A\mathbf v$ (what the layer can produce); the null space is the set of inputs mapped to $\mathbf 0$ (information the layer discards). $\mathrm{rank}(A)+\dim N(A)=n_{in}$, so a layer that shrinks the dimension must have a non-trivial null space. Rank-deficient weights collapse input directions; LoRA deliberately uses low-rank updates. [DL_MATH §19](./DL_MATH.md#19-eigenvectors-pca-and-the-svd)
+
+**3. 🟢 Define entropy, cross-entropy and KL divergence and relate them.**
+$H(p)=-\sum p\log p$ is the expected optimal code length under the true distribution; $H(p,q)=-\sum p\log q$ is the expected length when coding with $q$; $\mathrm{KL}(p\Vert q)=H(p,q)-H(p)\ge0$ is the wasted length. Since $H(p)$ is constant for a fixed dataset, minimizing cross-entropy minimizes KL, which equals maximum likelihood. [DL_MATH §17](./DL_MATH.md#17-information-theory-and-bayes-in-one-page)
+
+**4. 🟡 Derive the delta rule for a linear neuron.**
+With $E=\tfrac12\sum_i(t^i-y^i)^2$ and $y^i=\sum_kw_kx_k^i$: $\partial E/\partial w_k=-\sum_ix_k^i(t^i-y^i)$, so $\Delta w_k=\epsilon\sum_ix_k^i(t^i-y^i)$. Each weight moves in proportion to the error times its input.
+
+**5. 🟡 What changes in the update rule for a sigmoid neuron and what does it imply?**
+Using $dy/dz=y(1-y)$ the update gains a factor: $\Delta w_k=\epsilon\sum_ix_k^iy^i(1-y^i)(t^i-y^i)$. The factor is at most 0.25 and approaches 0 when the neuron saturates, so a saturated neuron learns very slowly even when it is wrong: the origin of the vanishing-gradient problem and a reason to prefer ReLU hidden units and cross-entropy outputs.
+
+**6. 🟡 Explain backpropagation as dynamic programming.**
+Compute $\partial E/\partial y$ at the output layer (the base case). For each lower layer, $\partial E/\partial y_i=\sum_jw_{ij}\,y_j(1-y_j)\,\partial E/\partial y_j$ reuses the upper layer's results (the inductive step), and then $\partial E/\partial w_{ij}=y_i\,y_j(1-y_j)\,\partial E/\partial y_j$. Each intermediate derivative is computed once and shared, so the backward pass costs about the same as the forward pass instead of growing exponentially with depth. [DL_MATH §6](./DL_MATH.md#6-backpropagation-for-a-2-layer-network)
+
+**7. 🟡 Why does "inverted" dropout exist?**
+With keep-probability $p$, a unit's expected output during training is $p\,x$, so naive dropout must scale outputs by $p$ at test time, adding work to inference. Inverted dropout divides by $p$ during training so $\mathbb E[\text{output}]=x$ and inference uses the network unchanged. Note: in the book $p$ is the keep probability; in PyTorch `nn.Dropout(p)` $p$ is the drop probability.
+
+**8. 🟢 Compare L2, L1 and max-norm constraints.**
+L2 adds $\tfrac\lambda2w^2$ and decays each weight linearly (weight decay): diffuse, small weights, generally better accuracy. L1 adds $\lambda\lvert w\rvert$ and yields sparse weights (feature selection). Max-norm caps $\lVert\mathbf w\rVert_2\le c$ per unit by projecting after each step, so weights cannot explode even with a high learning rate.
+
+**9. 🟢 What must a PyTorch `Dataset` implement and what does `DataLoader` add?**
+`__len__` (number of samples) and `__getitem__` (return one sample and its label). `DataLoader` batches, shuffles each epoch (use it for training, not validation) and loads in parallel worker processes. Also remember that broadcasting can silently turn a $(B,1)-(B,)$ subtraction into a $(B,B)$ tensor.
+
+## D2. Optimization landscape
+
+**10. 🟡 Are local minima the main problem when training deep networks?**
+No. Many minima are equivalent copies of one function, empirical studies show that most local minima have loss and generalization close to the global minimum, and the straight path from a random init to a trained solution usually has no barrier. The real obstacles are saddle points and flat regions, and ill-conditioned curvature that makes the gradient point in a poor direction. [Notes ch. 6](./pdf_notes/fundamentals_of_dl/06_beyond_gradient_descent.md)
+
+**11. 🟡 What is model identifiability and how many equivalent parameter settings does a layer have?**
+Permuting the $n$ units of a hidden layer (and the matching columns of the next weight matrix) leaves the function unchanged, so a layer has $n!$ equivalent settings and an $l$-layer net $(n!)^l$. For ReLU, scaling a unit's incoming weights and bias by $k>0$ and its outgoing weights by $1/k$ also preserves the function. These minima behave identically on all data, so they are harmless; only *spurious* minima (higher error than the global one) matter. Verified in [14_loss_landscape_and_momentum.py](../concepts_code/14_loss_landscape_and_momentum.py).
+
+**12. 🟡 Describe the linear-interpolation experiment between initial and final weights.**
+Evaluate the loss at $\theta_\alpha=\alpha\theta_f+(1-\alpha)\theta_i$ for $\alpha$ from 0 to 1 (and beyond). For many practical networks the loss decreases smoothly without hills, indicating that gradient descent is not blocked by bad local minima on that path. In PyTorch use two `state_dict`s (`copy.deepcopy` to avoid aliasing) and `load_state_dict` for each $\alpha$.
+
+**13. 🔴 Why are saddle points far more common than local minima in high dimensions?**
+A critical point is a minimum only if the curvature is positive along all $d$ eigen-directions of the Hessian. If each direction is roughly equally likely to be positive or negative, the probability of a minimum falls exponentially in $d$ (about $2^{-d}$; the book's coarse argument uses $3^{-d}$), while mixed-sign points (saddles) dominate. SGD noise and momentum usually escape them; pure Newton-type methods are attracted to them. [DL_MATH §16](./DL_MATH.md#16-curvature-the-hessian-and-why-plain-gradient-descent-struggles)
+
+**14. 🔴 Use the Hessian to explain why a gradient step can fail.**
+Expanding $E(\theta-\epsilon\mathbf g)\approx E-\epsilon\mathbf g^\top\mathbf g+\tfrac12\epsilon^2\mathbf g^\top H\mathbf g$: the last term (curvature along the gradient) can outweigh the first, so a step that looks downhill overshoots. The best step is $\epsilon^*=\mathbf g^\top\mathbf g/\mathbf g^\top H\mathbf g$. With a large ratio $\lambda_{\max}/\lambda_{\min}$ (ill-conditioning), the stable learning rate is capped at $2/\lambda_{\max}$ while progress along the flat direction is slow, which produces the characteristic zig-zag.
+
+**15. 🟡 Write the momentum update and explain its effect.**
+$\mathbf v_i=m\mathbf v_{i-1}-\epsilon\mathbf g_i$, $\theta_i=\theta_{i-1}+\mathbf v_i$. Velocity is an exponentially weighted memory of gradients: components that keep their sign add up, components that oscillate cancel. This damps the zig-zag and speeds up traversal of flat regions. Because the effective step grows (up to $1/(1-m)$), a smaller learning rate is often needed.
+
+**16. 🟡 Why are second-order methods rarely used in deep learning?**
+The Hessian has $d^2$ entries ($d$ = millions of parameters), inverting it costs $O(d^3)$, it is noisy under minibatching, and Newton steps are attracted to saddle points because they divide by negative curvature. Approximations (conjugate gradient, L-BFGS) exist and L-BFGS is in `torch.optim`, but first-order methods with momentum or adaptive rates dominate.
+
+**17. 🟡 What is the book's view on choosing an optimizer?**
+There is no consensus on a universal best; popular choices are minibatch SGD with momentum, RMSProp, Adam and AdaDelta, and you should try a few. More importantly, most advances came from architectures that are easier to optimize (convolutions, skip connections, normalization, attention) rather than from fancier optimizers.
+
+## D3. CNNs, representations and sequences
+
+**18. 🟢 Why do plain fully connected networks not scale to images?**
+Parameter count explodes (a $256\times256\times3$ image into 1,000 hidden units is about 200 million weights), the layer ignores spatial locality and has no translation equivariance, so it needs vastly more data. Convolutions use small local filters with shared weights.
+
+**19. 🟡 How does weight sharing work in training and why does it help?**
+Every position of a filter uses the same weights, so the gradient for a shared weight is the sum of the gradients over all positions where it is used. Fewer parameters, built-in translation equivariance, and a feature detector that works anywhere in the image.
+
+**20. 🟡 When would you choose group normalization over batch normalization?**
+When batches are tiny or memory-limited (high-resolution images, detection, video): BN statistics become noisy and BN's cost grows with batch size. Group norm normalizes groups of channels within each sample, independent of the batch, and LayerNorm is the one-group special case. BN, however, gave the book's MNIST CNN about a 6x speed-up (over 80,000 minibatches without BN versus just over 14,000 with it to reach 90%).
+
+**21. 🟡 What is the degradation problem and how do skip connections address it?**
+Stacking more plain layers gave *higher training error* in very deep nets, which is an optimization failure, not overfitting (extra identity layers could match the shallow net). A skip connection computes $F(x)+x$, so the identity is easy to represent, adds no parameters, and gives gradients a direct path; each block learns a residual. Dimensions must match to add.
+
+**22. 🔴 Explain the losses in neural style transfer.**
+Optimize the pixels of the generated image. Content loss: squared difference between feature maps of the photo and the generated image at a deep layer. Style loss: squared difference between **Gram matrices** $G=FF^\top$ (correlations between feature maps, summed over positions) of the artwork and the generated image over several layers, weighted and added to the content loss. Gram matrices discard spatial layout, keeping texture statistics. [DL_MATH §18](./DL_MATH.md#18-gram-matrices-and-neural-style-transfer)
+
+**23. 🟡 PCA vs an autoencoder?**
+PCA projects onto the top eigenvectors of the covariance: linear, closed-form, orthogonal axes. An autoencoder learns a nonlinear encoder and decoder by gradient descent on reconstruction loss and can capture structure PCA cannot (e.g. concentric circles with equal variance in all directions). A linear autoencoder with MSE spans the same subspace as PCA.
+
+**24. 🟡 How do denoising and sparse autoencoders improve on the plain one?**
+Denoising: corrupt the input, reconstruct the clean version, so the code cannot just copy the input and becomes robust to noise. Sparse: penalize activations so each input uses few code units, giving more interpretable, closer to one-feature-per-unit codes and preventing a trivial copy when the code is wider than the input.
+
+**25. 🟡 How does skip-gram with noise-contrastive training avoid a full softmax?**
+The encoder is an embedding lookup. Instead of predicting a distribution over the whole vocabulary, a binary classifier compares the target's embedding with the true context word (positive) and a few randomly sampled non-context words (negatives). The cost depends on the number of negatives rather than the vocabulary size. CBOW (predict the target from the context) works better on small data; skip-gram handles rare words well.
+
+**26. 🔴 Show why a simple RNN struggles with long-range dependencies.**
+For $h^t=f(w_{in}i^t+w_{rec}h^{t-1})$ and $\lvert f'\rvert\le1$, the chain rule gives $\lvert\partial h^t/\partial i^{t-k}\rvert\le\lvert w_{rec}\rvert^{k-1}\lvert w_{in}\rvert$. With small weights this decays exponentially in $k$; with large weights it can explode. LSTMs add an additively updated memory cell controlled by keep, write and output gates, which lets gradients survive many steps. [DL_MATH §10](./DL_MATH.md#10-rnn-and-lstm-equations)
+
+**27. 🟡 Why use beam search instead of greedy decoding, and what is global normalization?**
+Greedy picks the locally best action and cannot undo early mistakes (the garden-path sentence "The complex houses married and single soldiers..."). Beam search keeps the $b$ best hypotheses: expand each by every action, then prune to the top $b$. Global normalization (Andor et al.) normalizes scores over entire action sequences rather than per step, avoiding label bias and matching the beam-search objective. [Diagram 39](./DL_DIAGRAMS.md#39-beam-search-expand-and-prune)
+
+## D4. Generative models and interpretability
+
+**28. 🔴 What is the optimal discriminator in a GAN and what does it imply at equilibrium?**
+For fixed $G$, maximizing $p_{data}\log D+p_g\log(1-D)$ pointwise gives $D^*(x)=p_{data}(x)/(p_{data}(x)+p_g(x))$ (a Bayes-rule posterior that $x$ is real, with equal priors). At the optimum $p_g=p_{data}$, so $D^*=\tfrac12$ everywhere: the discriminator cannot tell real from fake. [DL_MATH §15](./DL_MATH.md#15-gan-minimax-objective)
+
+**29. 🔴 Why can we sample with Langevin dynamics without knowing the normalizing constant?**
+Langevin steps use only the score $\nabla_x\log p(x)$, and $\nabla_x\log\big(q_\theta(x)/Z(\theta)\big)=\nabla_x\log q_\theta(x)$ because $Z(\theta)$ does not depend on $x$. So an unnormalized model (or a network trained to output the score by denoising score matching) is enough. The added Gaussian noise term $\sqrt{2\eta}\,\epsilon$ prevents collapse to a single mode. [DL_MATH §20](./DL_MATH.md#20-score-functions-langevin-dynamics-and-denoising-score-matching)
+
+**30. 🟡 Why can permutation importance and partial dependence plots mislead?**
+Permutation importance: if two features are strongly correlated (two nearby temperature sensors), shuffling one leaves the other to carry the signal, so both look unimportant; permute them together or drop one. Partial dependence assumes the plotted features are independent of the rest and averages over unrealistic "franken-samples" the model never saw; it is also only readable for one or two features. [15_interpretability_permutation_and_pdp.py](../concepts_code/15_interpretability_permutation_and_pdp.py)
+
 ---
 
 ## Counts
@@ -703,6 +814,7 @@ Distillation trains a small student to match a large teacher's softened output d
 | A: existing bank (previously unanswered) | 9 | 73 |
 | B: new gap questions | 11 | 60 |
 | C: math, coding, scenarios, recent topics | 4 | 40 |
-| **Total** | | **173** |
+| D: from Fundamentals of Deep Learning | 4 | 30 |
+| **Total** | | **203** |
 
 *Last updated: 2026-12-14*

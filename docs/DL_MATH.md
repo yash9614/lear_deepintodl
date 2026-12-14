@@ -2,6 +2,8 @@
 
 The must-know math behind the models in this repo, with short derivations. All formulas use GitHub math ($...$ inline, $$...$$ display). Code that checks several of these numerically lives in [concepts_code/](../concepts_code/README.md).
 
+> Source notes for §16–20: [Fundamentals of Deep Learning notes](./pdf_notes/fundamentals_of_dl/README.md).
+
 > Related: [Concepts cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) · [Must-know concepts](./MUST_KNOW_CONCEPTS.md) · [Interview Part C (math questions)](./DL_INTERVIEW_QUESTIONS.md#part-c-math-coding-scenarios-and-recent-topics) · [Roadmap](../ROADMAP.md)
 
 ## Contents
@@ -21,6 +23,14 @@ The must-know math behind the models in this repo, with short derivations. All f
 13. [Initialization and regularization math](#13-initialization-and-regularization-math)
 14. [KL divergence and the VAE ELBO](#14-kl-divergence-and-the-vae-elbo)
 15. [GAN minimax objective](#15-gan-minimax-objective)
+
+**Part 2: from *Fundamentals of Deep Learning***
+
+16. [Curvature, the Hessian and why plain gradient descent struggles](#16-curvature-the-hessian-and-why-plain-gradient-descent-struggles)
+17. [Information theory and Bayes in one page](#17-information-theory-and-bayes-in-one-page)
+18. [Gram matrices and neural style transfer](#18-gram-matrices-and-neural-style-transfer)
+19. [Eigenvectors, PCA and the SVD](#19-eigenvectors-pca-and-the-svd)
+20. [Score functions, Langevin dynamics and denoising score matching](#20-score-functions-langevin-dynamics-and-denoising-score-matching)
 
 ---
 
@@ -277,5 +287,85 @@ $$D^*(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_g(x)}.$$
 Substituting back: $V(D^*,G)=-\log4+2\,\mathrm{JS}(p_{\text{data}}\,\Vert\,p_g)$, minimized when $p_g=p_{\text{data}}$ (then $D^*=\tfrac12$).
 
 **Non-saturating loss.** Early on $D(G(z))\approx0$, where $\log(1-D(G(z)))$ is flat. Training $G$ to maximize $\log D(G(z))$ instead has the same fixed point but much stronger gradients. Used in [10_gan_1d.py](../concepts_code/10_gan_1d.py).
+
+
+---
+
+# Part 2: added from *Fundamentals of Deep Learning* (Buduma, Buduma, Papa; O'Reilly, 2nd ed., 2022)
+
+Derivations and formulas adapted from chapters 1, 2, 6, 7, 8 and 10 of the book; chapter-by-chapter study notes are in [pdf_notes/fundamentals_of_dl/](./pdf_notes/fundamentals_of_dl/README.md).
+
+## 16. Curvature, the Hessian and why plain gradient descent struggles
+
+**Hessian:** $H_{ij}=\dfrac{\partial^2E}{\partial\theta_i\partial\theta_j}$ (real and symmetric). The second derivative along a unit direction $\mathbf d$ is $\mathbf d^\top H\mathbf d$.
+
+**Second-order Taylor expansion** around $\theta$ after a gradient step of size $\epsilon$ ($\mathbf g=\nabla E$):
+
+$$E(\theta-\epsilon\mathbf g)\approx E(\theta)-\epsilon\,\mathbf g^\top\mathbf g+\tfrac12\,\epsilon^2\,\mathbf g^\top H\,\mathbf g.$$
+
+Reading the three terms: current error, improvement from the slope, and a curvature correction. Minimizing over $\epsilon$ gives the locally optimal step
+
+$$\epsilon^*=\frac{\mathbf g^\top\mathbf g}{\mathbf g^\top H\mathbf g},$$
+
+so when $\mathbf g^\top H\mathbf g$ is large (high curvature along the gradient) a fixed learning rate overshoots. For $E=\tfrac12\theta^\top A\theta$ with eigenvalues $\lambda_{\min}\le\dots\le\lambda_{\max}$, gradient descent converges only if $\epsilon<2/\lambda_{\max}$ and its slowest direction contracts by $1-\epsilon\lambda_{\min}$ per step, so the number of steps scales with the **condition number** $\kappa=\lambda_{\max}/\lambda_{\min}$. Momentum improves this to roughly $\sqrt\kappa$ ([14_loss_landscape_and_momentum.py](../concepts_code/14_loss_landscape_and_momentum.py), part D).
+
+**Critical points** ($\nabla E=0$) are classified by the Hessian's eigenvalues: all positive = local minimum, all negative = maximum, mixed signs = **saddle** (e.g. $x^2-y^2$ has eigenvalues $+2,-2$ at the origin). If, heuristically, each of the $d$ eigen-directions is equally likely to be positive or negative, a random critical point is a minimum with probability about $2^{-d}$ (the book gives the cruder one-third-per-axis argument, $3^{-d}$), so in high dimensions **saddles dominate local minima**.
+
+**Newton's method** $\theta\leftarrow\theta-H^{-1}\mathbf g$ rescales each eigen-direction by $1/\lambda$ and fixes ill-conditioning, but costs $O(d^2)$ memory and $O(d^3)$ time, and is attracted to saddles (it divides by negative eigenvalues). L-BFGS approximates $H^{-1}$ from recent gradients.
+
+**Model identifiability.** For a layer with weights $W_1$ (in) and $W_2$ (out) and a permutation matrix $P$: $W_2P^\top\,\phi(PW_1\mathbf x)=W_2\phi(W_1\mathbf x)$, so an $l$-layer net with $n$ units per layer has $(n!)^l$ equivalent parameter vectors. For ReLU, $\phi(kz)=k\phi(z)$ for $k>0$, so scaling a unit's in-weights by $k$ and out-weights by $1/k$ changes nothing (verified in script 14, part A).
+
+**Interpolation test.** Evaluate $E(\alpha\theta_f+(1-\alpha)\theta_i)$ for $\alpha\in[0,1]$. A smooth monotone decrease shows that along the straight path from initialization to solution there is no barrier, so a local minimum is not what blocks training.
+
+## 17. Information theory and Bayes in one page
+
+$$H(p)=-\sum_x p(x)\log p(x),\qquad H(p,q)=-\sum_x p(x)\log q(x),\qquad\mathrm{KL}(p\Vert q)=H(p,q)-H(p)=\sum_x p(x)\log\frac{p(x)}{q(x)}.$$
+
+- **Coding view:** $H(p)$ is the minimal expected code length (bits, with $\log_2$) per symbol when the code is built for $p$; the optimal length for outcome $x$ is $-\log_2p(x)$. A prefix code (no codeword is a prefix of another) makes decoding unambiguous. $H(p,q)$ is the expected length when the code was designed for $q$; the excess is the KL divergence.
+- **$\mathrm{KL}\ge0$ (Gibbs' inequality):** by Jensen, $-\mathrm{KL}(p\Vert q)=\sum p\log\frac qp\le\log\sum p\frac qp=\log1=0$.
+- **Why cross-entropy is a loss:** with data distribution $p$ fixed, $\min_q H(p,q)=\min_q\mathrm{KL}(p\Vert q)$; with an empirical $p$ this is maximum likelihood.
+- **Bayes:** $p(\theta\mid D)=\dfrac{p(D\mid\theta)\,p(\theta)}{p(D)}$. Posterior $\propto$ likelihood $\times$ prior; the VAE's $p(z\mid x)$ is exactly this posterior.
+- **Expectation and variance:** $\mathrm{Var}(X)=\mathbb E[X^2]-(\mathbb E[X])^2$; for independent $X_i$, $\mathrm{Var}(\sum X_i)=\sum\mathrm{Var}(X_i)$. Combined with independence this yields the $\sqrt{d_k}$ scaling in attention and the initialization rules ([§11](#11-scaled-dot-product-attention), [§13](#13-initialization-and-regularization-math)).
+- **Gaussian entropy:** $H=\tfrac12\log(2\pi e\sigma^2)$, maximal among distributions with a given variance.
+
+**Worked example:** a die with $P(6)=0.9$ and $0.02$ for each other face has $H=-0.9\log_20.9-5(0.02)\log_20.02\approx0.70$ bits, versus $\log_26\approx2.58$ for a fair die.
+
+## 18. Gram matrices and neural style transfer
+
+Let layer $l$ of a pretrained CNN have $k_l$ filters and feature maps of size $m_l=H\times W$. Store activations as $F^{(l)}\in\mathbb R^{k_l\times m_l}$ for the generated image $x$ and $P^{(l)}$ for the content photo. Let $A^{(l)}$ be the Gram matrix of the artwork's activations.
+
+$$E_{\text{content}}=\sum_{ij}\big(P^{(l)}_{ij}-F^{(l)}_{ij}\big)^2,\qquad G^{(l)}=F^{(l)}F^{(l)\top}\in\mathbb R^{k_l\times k_l},$$
+
+$$E_{\text{style}}=\frac{1}{L}\sum_{l=1}^{L}\frac{1}{4k_l^2m_l^2}\sum_{ij}\big(A^{(l)}_{ij}-G^{(l)}_{ij}\big)^2\ \ (\text{here }A^{(l)}\text{ is the artwork's Gram matrix}),$$
+
+and the image is optimized with $E=\alpha E_{\text{content}}+\beta E_{\text{style}}$ by gradient descent on the **pixels**. The Gram entry $G_{ij}$ is the (unnormalized) correlation between feature maps $i$ and $j$ summed over **all positions**, so it keeps "which features co-occur" and discards "where": a texture statistic.
+
+## 19. Eigenvectors, PCA and the SVD
+
+- **Eigen-pair** of a square $A$: $A\mathbf v=c\,\mathbf v$. Symmetric matrices (covariance, Hessian) have real eigenvalues and orthogonal eigenvectors: $A=Q\Lambda Q^\top$.
+- **Column space** $C(A)=\{A\mathbf v\}$, **null space** $N(A)=\{\mathbf v:A\mathbf v=\mathbf0\}$, $\mathrm{rank}(A)+\dim N(A)=n_{in}$.
+- **PCA.** For z-scored $X\in\mathbb R^{n\times d}$ the covariance is $S=\tfrac1nX^\top X$. The first principal axis maximizes $\mathbf w^\top S\mathbf w$ subject to $\lVert\mathbf w\rVert=1$; Lagrange gives $S\mathbf w=\lambda\mathbf w$, so the axes are the top eigenvectors and the variance captured along each is its eigenvalue. The embedding is $T=XW_m$. With the SVD $X=U\Sigma V^\top$, $S=V\frac{\Sigma^2}{n}V^\top$, so the right singular vectors are the principal axes and $T=U_m\Sigma_m$.
+- **Why autoencoders go beyond PCA:** PCA is linear; for data on two concentric circles all directions have equal variance, yet the polar coordinate $r$ separates the classes. A **linear** autoencoder with MSE recovers the same subspace as PCA.
+- **Gradient flow link:** repeated products $W^k$ scale eigen-directions by $c^k$, giving the vanishing/exploding behaviour in [§10](#10-rnn-and-lstm-equations).
+
+## 20. Score functions, Langevin dynamics and denoising score matching
+
+**Score:** $s(x)=\nabla_x\log p(x)$. It does not depend on the normalizing constant: if $p_\theta(x)=q_\theta(x)/Z(\theta)$ then
+
+$$\nabla_x\log p_\theta(x)=\nabla_x\log q_\theta(x)-\underbrace{\nabla_x\log Z(\theta)}_{=0}=\nabla_x\log q_\theta(x).$$
+
+**Langevin dynamics** samples from $p$ with only its score:
+
+$$x_{i+1}=x_i+\eta\,s(x_i)+\sqrt{2\eta}\,\epsilon_i,\qquad\epsilon_i\sim\mathcal N(0,I).$$
+
+For a Gaussian $\mathcal N(\mu,\sigma^2)$ the score is $-(x-\mu)/\sigma^2$, so the drift pulls toward $\mu$ while the noise keeps the stationary spread at $\sigma$. With a mixture of well-separated modes the chain rarely hops between them, so mode weights are wrong, which motivates multi-noise-level (annealed) sampling ([16_score_matching_and_langevin.py](../concepts_code/16_score_matching_and_langevin.py)).
+
+**Score matching** (Hyvärinen 2005) minimizes $\tfrac12\mathbb E_{p}\lVert s_\theta(x)-\nabla_x\log p(x)\rVert^2$; integration by parts removes the unknown $\nabla\log p$: $\mathbb E_p\big[\mathrm{tr}(\nabla_xs_\theta)+\tfrac12\lVert s_\theta\rVert^2\big]+\text{const}$.
+
+**Denoising score matching** (Vincent 2011). Corrupt $x'=x+\sigma\epsilon$, so $p_\sigma(x'\mid x)=\mathcal N(x',x,\sigma^2I)$ and $\nabla_{x'}\log p_\sigma(x'\mid x)=-(x'-x)/\sigma^2$. Minimizing
+
+$$\mathbb E_{x,x'}\Big\lVert s_\theta(x')+\frac{x'-x}{\sigma^2}\Big\rVert^2$$
+
+makes $s_\theta$ approximate the score of the **noisy** data distribution $p_\sigma(x')=\int p_\sigma(x'\mid x)p(x)dx$, with no need to know $\nabla\log p$. This is the same objective as a denoising autoencoder ($r(x')-x'\approx\sigma^2s(x')$), the bridge from DAEs to diffusion models.
 
 *Last updated: 2026-12-14*

@@ -38,6 +38,13 @@ All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders native
 32. [Deployment and MLOps pipeline](#32-deployment-and-mlops-pipeline)
 33. [Debugging a model that is not learning](#33-debugging-a-model-that-is-not-learning)
 34. [KV cache in autoregressive decoding](#34-kv-cache-in-autoregressive-decoding)
+35. [Why training is hard and what fixes it](#35-why-training-is-hard-and-what-fixes-it)
+36. [Neural style transfer: Gram-matrix losses](#36-neural-style-transfer-gram-matrix-losses)
+37. [PCA vs autoencoder vs denoising and sparse autoencoders](#37-pca-vs-autoencoder-vs-denoising-and-sparse-autoencoders)
+38. [Word2Vec: skip-gram with noise-contrastive training](#38-word2vec-skip-gram-with-noise-contrastive-training)
+39. [Beam search: expand and prune](#39-beam-search-expand-and-prune)
+40. [Three families of generative models](#40-three-families-of-generative-models)
+41. [Choosing an interpretability method](#41-choosing-an-interpretability-method)
 
 ---
 
@@ -322,7 +329,7 @@ flowchart TD
     ROOT --> SS["SelfStudy_IndustryCV_VisualSort/: transfer-learning study"]
     ROOT --> PDF["DL_Takeaways_CH7 to CH13 PDFs"]
     ROOT --> EXTRA["gpt2_next_word_prediction.ipynb, Download files/, cmqs of ld/"]
-    ROOT --> CC["concepts_code/: 13 runnable PyTorch concept demos"]
+    ROOT --> CC["concepts_code/: 16 runnable PyTorch concept demos"]
 ```
 
 
@@ -658,3 +665,134 @@ sequenceDiagram
 ```
 
 *Part 3 added: 2026-12-14*
+
+
+---
+
+**Part 4: from *Fundamentals of Deep Learning* (Buduma, Buduma, Papa; O'Reilly, 2nd ed.).** Study notes per chapter: [pdf_notes/fundamentals_of_dl/](./pdf_notes/fundamentals_of_dl/README.md).
+
+## 35. Why training is hard and what fixes it
+
+Chapter 6: the real obstacles are saddles, flat regions and ill-conditioning, not bad local minima.
+
+```mermaid
+flowchart TD
+    P["Training is slow or stuck"] --> Q{"What does the loss surface look like locally?"}
+    Q --> LM["Local minimum"]
+    Q --> SD["Saddle point or flat region (gradient near 0)"]
+    Q --> IC["Ill-conditioned: narrow elliptical valley, zig-zag"]
+    Q --> LR["Step size unsuitable"]
+    LM --> LM1["Mostly harmless: permutation and ReLU-scaling copies are equivalent; many minima generalize like the global one"]
+    SD --> SD1["Minibatch noise, momentum, adaptive optimizers; avoid pure Newton"]
+    IC --> IC1["Momentum, RMSProp/Adam, normalization layers, better parametrization"]
+    LR --> LR1["Tune LR, warmup and decay, adaptive LR (AdaGrad, RMSProp, Adam)"]
+    SD1 --> A["Also: architectures that are easier to optimize (ResNet, BatchNorm, attention)"]
+    IC1 --> A
+    LR1 --> A
+```
+
+## 36. Neural style transfer: Gram-matrix losses
+
+Chapter 7: optimize the pixels of a new image so that content comes from one picture and style from another. Formulas in [DL_MATH §18](./DL_MATH.md#18-gram-matrices-and-neural-style-transfer).
+
+```mermaid
+flowchart LR
+    C["Content photo p"] --> V1["Pretrained CNN (VGG): deep layer"]
+    S["Style artwork a"] --> V2["Pretrained CNN: several layers, Gram matrices"]
+    X["Generated image x (start: noise or the photo)"] --> V3["Same CNN"]
+    V1 --> EC["Content loss: squared difference of feature maps"]
+    V3 --> EC
+    V2 --> ES["Style loss: squared difference of Gram matrices"]
+    V3 --> ES
+    EC --> T["Total loss = alpha * content + beta * style"]
+    ES --> T
+    T --> G["Backpropagate to the pixels of x, update x"]
+    G --> X
+```
+
+## 37. PCA vs autoencoder vs denoising and sparse autoencoders
+
+Chapter 8: from linear to nonlinear to robust and interpretable representations.
+
+```mermaid
+flowchart TD
+    D["High-dimensional data"] --> PCA["PCA: top eigenvectors of the covariance, linear projection"]
+    D --> AE["Autoencoder: encoder, bottleneck code, decoder, reconstruction loss"]
+    PCA --> L["Fails on nonlinear structure (concentric circles)"]
+    L --> AE
+    AE --> DAE["Denoising AE: corrupt the input, reconstruct the clean one, robust codes"]
+    AE --> SAE["Sparse AE: penalty makes few code units active, more interpretable"]
+    AE --> VAE["VAE: probabilistic code with KL regularizer, can generate samples"]
+    DAE --> SM["Link to score matching: denoiser approximates the score"]
+```
+
+## 38. Word2Vec: skip-gram with noise-contrastive training
+
+```mermaid
+flowchart LR
+    T["Target word index"] --> E["Embedding lookup table V x d"]
+    E --> U["Target vector"]
+    CW["True context word"] --> E2["Same table"]
+    NW["k random non-context words"] --> E2
+    E2 --> V["Context vectors"]
+    U --> LG["Binary logistic scores: is this word in the context?"]
+    V --> LG
+    LG --> LOSS["Loss: context word should score high, noise words low"]
+    LOSS --> UP["Update the embeddings"]
+```
+
+## 39. Beam search: expand and prune
+
+Chapter 9: instead of committing greedily, keep the best b hypotheses. Beam size b = 2 shown.
+
+```mermaid
+flowchart TD
+    S0["Start"] --> H1["Hypothesis A: p = 0.5"]
+    S0 --> H2["Hypothesis B: p = 0.4"]
+    H1 --> A1["A + x1: 0.30"]
+    H1 --> A2["A + x2: 0.15"]
+    H2 --> B1["B + y1: 0.32"]
+    H2 --> B2["B + y2: 0.04"]
+    A1 --> K["Prune to the best b = 2: keep B + y1 (0.32) and A + x1 (0.30)"]
+    B1 --> K
+    A2 --> D["Dropped"]
+    B2 --> D
+    K --> N["Next step: expand each kept hypothesis again"]
+```
+
+A greedy decoder would have kept only hypothesis A and could never recover B + y1, which is better than every continuation of A except A + x1 (the book's garden-path example).
+
+## 40. Three families of generative models
+
+Chapter 10.
+
+```mermaid
+flowchart TD
+    G["Goal: sample from p(x)"] --> GAN["GAN: implicit model"]
+    G --> VAE["VAE: explicit latent-variable model"]
+    G --> SB["Score-based: model the gradient of log p"]
+    GAN --> G1["Generator G(z) vs discriminator D; minimax game"]
+    G1 --> G2["Sample: one forward pass. Risk: mode collapse"]
+    VAE --> V1["Encoder q(z|x), decoder p(x|z), maximize the ELBO, reparameterization"]
+    V1 --> V2["Sample: z from the prior, then decode. Risk: blurry"]
+    SB --> S1["Learn the score by (denoising) score matching"]
+    S1 --> S2["Sample: Langevin dynamics, many small steps. Risk: slow"]
+```
+
+## 41. Choosing an interpretability method
+
+Chapter 11 (the part contained in the supplied PDF).
+
+```mermaid
+flowchart TD
+    Q["Need to explain a model"] --> W{"Scope?"}
+    W -- "Global: what matters overall" --> G{"Model type"}
+    W -- "One prediction" --> E["Extractive rationalization, saliency, LIME or SHAP (see notes)"]
+    G -- "Tree or forest" --> T["Built-in importance from information gain"]
+    G -- "Linear" --> L["Read the coefficients (scale features first)"]
+    G -- "Black box" --> B{"Features correlated?"}
+    B -- yes --> B1["Group features: permute them together, or drop one; be careful with PDP"]
+    B -- no --> B2["Permutation importance and partial dependence plots"]
+```
+
+*Part 4 added: 2026-12-14*

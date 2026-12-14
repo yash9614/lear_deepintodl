@@ -34,6 +34,13 @@ A compact, formula-first reference for the ideas this repository actually practi
 23. [Saving, loading and deployment basics](#23-saving-loading-and-deployment-basics)
 24. [Practical training tricks (reference)](#24-practical-training-tricks-reference)
 
+**Part 3: from *Fundamentals of Deep Learning*** ([notes](./pdf_notes/fundamentals_of_dl/README.md))
+
+25. [The optimization landscape: saddles, conditioning and optimizers](#25-the-optimization-landscape-saddles-conditioning-and-optimizers)
+26. [Interpretability methods](#26-interpretability-methods)
+27. [Score-based generative models and Langevin dynamics](#27-score-based-generative-models-and-langevin-dynamics)
+28. [Linear algebra, probability and information refresher](#28-linear-algebra-probability-and-information-refresher)
+
 ---
 
 ## 1. Neuron, layer, network
@@ -478,3 +485,52 @@ $$\min_G\max_D\ \mathbb E_{x}\big[\log D(x)\big]+\mathbb E_{z}\big[\log(1-D(G(z)
 | Seeds and determinism | Reproducible experiments | `torch.manual_seed`, `cudnn.deterministic=True` |
 
 *Part 2 added: 2026-12-14*
+
+
+---
+
+**Part 3: added from *Fundamentals of Deep Learning* (Buduma, Buduma, Papa, 2nd ed.).** Chapter notes: [pdf_notes/fundamentals_of_dl/](./pdf_notes/fundamentals_of_dl/README.md).
+
+## 25. The optimization landscape: saddles, conditioning and optimizers
+
+- **Local minima are rarely the problem.** Many are equivalent copies (neuron permutations, ReLU rescaling) and most others generalize about as well as the global one. The straight line from a random init to a trained solution usually shows no loss barrier.
+- **Saddle points and flat regions** dominate in high dimensions: a critical point is a minimum only if curvature is positive along every direction. They slow SGD but seldom trap it.
+- **Ill-conditioning:** the Hessian has a huge $\lambda_{\max}/\lambda_{\min}$, so the gradient is a poor direction and steps zig-zag; the stable LR is below $2/\lambda_{\max}$.
+- **Momentum** $v\leftarrow mv-\epsilon g,\ \theta\leftarrow\theta+v$ averages out oscillation. **AdaGrad** sums squared gradients (LR can die early), **RMSProp** uses an EWMA, **Adam** = momentum + RMSProp + bias correction.
+- **Second-order methods** (Newton, conjugate gradient, L-BFGS) are costly and saddle-prone; rarely used for deep nets.
+- **Takeaway:** make the *architecture* easier to optimize (ResNet, BatchNorm, attention) rather than hunting for a magic optimizer.
+
+**Gotchas:** with momentum use a smaller LR; Adam's default LR $10^{-3}$ still needs tuning. **Where to practice:** [14_loss_landscape_and_momentum.py](../concepts_code/14_loss_landscape_and_momentum.py), [03_optimizers_and_lr_schedules.py](../concepts_code/03_optimizers_and_lr_schedules.py). **Math:** [DL_MATH §16](./DL_MATH.md#16-curvature-the-hessian-and-why-plain-gradient-descent-struggles). **Diagram:** [35](./DL_DIAGRAMS.md#35-why-training-is-hard-and-what-fixes-it).
+
+## 26. Interpretability methods
+
+| Method | Scope | How | Caveat |
+|---|---|---|---|
+| Decision tree / forest importance | global | information gain (entropy drop) at splits | deep trees and big forests are only inspectable |
+| Linear model coefficients | global | read the weights | scale features; correlated features share credit |
+| Permutation importance | global | shuffle a feature, measure the accuracy drop | correlated features hide each other: permute them as a group |
+| Partial dependence (PDP) | global, 1-2 features | fix the feature, average predictions over the rest | assumes independence; evaluates unrealistic "franken-samples" |
+| Extractive rationalization | per example | model selects a short input span that justifies its prediction | needs a model designed for it |
+| LIME, SHAP | per example | local surrogate; Shapley values (not detailed here) | see [GENERATIVE_AND_INTERPRETABILITY.md](../Krish_Naik_Bootcamp_DL/GENERATIVE_AND_INTERPRETABILITY.md) |
+
+**Where to practice:** [15_interpretability_permutation_and_pdp.py](../concepts_code/15_interpretability_permutation_and_pdp.py). **Diagram:** [41](./DL_DIAGRAMS.md#41-choosing-an-interpretability-method).
+
+## 27. Score-based generative models and Langevin dynamics
+
+- Model the **score** $\nabla_x\log p(x)$ instead of $p(x)$: the intractable partition function disappears.
+- **Langevin dynamics:** $x\leftarrow x+\eta\,s(x)+\sqrt{2\eta}\,\epsilon$ draws samples from $p$ using only the score; the noise term keeps it from collapsing to one mode.
+- **Training:** score matching, in practice **denoising score matching**: add Gaussian noise $\sigma$ to data and regress $s_\theta(x')$ onto $-(x'-x)/\sigma^2$. This is the denoising autoencoder objective in disguise and the root of diffusion models.
+- Compare with GANs (implicit, adversarial) and VAEs (explicit latent, ELBO): [diagram 40](./DL_DIAGRAMS.md#40-three-families-of-generative-models).
+
+**Gotchas:** Langevin chains rarely cross low-density gaps between modes, so mode weights come out wrong; use several noise levels. **Where to practice:** [16_score_matching_and_langevin.py](../concepts_code/16_score_matching_and_langevin.py). **Math:** [DL_MATH §20](./DL_MATH.md#20-score-functions-langevin-dynamics-and-denoising-score-matching).
+
+## 28. Linear algebra, probability and information refresher
+
+- **Matrix product:** $(AB)_{ij}=\sum_kA_{ik}B_{kj}$; shapes $(m,k)(k,n)\to(m,n)$; not commutative; "division" = inverse (square, full rank only).
+- **Spaces:** column space = reachable outputs; null space = discarded inputs; $\mathrm{rank}+\dim N=n_{in}$. **Eigenvectors:** $A\mathbf v=c\mathbf v$; symmetric matrices have real eigenvalues. **PCA** = top eigenvectors of the covariance.
+- **Probability:** conditional $P(A|B)=P(A,B)/P(B)$; Bayes: posterior ∝ likelihood × prior; $\mathrm{Var}(X)=\mathbb E[X^2]-\mathbb E[X]^2$ and variances of independent variables add.
+- **Information:** $H(p)=-\sum p\log p$; $H(p,q)=H(p)+\mathrm{KL}(p\Vert q)$; minimizing cross-entropy = minimizing KL = maximum likelihood.
+
+**Where to practice:** numpy, [11_metrics_and_overfitting.py](../concepts_code/11_metrics_and_overfitting.py). **Math:** [DL_MATH §17, §19](./DL_MATH.md#17-information-theory-and-bayes-in-one-page).
+
+*Part 3 added: 2026-12-14*
