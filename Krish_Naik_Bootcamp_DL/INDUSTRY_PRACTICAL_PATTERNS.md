@@ -115,3 +115,5 @@ These patterns appear repeatedly across the book’s chapters on training, CNNs,
 - Exercise solution notebooks (practical implementations)
 
 Last updated: 2026-11-30
+
+**See also (added 2026-12-14):** [cheat sheet §12, §21, §23, §24](../docs/DL_CONCEPTS_CHEATSHEET.md#23-saving-loading-and-deployment-basics) · [diagram 32 (MLOps pipeline)](../docs/DL_DIAGRAMS.md#32-deployment-and-mlops-pipeline) · [diagram 33 (debugging)](../docs/DL_DIAGRAMS.md#33-debugging-a-model-that-is-not-learning) · [13_save_load_and_deploy_basics.py](../concepts_code/13_save_load_and_deploy_basics.py).

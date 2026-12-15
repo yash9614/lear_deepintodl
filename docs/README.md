@@ -1,0 +1,65 @@
+# Docs map
+
+<!-- nav -->
+**[← Back to README](../README.md)** · [Roadmap](../ROADMAP.md) · Start with: [Must-know concepts](./MUST_KNOW_CONCEPTS.md) →
+<!-- /nav -->
+
+Everything under `docs/`, with one job per file so nothing is explained twice. If you only remember one rule: **the cheat sheet says what, the math says why, the checklist says whether you know it.**
+
+## Which doc do I need?
+
+| I want to… | Open | Why this one |
+|---|---|---|
+| Follow a study plan, phase by phase | [ROADMAP](../ROADMAP.md) | 11 phases with checklists, mini-projects and time estimates |
+| Look up an idea, its formula and its usual bug | [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) | 28 short sections: idea → formula → gotchas → where to practice |
+| See *why* a formula is true | [Math for DL](./DL_MATH.md) | 20 sections of short derivations (backprop, softmax + CE, Adam, attention, ELBO, Hessian, score matching) |
+| Test myself on the essentials | [Must-know concepts](./MUST_KNOW_CONCEPTS.md) | 50-item tick-box list; each item is one line plus a link to the explanation |
+| See a picture of a process or a decision | [Diagrams](./DL_DIAGRAMS.md) | 41 Mermaid diagrams (flows, architectures, "what to do when" trees) |
+| Practise answering questions | [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) | 203 questions in four parts, with short spoken-length answers |
+| Read one book chapter in depth | [Book notes](./pdf_notes/fundamentals_of_dl/README.md) | Chapters 1–11 of *Fundamentals of Deep Learning*, each mapped back to the sections above |
+| Run something and watch it work | [concepts_code](../concepts_code/README.md) | 16 CPU-only PyTorch/NumPy scripts, one concept each |
+| Find a free book, course or paper | [Resources](./RESOURCES.md) | Checked links, grouped by roadmap phase |
+| Understand what was added and what was fixed | [Gap analysis](./GAP_ANALYSIS.md) · [CHANGELOG](../CHANGELOG.md) | Coverage matrix, bugs found in notebooks, per-round change history |
+| Map this repo to the source repo of the notes | [Reference repo map](./REFERENCE_REPO_MAP.md) | Keras → PyTorch table and how to run the Streamlit apps |
+
+## How the docs fit together
+
+```mermaid
+flowchart LR
+    R["ROADMAP<br/>what to study, in order"] --> C["Cheat sheet<br/>idea, formula, gotcha"]
+    C --> M["Math for DL<br/>derivations"]
+    C --> D["Diagrams<br/>pictures of the same ideas"]
+    C --> K["concepts_code<br/>run it"]
+    B["Book notes<br/>chapter depth"] --> C
+    C --> N["Must-know checklist<br/>can I explain it?"]
+    N --> Q["Interview Q&A<br/>say it out loud"]
+```
+
+Cross-links go **down the page, not sideways**: a doc links to the doc that owns the detail instead of repeating it. For example, the cheat sheet states the Adam update in one line and links to [DL_MATH §7](./DL_MATH.md#7-gradient-descent-momentum-and-adam) for the bias-correction argument.
+
+## Suggested reading orders
+
+| Goal | Order |
+|---|---|
+| **Learn from scratch** | ROADMAP → (per phase) cheat sheet section → run the matching notebook or script → tick the Must-know items |
+| **Interview in a week** | Must-know (find the gaps) → cheat sheet for each gap → Interview Q&A parts A–C → Diagrams 25, 33 (debugging) |
+| **Theory first** | Math notation box → Math §1–15 → book notes 01–06 → Math §16–20 |
+| **Just the book** | [Book notes index](./pdf_notes/fundamentals_of_dl/README.md); every chapter ends with links to the cheat sheet, math, diagrams, code and questions |
+
+## Conventions (the same everywhere)
+
+- **Notation** is defined once, in the [DL_MATH notation box](./DL_MATH.md#notation-used-in-this-repo): $\eta$ learning rate, $\beta$ momentum, $p$ dropout *drop* probability, $\epsilon$ small constant.
+- **Math** uses GitHub-rendered `$...$` and `$$...$$` only.
+- **Diagrams** are Mermaid; yellow diamonds are decisions, dotted arrows point to where to practise.
+- **Numbering:** cheat sheet §1–28, math §1–20, diagrams 1–41, must-know 1–50, interview questions A/B/C/D. Links use these numbers, so they are stable; new material is appended, not renumbered.
+- **Code pointers** always name the file (for example `14_loss_landscape_and_momentum.py`), and each script's docstring links back to the doc section it supports.
+
+---
+
+Contributing or checking the repo? See [CONTRIBUTING](../CONTRIBUTING.md). The doc checks (links, anchors, Mermaid, math) and a CI workflow are in [`tools/`](../tools/).
+
+---
+
+<!-- footnav -->
+**[← Back to README](../README.md)** · [Roadmap](../ROADMAP.md) · Start with: [Must-know concepts](./MUST_KNOW_CONCEPTS.md) →
+<!-- /footnav -->

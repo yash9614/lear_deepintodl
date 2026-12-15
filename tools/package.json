@@ -1,0 +1,14 @@
+{
+  "name": "lear-deepintodl-doc-checks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Parses every Mermaid diagram in the Markdown docs (used by CI and by hand).",
+  "type": "module",
+  "scripts": {
+    "check:mermaid": "node check_mermaid.mjs"
+  },
+  "dependencies": {
+    "jsdom": "31.3.0",
+    "mermaid": "10.9.8"
+  }
+}

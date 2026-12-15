@@ -1,5 +1,9 @@
 # 10. Generative models: GANs, VAEs and score-based models
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 09](./09_models_for_sequence_analysis.md) · Next: [Ch. 11](./11_interpretability.md) →
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 10. These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [Cheat sheet §19–20, §27](../../DL_CONCEPTS_CHEATSHEET.md#27-score-based-generative-models-and-langevin-dynamics) · [DL_MATH §14–15, §20](../../DL_MATH.md#20-score-functions-langevin-dynamics-and-denoising-score-matching) · [Diagrams 18, 19, 40](../../DL_DIAGRAMS.md#40-three-families-of-generative-models) · [Must-know #33–34, #48](../../MUST_KNOW_CONCEPTS.md#book-derived-extras-4150) · code: [09](../../../concepts_code/09_autoencoder_and_vae.py), [10](../../../concepts_code/10_gan_1d.py), [16](../../../concepts_code/16_score_matching_and_langevin.py)
@@ -48,3 +52,9 @@ $$x_{i+1}=x_i+\eta\,\nabla_x\log p(x_i)+\sqrt{2\eta}\,\epsilon,\qquad\epsilon\si
 - *"Why the reparameterization trick?"* Sampling is not differentiable; moving the randomness into $\epsilon$ is.
 - *"Why is the partition function not a problem for score matching?"* It disappears under $\nabla_x\log$.
 - *"GAN vs VAE vs diffusion?"* See the table.
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 09](./09_models_for_sequence_analysis.md) · Next: [Ch. 11](./11_interpretability.md) →
+<!-- /footnav -->

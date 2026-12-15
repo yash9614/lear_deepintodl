@@ -1,8 +1,12 @@
 # Must-Know Deep Learning Concepts
 
+<!-- nav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Roadmap](../ROADMAP.md) · Next: [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) →
+<!-- /nav -->
+
 A checklist of the 40 core concepts (plus 10 book-derived extras at the end) every deep learning practitioner should be able to explain without notes. Tick a box when you can explain the concept in about a minute, write its key formula, and point to code that uses it.
 
-> Related: [Math for DL](./DL_MATH.md) (derivations) · [Concepts cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) (formulas and gotchas) · [Diagrams](./DL_DIAGRAMS.md) · [Interview questions](./DL_INTERVIEW_QUESTIONS.md) · [Roadmap](../ROADMAP.md) · [Most important concepts (original notes)](../Krish_Naik_Bootcamp_DL/MOST_IMPORTANT_CONCEPTS.md)
+> **Where this fits:** a self-test checklist (one line and one formula per concept, no long explanations). Explanation and gotchas: [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) · derivations: [DL_MATH](./DL_MATH.md) · pictures: [Diagrams](./DL_DIAGRAMS.md) · out-loud practice: [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) · the original highlighted list: [Most Important Concepts](../Krish_Naik_Bootcamp_DL/MOST_IMPORTANT_CONCEPTS.md).
 
 ## Contents
 
@@ -29,7 +33,7 @@ A checklist of the 40 core concepts (plus 10 book-derived extras at the end) eve
 ## Training and optimization (9–16)
 
 - [ ] **9. The training loop.** forward → loss → `zero_grad` → `backward` → `step`; `model.train()` vs `model.eval()`. → [Diagram 2](./DL_DIAGRAMS.md#2-the-training-loop)
-- [ ] **10. Mini-batch SGD.** Noisy gradient estimates from batches; batch size trades noise, speed and memory.
+- [ ] **10. Minibatch SGD.** Noisy gradient estimates from batches; batch size trades noise, speed and memory.
 - [ ] **11. Learning rate.** The single most important hyperparameter; too high diverges, too low crawls. Use an LR finder or sweep on a log scale.
 - [ ] **12. Momentum, RMSProp, Adam, AdamW.** First and second moment estimates; bias correction; decoupled weight decay. → [Math §7](./DL_MATH.md#7-gradient-descent-momentum-and-adam) · [Diagram 24](./DL_DIAGRAMS.md#24-optimizer-family-tree)
 - [ ] **13. Learning-rate schedules and warmup.** Step, cosine, one-cycle; warmup stabilizes Adam and Transformers early on. → [03_optimizers_and_lr_schedules.py](../concepts_code/03_optimizers_and_lr_schedules.py)
@@ -91,3 +95,9 @@ Added from *Fundamentals of Deep Learning* (Buduma, Buduma, Papa, 2nd ed.). Chap
 **Self-test:** pick any five boxes at random and answer the matching questions in [DL_INTERVIEW_QUESTIONS.md](./DL_INTERVIEW_QUESTIONS.md). When something fails, use the [debugging flowchart](./DL_DIAGRAMS.md#33-debugging-a-model-that-is-not-learning).
 
 *Last updated: 2026-12-14*
+
+---
+
+<!-- footnav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Roadmap](../ROADMAP.md) · Next: [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) →
+<!-- /footnav -->

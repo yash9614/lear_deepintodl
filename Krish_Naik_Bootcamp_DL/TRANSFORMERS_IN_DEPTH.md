@@ -150,3 +150,5 @@ loss_fn = nn.CrossEntropyLoss()
 This document is meant to go one level deeper into the architecture and math.
 
 Last updated: 2026-11-30
+
+**See also (added 2026-12-14):** [cheat sheet §10-11](../docs/DL_CONCEPTS_CHEATSHEET.md#10-seq2seq-and-attention) · [DL_MATH §11-12](../docs/DL_MATH.md#11-scaled-dot-product-attention) · diagrams [12](../docs/DL_DIAGRAMS.md#12-encoder-decoder-with-attention), [13](../docs/DL_DIAGRAMS.md#13-transformer-encoder-block), [27-29](../docs/DL_DIAGRAMS.md#27-attention-qkv-flow) · from-scratch code [08_transformer_from_scratch.py](../concepts_code/08_transformer_from_scratch.py).

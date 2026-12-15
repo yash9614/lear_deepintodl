@@ -73,3 +73,5 @@ Focus on core ideas that complement the existing Krish Naik / Codebasics materia
 **Integration note**: These concepts align with and reinforce the materials already summarized in `MOST_IMPORTANT_CONCEPTS.md`, `NOTES.md`, and the exercise solution notebooks in this repository.
 
 Last updated: 2026-11-30
+
+**See also (added 2026-12-14):** the chapter-by-chapter notes with formulas, code pointers and interview angles: [../docs/pdf_notes/fundamentals_of_dl/](../docs/pdf_notes/fundamentals_of_dl/README.md); quick reference: [../docs/DL_CONCEPTS_CHEATSHEET.md](../docs/DL_CONCEPTS_CHEATSHEET.md).

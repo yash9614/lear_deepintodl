@@ -1,0 +1,85 @@
+# Contributing and maintenance notes
+
+This is a personal study repo, so "contributing" mostly means **keeping it consistent when you add to it**. These notes capture the conventions and the checks so a future update does not drift.
+
+[← Back to README](./README.md) · [Docs map](./docs/README.md) · [CHANGELOG](./CHANGELOG.md)
+
+## Contents
+
+- [Where things go](#where-things-go)
+- [Writing conventions](#writing-conventions)
+- [Adding a concept end to end](#adding-a-concept-end-to-end)
+- [Checks to run before committing](#checks-to-run-before-committing)
+- [Turning on CI](#turning-on-ci)
+- [Cleanup candidates](#cleanup-candidates)
+
+## Where things go
+
+| You are adding… | Put it in | Also update |
+|---|---|---|
+| A short explanation, formula and gotcha | [Cheat sheet](./docs/DL_CONCEPTS_CHEATSHEET.md) (append a numbered section) | Its table of contents; link from the matching [roadmap](./ROADMAP.md) phase |
+| A derivation | [DL_MATH](./docs/DL_MATH.md) (append a numbered section) | The cheat sheet section links to it |
+| A tick-box concept | [Must-know](./docs/MUST_KNOW_CONCEPTS.md) | Counts in README and [docs map](./docs/README.md) |
+| A picture | [Diagrams](./docs/DL_DIAGRAMS.md) (append; never renumber) | Table of contents and the cheat sheet section |
+| A question and answer | [Interview Q&A](./docs/DL_INTERVIEW_QUESTIONS.md) | The counts table at the top |
+| A runnable demo | `concepts_code/NN_name.py` | [concepts_code README](./concepts_code/README.md) table; cheat sheet `Where to practice` line |
+| A book chapter | [`docs/pdf_notes/`](./docs/pdf_notes/fundamentals_of_dl/README.md) | Chapter nav bar (top and bottom) |
+| A round of changes | [CHANGELOG](./CHANGELOG.md) | Counts anywhere they are quoted |
+
+Original course material (`Krish_Naik_Bootcamp_DL/`, exercise folders, notebooks) is the user's own work: **only append** (for example a "See also" line) and never delete or rewrite it unless asked.
+
+## Writing conventions
+
+- **One owner per idea.** Explain it in one place and link to it elsewhere; do not paste the same paragraph into two docs.
+- **Notation** follows the [notation box in DL_MATH](./docs/DL_MATH.md#notation-used-in-this-repo): $\eta$ learning rate, $\beta$ momentum, $p$ dropout drop probability.
+- **Math:** GitHub syntax only: `$...$` inline and `$$...$$` display. `\( \)` and `\[ \]` do not render on GitHub.
+- **Numbering is stable.** Sections and diagrams are appended; links such as `DL_DIAGRAMS.md#25-...` and "diagram 25" must keep working.
+- **Headings:** sentence case, numbered where the doc already numbers them. GitHub anchors drop punctuation (an en dash in a heading is removed), so test links after renaming a heading.
+- **Nav bars:** every doc has `<!-- nav -->` at the top and `<!-- footnav -->` at the bottom (Back to README, Docs map, Prev, Next). Keep them when editing.
+- **Diagrams:** Mermaid, labels under about 35 characters per line (use `<br/>`), decisions as diamonds with the yellow `decision` class, no more than about 15 nodes.
+- **Scripts:** CPU-only, seeded, no downloads, a few seconds each, docstring with the concept, `Run:`, `Expect:` and `Docs:` lines.
+- **No large files** (PDFs, datasets, model weights): `.gitignore` already blocks the usual model formats.
+
+## Adding a concept end to end
+
+1. Cheat sheet section (formula, gotcha, "Where to practice").
+2. Derivation in DL_MATH if there is one.
+3. A script in `concepts_code/` if it can be shown in a few seconds on CPU.
+4. A diagram if there is a flow or a decision.
+5. A Must-know item and two or three interview questions.
+6. Update counts (README, docs map, CHANGELOG) and run the checks below.
+
+## Checks to run before committing
+
+From the repo root:
+
+```bash
+python tools/check_links.py        # relative links and #anchors in every .md
+python tools/check_math.py         # GitHub-math lint (delimiters, braces, \begin/\end)
+cd tools && npm ci && node check_mermaid.mjs && cd ..   # parses every Mermaid diagram (Node 22.22+ or 24)
+pip install -r concepts_code/requirements.txt           # CPU build: add --extra-index-url https://download.pytorch.org/whl/cpu
+python concepts_code/run_all.py    # all 16 scripts, about a minute
+```
+
+The link check follows GitHub's anchor rules (lowercase, punctuation removed, spaces to hyphens, `-1` suffix for repeated headings). The math check is a lint, not a renderer: it catches the mistakes that make a whole paragraph show raw TeX.
+
+## Turning on CI
+
+[`tools/ci/checks.yml`](./tools/ci/checks.yml) runs the three doc checks and all 16 scripts on every push and pull request. It sits in `tools/ci/` because the token that prepared it could not create workflow files. To enable it:
+
+```bash
+mkdir -p .github/workflows
+cp tools/ci/checks.yml .github/workflows/checks.yml
+git add .github && git commit -m "ci: enable checks" && git push
+```
+
+## Cleanup candidates
+
+Listed, not deleted (nothing here was touched by the polish pass):
+
+| Path | Why it is a candidate |
+|---|---|
+| `~$epLearning.docx` (repo root) | Microsoft Office lock file (162 bytes) left behind by an open document; not a real document |
+| `PyTorch_Exercise/Getting_Started_with_PyTorch_Exercise (2).ipynb` | Byte-identical to `Getting_Started_with_PyTorch_Exercise.ipynb` (same checksum) |
+| `PyTorch_Exercise/Getting_Started_with_PyTorch_Exercise_Solutions (2).ipynb` | Byte-identical to `..._Solutions.ipynb` (same checksum) |
+| `DeepLearning.docx` (42 MB), `random_files/document.pdf` (18 MB), `random_files/machine-learning-crash-course.zip` (3 MB) | Large binaries in git history; consider Git LFS or moving them out |

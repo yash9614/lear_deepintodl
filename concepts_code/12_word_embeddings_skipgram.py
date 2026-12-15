@@ -5,7 +5,9 @@ Concepts: vocabulary, one-hot sparsity, nn.Embedding as a lookup table,
 skip-gram with negative sampling, cosine similarity, and how words that share
 contexts end up close together.
 
-Run:  python 12_word_embeddings_skipgram.py            (about 15 seconds on CPU)
+Run:     python 12_word_embeddings_skipgram.py   (~3 s on CPU)
+Expect:  animals cluster with animals and vehicles with vehicles (nearest neighbours and cosine similarities).
+Docs:    cheat sheet §9, §22 | diagram 38 (see docs/README.md)
 """
 import random
 import torch

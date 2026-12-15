@@ -1,14 +1,20 @@
-"""14 - Loss-landscape facts from Fundamentals of Deep Learning, ch. 6.
+"""
+14 - Loss-landscape facts: identifiability, interpolation, saddles, ill-conditioning.
 
-Four small experiments (CPU, a few seconds):
+Concepts (Fundamentals of Deep Learning, ch. 6), four small experiments:
   A. Model identifiability: permuting hidden units, or scaling a ReLU unit's
      in-weights by k and out-weights by 1/k, leaves the function unchanged.
   B. Linear interpolation between a random init and the trained solution
      (Goodfellow et al. 2014): the loss usually falls smoothly, with no bad valley.
-  C. Saddle point: f(x, y) = x^2 - y^2 has zero gradient at the origin but is not a minimum
-     (Hessian eigenvalues of mixed sign).
+  C. Saddle point: f(x, y) = x^2 - y^2 has zero gradient at the origin but is not a
+     minimum (Hessian eigenvalues of mixed sign).
   D. Ill-conditioning: gradient descent zig-zags on an elongated quadratic;
      momentum reaches the minimum much faster.
+
+Run:     python 14_loss_landscape_and_momentum.py   (~3 s on CPU)
+Expect:  output changes ~1e-8 under permutation/rescaling; no loss barrier on the straight path;
+         GD needs 240 steps vs 95 with momentum on a condition-number-50 quadratic.
+Docs:    cheat sheet §25 | DL_MATH §16 | diagram 35 | docs/pdf_notes/fundamentals_of_dl/06_beyond_gradient_descent.md
 """
 import copy
 import numpy as np

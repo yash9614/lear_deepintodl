@@ -20,7 +20,7 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 | **[../docs/pdf_notes/fundamentals_of_dl/](../docs/pdf_notes/fundamentals_of_dl/README.md)** | Chapter-by-chapter notes on *Fundamentals of Deep Learning* (chapters 1-11), the book behind BOOK_CONCEPTS_EXPANDED.md |
 | **[../docs/DL_DIAGRAMS.md](../docs/DL_DIAGRAMS.md)** | 41 Mermaid diagrams: training loop, backprop graph, CNN, ResNet block, LSTM, attention, multi-head attention, Transformer families, BERT, VAE, GAN, LoRA, RAG, KV cache, MLOps |
 | **[../docs/RESOURCES.md](../docs/RESOURCES.md)** | Free books, courses, key papers and free compute |
-| **[../docs/DL_INTERVIEW_QUESTIONS.md](../docs/DL_INTERVIEW_QUESTIONS.md)** | 203 answered questions: all 73 in INTERVIEW_QUESTIONS.md, 60 gap questions, and 40 on math, coding, debugging and recent topics |
+| **[../docs/DL_INTERVIEW_QUESTIONS.md](../docs/DL_INTERVIEW_QUESTIONS.md)** | 203 answered questions: all 73 in INTERVIEW_QUESTIONS.md, 60 gap questions, 40 on math, coding, debugging and recent topics, and 30 from the book |
 | **[../docs/GAP_ANALYSIS.md](../docs/GAP_ANALYSIS.md)** | Coverage matrix, bugs found in existing notebooks (now fixed), changelog, optional next topics |
 | **[../concepts_code/](../concepts_code/README.md)** | 16 runnable PyTorch demos for concepts not covered in the course notebooks |
 | **[../docs/REFERENCE_REPO_MAP.md](../docs/REFERENCE_REPO_MAP.md)** | Map of the reference repo's DL folder, Keras to PyTorch table |

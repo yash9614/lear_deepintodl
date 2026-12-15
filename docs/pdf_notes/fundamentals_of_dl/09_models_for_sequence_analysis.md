@@ -1,5 +1,9 @@
 # 09. Models for sequence analysis
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 08](./08_embeddings_and_representation_learning.md) · Next: [Ch. 10](./10_generative_models.md) →
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 9. These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [Cheat sheet §9–11, §26](../../DL_CONCEPTS_CHEATSHEET.md#9-embeddings-and-sequence-models-rnn-lstm-gru) · [DL_MATH §10–12](../../DL_MATH.md#10-rnn-and-lstm-equations) · [Diagrams 11, 12, 13, 27, 37, 39](../../DL_DIAGRAMS.md#39-beam-search-expand-and-prune) · [Must-know #28–31](../../MUST_KNOW_CONCEPTS.md#architectures-2332) · code: [06](../../../concepts_code/06_rnn_lstm_gru_pytorch.py), [07](../../../concepts_code/07_seq2seq_attention.py), [08](../../../concepts_code/08_transformer_from_scratch.py) · notebooks: `Transformers_Exercise/`, `colab_solutions/`
@@ -41,3 +45,9 @@ A memory cell $c_t$ is modified by three gates (all sigmoids approximating 0/1 m
 - *"Greedy vs beam search?"* Quality vs compute; wide beams can favour short or generic outputs (length normalization).
 - *"Local vs global normalization?"* Label bias.
 - *"Why scale by $\sqrt{d_k}$?"* Variance argument above.
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · ← Prev: [Ch. 08](./08_embeddings_and_representation_learning.md) · Next: [Ch. 10](./10_generative_models.md) →
+<!-- /footnav -->

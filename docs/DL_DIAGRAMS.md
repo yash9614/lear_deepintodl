@@ -1,6 +1,14 @@
 # Deep Learning Diagrams
 
-All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders natively. Shapes and sizes are taken from the notebooks in this repository where noted. For the formulas behind each picture see the [Concepts Cheat Sheet](./DL_CONCEPTS_CHEATSHEET.md) and [Math for DL](./DL_MATH.md).
+<!-- nav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Math for DL](./DL_MATH.md) · Next: [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) →
+<!-- /nav -->
+
+All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders natively. Shapes and sizes are taken from the notebooks in this repository where noted.
+
+**Reading the diagrams:** yellow diamonds are decisions (follow the yes/no edge); dotted arrows point to where to practise or to a side detail; `<br/>` just wraps long labels. Diagram numbers are stable and used as references elsewhere (for example "diagram 25").
+
+> **Where this fits:** the pictures for the ideas in the [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md); the formulas behind them are in [DL_MATH](./DL_MATH.md), and the checklist is [Must-know concepts](./MUST_KNOW_CONCEPTS.md).
 
 ## Contents
 
@@ -48,24 +56,30 @@ All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders native
 
 ---
 
+# Part 1: Core diagrams (1–16)
+
 ## 1. Learning roadmap
+
+The 11 phases of [ROADMAP.md](../ROADMAP.md) (dotted boxes: where to practice in this repo). Vision (4-5) and sequence (6-7) branches can be done in either order.
 
 ```mermaid
 flowchart TD
-    P0["Phase 0: ML prerequisites"] --> P1["Phase 1: Neural networks and PyTorch"]
-    P1 --> P2["Phase 2: Optimizers, regularization, tuning"]
-    P2 --> P3["Phase 3: CNNs and transfer learning"]
-    P3 --> P4["Phase 4: Sequence models: RNN, LSTM, GRU"]
-    P4 --> P5["Phase 5: Attention and Transformers"]
-    P5 --> P6["Phase 6: Projects and consolidation"]
+    P0["0 Prerequisites"] --> P1["1 Neural networks"] --> P2["2 Optimization"] --> P3["3 Regularization and tuning"]
+    P3 --> P4["4 CNNs"] --> P5["5 Transfer learning"]
+    P3 --> P6["6 RNN, LSTM, GRU"] --> P7["7 Transformers"]
+    P5 --> P8["8 Generative models"]
+    P7 --> P8
+    P8 --> P9["9 Deployment and MLOps"] --> P10["10 Capstone"]
 
     P1 -.-> N1["NeuralNetworks_PyTorch_Exercise"]
     P2 -.-> N2["Model_Optimization_* exercises"]
-    P3 -.-> N3["CNN_Exercise"]
-    P4 -.-> N4["Streamlit apps and reference repo notebooks"]
-    P5 -.-> N5["Transformers_Exercise"]
-    P6 -.-> N6["MUST_DO_PROJECTS.md"]
+    P4 -.-> N4["CNN_Exercise"]
+    P7 -.-> N7["Transformers_Exercise"]
+    P8 -.-> N8["concepts_code 09, 10"]
+    P10 -.-> N10["MUST_DO_PROJECTS.md"]
 ```
+
+The shorter, course-only 7-phase path is [Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md](../Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md).
 
 ## 2. The training loop
 
@@ -86,6 +100,8 @@ flowchart LR
     K --> L
     L -- yes --> A
     L -- no --> M["Done"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class G,I,L decision
 ```
 
 ## 3. Forward and backward flow
@@ -136,12 +152,14 @@ flowchart TD
 ```mermaid
 flowchart TD
     Q["Plot train and validation loss"] --> A{"Both high and flat?"}
-    A -- yes --> U["Underfitting: bigger model, higher LR, train longer"]
+    A -- yes --> U["Underfitting: bigger model, higher<br/>LR, train longer"]
     A -- no --> B{"Train falls, val rises?"}
-    B -- yes --> O["Overfitting: dropout, weight decay, augmentation, early stopping"]
+    B -- yes --> O["Overfitting: dropout, weight<br/>decay, augmentation, early<br/>stopping"]
     B -- no --> C{"Loss spikes or NaN?"}
-    C -- yes --> D["Lower LR, clip gradients, check input scaling"]
-    C -- no --> E["Healthy: both decrease and track each other"]
+    C -- yes --> D["Lower LR, clip gradients, check<br/>input scaling"]
+    C -- no --> E["Healthy: both decrease and track<br/>each other"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class A,B,C decision
 ```
 
 ## 6. Regularization toolbox
@@ -191,7 +209,7 @@ Following [Transfer_Learning_Solutions_Clean.ipynb](../CNN_Exercise/Transfer_Lea
 
 ```mermaid
 flowchart LR
-    IMG["Image, resized and ImageNet-normalized"] --> BB["ResNet18 backbone, ImageNet weights, FROZEN"]
+    IMG["Image, resized and ImageNet-normalized"] --> BB["ResNet18 backbone, ImageNet<br/>weights, FROZEN"]
     BB --> FEAT["512-d feature vector"]
     FEAT --> HEAD["New fc layer: Linear 512 to 102, TRAINED"]
     HEAD --> CE["CrossEntropyLoss"]
@@ -217,10 +235,10 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["Simple RNN: one hidden state, vanishing gradients"] --> B["LSTM / GRU: gates protect long-term memory"]
-    B --> C["Seq2Seq: encoder-decoder with context vector"]
-    C --> D["Attention: decoder looks at all encoder states"]
-    D --> E["Transformer: attention only, parallel over tokens"]
+    A["Simple RNN: one hidden state,<br/>vanishing gradients"] --> B["LSTM / GRU: gates protect<br/>long-term memory"]
+    B --> C["Seq2Seq: encoder-decoder with<br/>context vector"]
+    C --> D["Attention: decoder looks at all<br/>encoder states"]
+    D --> E["Transformer: attention only,<br/>parallel over tokens"]
     E --> F["BERT, GPT: pretrain, then fine-tune"]
 ```
 
@@ -269,7 +287,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    IN["Token embeddings + positional encoding"] --> MHA["Multi-head self-attention: softmax(QK^T / sqrt(dk)) V"]
+    IN["Token embeddings + positional encoding"] --> MHA["Multi-head self-attention:<br/>softmax(QK^T / sqrt(dk)) V"]
     IN --> ADD1["Add (residual)"]
     MHA --> ADD1
     ADD1 --> LN1["LayerNorm"]
@@ -277,7 +295,7 @@ flowchart TD
     LN1 --> ADD2["Add (residual)"]
     FFN --> ADD2
     ADD2 --> LN2["LayerNorm"]
-    LN2 --> OUT["Contextual representations, repeated N times"]
+    LN2 --> OUT["Contextual representations,<br/>repeated N times"]
 ```
 
 ## 14. BERT fine-tuning pipeline
@@ -286,9 +304,9 @@ Matches [Transformers_Solutions_Clean.ipynb](../Transformers_Exercise/Transforme
 
 ```mermaid
 flowchart LR
-    TXT["Tweets"] --> TOK["AutoTokenizer: bert-base-cased, max_length 128, truncation, padding"]
+    TXT["Tweets"] --> TOK["AutoTokenizer: bert-base-cased,<br/>max_length 128, truncation,<br/>padding"]
     TOK --> DS["Custom Dataset and DataLoader"]
-    DS --> BERT["BertForSequenceClassification, num_labels = 2"]
+    DS --> BERT["BertForSequenceClassification,<br/>num_labels = 2"]
     BERT --> LOG["Logits"]
     LOG --> LOSS["CrossEntropyLoss"]
     LOSS --> OPT["AdamW, lr 1e-5, 3 epochs"]
@@ -302,10 +320,10 @@ This is the flow behind the churn Streamlit app in [ann_churn/](../Krish_Naik_Bo
 ```mermaid
 flowchart LR
     subgraph Training
-        CSV["Churn_Modelling.csv"] --> PRE["Drop id columns, encode Gender and Geography"]
+        CSV["Churn_Modelling.csv"] --> PRE["Drop id columns, encode Gender and<br/>Geography"]
         PRE --> SPLIT["Train/test split"]
         SPLIT --> SC["StandardScaler fit on train"]
-        SC --> NET["Dense 64 relu, Dense 32 relu, Dense 1 sigmoid"]
+        SC --> NET["Dense 64 relu, Dense 32 relu,<br/>Dense 1 sigmoid"]
         NET --> SAVE["Save model.h5 and scaler/encoder pickles"]
     end
     subgraph Serving
@@ -316,26 +334,28 @@ flowchart LR
         THR -- no --> N["Not likely to churn"]
     end
     SAVE --> ENC
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class THR decision
 ```
 
 ## 16. Repository map
 
 ```mermaid
 flowchart TD
-    ROOT["lear_deepintodl"] --> DOCS["docs/: concepts, diagrams, reference map"]
-    ROOT --> KN["Krish_Naik_Bootcamp_DL/: roadmap, notes, quizzes, Streamlit apps"]
-    ROOT --> EX["Exercise folders: PyTorch, NeuralNetworks, Model_Optimization_*, CNN, Transformers"]
-    ROOT --> CS["colab_solutions/: 10 Colab-ready solved notebooks"]
-    ROOT --> SS["SelfStudy_IndustryCV_VisualSort/: transfer-learning study"]
-    ROOT --> PDF["DL_Takeaways_CH7 to CH13 PDFs"]
-    ROOT --> EXTRA["gpt2_next_word_prediction.ipynb, Download files/, cmqs of ld/"]
-    ROOT --> CC["concepts_code/: 16 runnable PyTorch concept demos"]
+    ROOT["lear_deepintodl"] --> START["README.md and ROADMAP.md"]
+    ROOT --> DOCS["docs/: cheat sheet, math,<br/>diagrams, interview Q&A, book<br/>notes"]
+    ROOT --> CC["concepts_code/: 16 runnable demos"]
+    ROOT --> EX["Exercise folders: PyTorch,<br/>NeuralNetworks,<br/>Model_Optimization_*, CNN,<br/>Transformers"]
+    ROOT --> CS["colab_solutions/: 10 Colab-ready<br/>notebooks"]
+    ROOT --> KN["Krish_Naik_Bootcamp_DL/: original<br/>notes, quizzes, Streamlit apps"]
+    ROOT --> SS["SelfStudy_IndustryCV_VisualSort/:<br/>transfer-learning study"]
+    ROOT --> MISC["DL_Takeaways_CH7-13 PDFs, gpt2<br/>notebook, extras"]
 ```
 
 
 ---
 
-# Part 2: Diagrams for the concepts_code demos
+# Part 2: Diagrams for the concepts_code demos (17–22)
 
 ## 17. Residual block (ResNet BasicBlock)
 
@@ -353,6 +373,8 @@ flowchart TD
     ID --> ADD
     PR --> ADD
     ADD --> R2["ReLU"] --> Y["Output"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class SC decision
 ```
 
 ## 18. Variational Autoencoder
@@ -364,7 +386,7 @@ flowchart LR
     X["Input x"] --> ENC["Encoder"]
     ENC --> MU["mu"]
     ENC --> LV["log sigma^2"]
-    EPS["eps ~ N(0, I)"] --> Z["z = mu + sigma * eps (reparameterization)"]
+    EPS["eps ~ N(0, I)"] --> Z["z = mu + sigma * eps<br/>(reparameterization)"]
     MU --> Z
     LV --> Z
     Z --> DEC["Decoder"] --> XH["Reconstruction x_hat"]
@@ -418,13 +440,15 @@ From [11_metrics_and_overfitting.py](../concepts_code/11_metrics_and_overfitting
 flowchart TD
     E["End of epoch"] --> V["Compute validation loss"]
     V --> Q{"Better than best by min_delta?"}
-    Q -- yes --> S["best = val loss; save state_dict; bad_epochs = 0"]
+    Q -- yes --> S["best = val loss; save state_dict;<br/>bad_epochs = 0"]
     Q -- no --> C["bad_epochs + 1"]
     C --> P{"bad_epochs >= patience?"}
     P -- no --> N["Next epoch"]
     S --> N
     P -- yes --> RB["Stop and restore best weights"]
-    RB --> EX["Export: state_dict + preprocessing + threshold"]
+    RB --> EX["Export: state_dict + preprocessing<br/>+ threshold"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class Q,P decision
 ```
 
 ## 22. Choosing a normalization layer
@@ -438,14 +462,16 @@ flowchart TD
     M -- "CNN, tiny batches" --> GN["GroupNorm"]
     M -- "Transformer or RNN" --> LN["LayerNorm (pre-norm)"]
     BN --> R["Remember model.eval() at inference"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class M decision
 ```
-
-*Part 2 added: 2026-12-14*
 
 
 ---
 
-**Part 3: math, modern architectures and practice.** The formulas behind these are in [DL_MATH.md](./DL_MATH.md); the concept checklist is [MUST_KNOW_CONCEPTS.md](./MUST_KNOW_CONCEPTS.md).
+# Part 3: Math, modern architectures and practice (23–34)
+
+The formulas behind these are in [DL_MATH.md](./DL_MATH.md); the concept checklist is [MUST_KNOW_CONCEPTS.md](./MUST_KNOW_CONCEPTS.md).
 
 ## 23. Computational graph and backprop for a 2-layer net
 
@@ -473,16 +499,16 @@ How the common optimizers build on each other. Update rules in [DL_MATH §7](./D
 
 ```mermaid
 flowchart TD
-    GD["Gradient descent: θ -= η g"] --> SGD["Mini-batch SGD"]
+    GD["Gradient descent: θ -= η g"] --> SGD["Minibatch SGD"]
     SGD --> MOM["Momentum: velocity term"]
     MOM --> NAG["Nesterov: look-ahead gradient"]
     SGD --> ADAG["AdaGrad: per-parameter LR from sum of g²"]
     ADAG --> RMS["RMSProp: moving average of g²"]
-    MOM --> ADAM["Adam: momentum + RMSProp + bias correction"]
+    MOM --> ADAM["Adam: momentum + RMSProp + bias<br/>correction"]
     RMS --> ADAM
     ADAM --> ADAMW["AdamW: decoupled weight decay"]
     ADAM --> NADAM["NAdam: Adam + Nesterov"]
-    ADAMW --> TIP["Default for Transformers; SGD+momentum still strong for CNNs"]
+    ADAMW --> TIP["Default for Transformers;<br/>SGD+momentum still strong for CNNs"]
 ```
 
 ## 25. Bias-variance decision flow
@@ -493,15 +519,17 @@ What to change after reading the train and validation curves.
 flowchart TD
     S["Train and evaluate"] --> T{"Training error high?"}
     T -- yes --> HB["High bias / underfitting"]
-    HB --> B1["Bigger model, train longer, raise LR or tune optimizer, fewer regularizers"]
+    HB --> B1["Bigger model, train longer, raise<br/>LR or tune optimizer, fewer<br/>regularizers"]
     B1 --> S
-    T -- no --> V{"Validation error much higher than training?"}
+    T -- no --> V{"Validation error much higher<br/>than training?"}
     V -- yes --> HV["High variance / overfitting"]
-    HV --> V1["More data or augmentation, dropout, weight decay, early stopping, smaller model"]
+    HV --> V1["More data or augmentation,<br/>dropout, weight decay, early<br/>stopping, smaller model"]
     V1 --> S
     V -- no --> TE{"Test error close to validation?"}
-    TE -- no --> SH["Validation overfit or distribution shift: re-split, check leakage"]
+    TE -- no --> SH["Validation overfit or distribution<br/>shift: re-split, check leakage"]
     TE -- yes --> DONE["Ship it and monitor"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class T,V,TE decision
 ```
 
 ## 26. BatchNorm vs LayerNorm axes
@@ -513,12 +541,12 @@ flowchart LR
     subgraph BN["BatchNorm: per feature, across the batch"]
         direction TB
         b1["sample 1: feature c"] --- b2["sample 2: feature c"] --- b3["sample B: feature c"]
-        b3 --> bs["μ_c, σ_c from B values; running stats at eval"]
+        b3 --> bs["μ_c, σ_c from B values; running<br/>stats at eval"]
     end
     subgraph LN["LayerNorm: per sample, across features"]
         direction TB
         l1["sample b: feature 1"] --- l2["sample b: feature 2"] --- l3["sample b: feature C"]
-        l3 --> ls["μ_b, σ_b from C values; same at train and eval"]
+        l3 --> ls["μ_b, σ_b from C values; same at<br/>train and eval"]
     end
 ```
 
@@ -567,12 +595,12 @@ flowchart TD
     T["Transformer families"] --> E["Encoder-only"]
     T --> D["Decoder-only"]
     T --> ED["Encoder-decoder"]
-    E --> E1["Bidirectional attention, masked-LM pretraining"]
-    E1 --> E2["BERT, RoBERTa: classification, NER, embeddings"]
+    E --> E1["Bidirectional attention, masked-LM<br/>pretraining"]
+    E1 --> E2["BERT, RoBERTa: classification,<br/>NER, embeddings"]
     D --> D1["Causal mask, next-token prediction"]
-    D1 --> D2["GPT, Llama, Mistral: chat, code, generation"]
-    ED --> ED1["Encoder reads input; decoder uses cross-attention"]
-    ED1 --> ED2["T5, BART, original Transformer: translation, summarization"]
+    D1 --> D2["GPT, Llama, Mistral: chat, code,<br/>generation"]
+    ED --> ED1["Encoder reads input; decoder uses<br/>cross-attention"]
+    ED1 --> ED2["T5, BART, original Transformer:<br/>translation, summarization"]
 ```
 
 ## 30. LoRA adapter
@@ -588,7 +616,7 @@ flowchart LR
     W --> SUM(("+"))
     SC --> SUM
     SUM --> Y["h = W x + (α/r) B A x"]
-    Y --> MERGE["After training: merge W' = W + (α/r) B A, no extra latency"]
+    Y --> MERGE["After training: merge W' = W +<br/>(α/r) B A, no extra latency"]
 ```
 
 ## 31. RAG pipeline
@@ -608,7 +636,7 @@ flowchart LR
         Q["User question"] --> QE["Embed query"]
         QE --> RET["Top-k similarity search"]
         RET --> RR["Optional re-ranker"]
-        RR --> PR["Prompt = instructions + retrieved chunks + question"]
+        RR --> PR["Prompt = instructions + retrieved<br/>chunks + question"]
         PR --> LLM["LLM"]
         LLM --> ANS["Answer with citations"]
     end
@@ -622,11 +650,13 @@ flowchart LR
     DATA["Data + versioning"] --> TRAIN["Training with tracked config and seed"]
     TRAIN --> EVAL{"Beats baseline on held-out test?"}
     EVAL -- no --> DATA
-    EVAL -- yes --> REG["Model registry: weights + preprocessing + metrics"]
-    REG --> PKG["Package: state_dict / TorchScript / ONNX in a container"]
+    EVAL -- yes --> REG["Model registry: weights +<br/>preprocessing + metrics"]
+    REG --> PKG["Package: state_dict / TorchScript<br/>/ ONNX in a container"]
     PKG --> SERVE["Serve: FastAPI, Streamlit, batch job"]
-    SERVE --> MON["Monitor latency, errors, input drift, live accuracy"]
+    SERVE --> MON["Monitor latency, errors, input<br/>drift, live accuracy"]
     MON -- "drift or decay" --> DATA
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class EVAL decision
 ```
 
 ## 33. Debugging a model that is not learning
@@ -634,14 +664,16 @@ flowchart LR
 ```mermaid
 flowchart TD
     S["Loss not going down"] --> N{"NaN or inf?"}
-    N -- yes --> N1["Lower LR, clip gradients, check log(0) and division, check input NaNs"]
+    N -- yes --> N1["Lower LR, clip gradients, check<br/>log(0) and division, check input<br/>NaNs"]
     N -- no --> O{"Can it overfit 1 small batch?"}
-    O -- no --> O1["Bug: check labels, loss input (logits vs probs), zero_grad, model.train(), shapes"]
+    O -- no --> O1["Bug: check labels, loss input<br/>(logits vs probs), zero_grad,<br/>model.train(), shapes"]
     O -- yes --> L{"Train loss flat from the start?"}
-    L -- yes --> L1["LR too low or too high, bad init, dead ReLUs, data not normalized"]
+    L -- yes --> L1["LR too low or too high, bad init,<br/>dead ReLUs, data not normalized"]
     L -- no --> V{"Validation much worse than train?"}
     V -- yes --> V1["Overfitting or leakage: see diagram 25"]
     V -- no --> G["Training works: tune for more accuracy"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class N,O,L,V decision
 ```
 
 ## 34. KV cache in autoregressive decoding
@@ -664,12 +696,12 @@ sequenceDiagram
     Note over M,C: Cost per step O(n) instead of O(n²), and memory grows with sequence length
 ```
 
-*Part 3 added: 2026-12-14*
-
 
 ---
 
-**Part 4: from *Fundamentals of Deep Learning* (Buduma, Buduma, Papa; O'Reilly, 2nd ed.).** Study notes per chapter: [pdf_notes/fundamentals_of_dl/](./pdf_notes/fundamentals_of_dl/README.md).
+# Part 4: From *Fundamentals of Deep Learning* (35–41)
+
+Diagrams 35–41, from Buduma, Buduma and Papa (O'Reilly, 2nd ed.). Study notes per chapter: [pdf_notes/fundamentals_of_dl/](./pdf_notes/fundamentals_of_dl/README.md).
 
 ## 35. Why training is hard and what fixes it
 
@@ -677,18 +709,17 @@ Chapter 6: the real obstacles are saddles, flat regions and ill-conditioning, no
 
 ```mermaid
 flowchart TD
-    P["Training is slow or stuck"] --> Q{"What does the loss surface look like locally?"}
-    Q --> LM["Local minimum"]
-    Q --> SD["Saddle point or flat region (gradient near 0)"]
-    Q --> IC["Ill-conditioned: narrow elliptical valley, zig-zag"]
-    Q --> LR["Step size unsuitable"]
-    LM --> LM1["Mostly harmless: permutation and ReLU-scaling copies are equivalent; many minima generalize like the global one"]
-    SD --> SD1["Minibatch noise, momentum, adaptive optimizers; avoid pure Newton"]
-    IC --> IC1["Momentum, RMSProp/Adam, normalization layers, better parametrization"]
-    LR --> LR1["Tune LR, warmup and decay, adaptive LR (AdaGrad, RMSProp, Adam)"]
-    SD1 --> A["Also: architectures that are easier to optimize (ResNet, BatchNorm, attention)"]
-    IC1 --> A
-    LR1 --> A
+    P["Training is slow or stuck"] --> Q{"What is going wrong?"}
+    Q -- "Local minimum" --> LM["Mostly harmless: equivalent copies<br/>exist and most minima generalize<br/>well"]
+    Q -- "Saddle or flat region" --> SD["Minibatch noise, momentum,<br/>adaptive optimizers; avoid pure<br/>Newton"]
+    Q -- "Ill-conditioned valley" --> IC["Momentum, RMSProp or Adam,<br/>normalization layers"]
+    Q -- "Bad step size" --> LR["Tune the LR; add warmup and decay"]
+    LM --> A["Also make the architecture easier<br/>to optimize: ResNet, BatchNorm,<br/>attention"]
+    SD --> A
+    IC --> A
+    LR --> A
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class Q decision
 ```
 
 ## 36. Neural style transfer: Gram-matrix losses
@@ -698,15 +729,15 @@ Chapter 7: optimize the pixels of a new image so that content comes from one pic
 ```mermaid
 flowchart LR
     C["Content photo p"] --> V1["Pretrained CNN (VGG): deep layer"]
-    S["Style artwork a"] --> V2["Pretrained CNN: several layers, Gram matrices"]
-    X["Generated image x (start: noise or the photo)"] --> V3["Same CNN"]
-    V1 --> EC["Content loss: squared difference of feature maps"]
+    S["Style artwork a"] --> V2["Pretrained CNN: several layers,<br/>Gram matrices"]
+    X["Generated image x (start: noise or<br/>the photo)"] --> V3["Same CNN"]
+    V1 --> EC["Content loss: squared difference<br/>of feature maps"]
     V3 --> EC
-    V2 --> ES["Style loss: squared difference of Gram matrices"]
+    V2 --> ES["Style loss: squared difference of<br/>Gram matrices"]
     V3 --> ES
-    EC --> T["Total loss = alpha * content + beta * style"]
+    EC --> T["Total loss = alpha * content +<br/>beta * style"]
     ES --> T
-    T --> G["Backpropagate to the pixels of x, update x"]
+    T --> G["Backpropagate to the pixels of x,<br/>update x"]
     G --> X
 ```
 
@@ -716,14 +747,14 @@ Chapter 8: from linear to nonlinear to robust and interpretable representations.
 
 ```mermaid
 flowchart TD
-    D["High-dimensional data"] --> PCA["PCA: top eigenvectors of the covariance, linear projection"]
-    D --> AE["Autoencoder: encoder, bottleneck code, decoder, reconstruction loss"]
-    PCA --> L["Fails on nonlinear structure (concentric circles)"]
+    D["High-dimensional data"] --> PCA["PCA: top eigenvectors of the<br/>covariance, linear projection"]
+    D --> AE["Autoencoder: encoder, bottleneck<br/>code, decoder, reconstruction loss"]
+    PCA --> L["Fails on nonlinear structure<br/>(concentric circles)"]
     L --> AE
-    AE --> DAE["Denoising AE: corrupt the input, reconstruct the clean one, robust codes"]
-    AE --> SAE["Sparse AE: penalty makes few code units active, more interpretable"]
-    AE --> VAE["VAE: probabilistic code with KL regularizer, can generate samples"]
-    DAE --> SM["Link to score matching: denoiser approximates the score"]
+    AE --> DAE["Denoising AE: corrupt the input,<br/>reconstruct the clean one, robust<br/>codes"]
+    AE --> SAE["Sparse AE: penalty makes few code<br/>units active, more interpretable"]
+    AE --> VAE["VAE: probabilistic code with KL<br/>regularizer, can generate samples"]
+    DAE --> SM["Link to score matching: denoiser<br/>approximates the score"]
 ```
 
 ## 38. Word2Vec: skip-gram with noise-contrastive training
@@ -735,9 +766,9 @@ flowchart LR
     CW["True context word"] --> E2["Same table"]
     NW["k random non-context words"] --> E2
     E2 --> V["Context vectors"]
-    U --> LG["Binary logistic scores: is this word in the context?"]
+    U --> LG["Binary logistic scores: is this<br/>word in the context?"]
     V --> LG
-    LG --> LOSS["Loss: context word should score high, noise words low"]
+    LG --> LOSS["Loss: context word should score<br/>high, noise words low"]
     LOSS --> UP["Update the embeddings"]
 ```
 
@@ -753,11 +784,11 @@ flowchart TD
     H1 --> A2["A + x2: 0.15"]
     H2 --> B1["B + y1: 0.32"]
     H2 --> B2["B + y2: 0.04"]
-    A1 --> K["Prune to the best b = 2: keep B + y1 (0.32) and A + x1 (0.30)"]
+    A1 --> K["Prune to the best b = 2: keep B +<br/>y1 (0.32) and A + x1 (0.30)"]
     B1 --> K
     A2 --> D["Dropped"]
     B2 --> D
-    K --> N["Next step: expand each kept hypothesis again"]
+    K --> N["Next step: expand each kept<br/>hypothesis again"]
 ```
 
 A greedy decoder would have kept only hypothesis A and could never recover B + y1, which is better than every continuation of A except A + x1 (the book's garden-path example).
@@ -771,12 +802,12 @@ flowchart TD
     G["Goal: sample from p(x)"] --> GAN["GAN: implicit model"]
     G --> VAE["VAE: explicit latent-variable model"]
     G --> SB["Score-based: model the gradient of log p"]
-    GAN --> G1["Generator G(z) vs discriminator D; minimax game"]
-    G1 --> G2["Sample: one forward pass. Risk: mode collapse"]
-    VAE --> V1["Encoder q(z|x), decoder p(x|z), maximize the ELBO, reparameterization"]
-    V1 --> V2["Sample: z from the prior, then decode. Risk: blurry"]
-    SB --> S1["Learn the score by (denoising) score matching"]
-    S1 --> S2["Sample: Langevin dynamics, many small steps. Risk: slow"]
+    GAN --> G1["Generator G(z) vs discriminator D;<br/>minimax game"]
+    G1 --> G2["Sample: one forward pass. Risk:<br/>mode collapse"]
+    VAE --> V1["Encoder q(z|x), decoder p(x|z),<br/>maximize the ELBO,<br/>reparameterization"]
+    V1 --> V2["Sample: z from the prior, then<br/>decode. Risk: blurry"]
+    SB --> S1["Learn the score by (denoising)<br/>score matching"]
+    S1 --> S2["Sample: Langevin dynamics, many<br/>small steps. Risk: slow"]
 ```
 
 ## 41. Choosing an interpretability method
@@ -787,12 +818,18 @@ Chapter 11 (the part contained in the supplied PDF).
 flowchart TD
     Q["Need to explain a model"] --> W{"Scope?"}
     W -- "Global: what matters overall" --> G{"Model type"}
-    W -- "One prediction" --> E["Extractive rationalization, saliency, LIME or SHAP (see notes)"]
-    G -- "Tree or forest" --> T["Built-in importance from information gain"]
-    G -- "Linear" --> L["Read the coefficients (scale features first)"]
+    W -- "One prediction" --> E["Extractive rationalization,<br/>saliency, LIME or SHAP (see notes)"]
+    G -- "Tree or forest" --> T["Built-in importance from<br/>information gain"]
+    G -- "Linear" --> L["Read the coefficients (scale<br/>features first)"]
     G -- "Black box" --> B{"Features correlated?"}
-    B -- yes --> B1["Group features: permute them together, or drop one; be careful with PDP"]
-    B -- no --> B2["Permutation importance and partial dependence plots"]
+    B -- yes --> B1["Group features: permute them<br/>together, or drop one; be careful<br/>with PDP"]
+    B -- no --> B2["Permutation importance and partial<br/>dependence plots"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class W,G,B decision
 ```
 
-*Part 4 added: 2026-12-14*
+---
+
+<!-- footnav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Math for DL](./DL_MATH.md) · Next: [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) →
+<!-- /footnav -->

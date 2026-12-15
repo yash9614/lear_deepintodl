@@ -8,7 +8,9 @@ N(0, I), ELBO, sampling new data, and AE-based anomaly detection.
 Data: synthetic 20-D vectors that really live on a 2-D manifold, so a 2-D
 bottleneck is enough.
 
-Run:  python 09_autoencoder_and_vae.py                 (about 15 seconds on CPU)
+Run:     python 09_autoencoder_and_vae.py   (~4 s on CPU)
+Expect:  denoising cuts MSE ~6x; VAE samples have the data scale; anomalies are flagged.
+Docs:    cheat sheet §19 | DL_MATH §14 | diagrams 18, 37 (see docs/README.md)
 """
 import torch
 import torch.nn as nn

@@ -1,5 +1,9 @@
 # Reference Repo Map: Nrish_Karik_SataDience
 
+<!-- nav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Gap analysis](./GAP_ANALYSIS.md)
+<!-- /nav -->
+
 This repository's Krish Naik material is sourced from the companion repo [yash9614/Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience), specifically its [`DL/`](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/DL) folder. This page maps what lives there to the concepts and files here, and lists notes worth knowing before you rerun anything.
 
 **Why two repos?** The reference repo holds the original working files (notebooks, datasets, trained `.h5` models, pickles, PDF slides). This repo holds the structured study layer: roadmap, concept notes, quizzes, diagrams, and PyTorch practice notebooks. Large binaries (`*.h5`, `*.pkl`) are ignored here by `.gitignore`, so the Streamlit apps need those files copied over from the reference repo.
@@ -71,3 +75,9 @@ streamlit run app.py
 ```
 
 *Last updated: 2026-12-14*
+
+---
+
+<!-- footnav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Gap analysis](./GAP_ANALYSIS.md)
+<!-- /footnav -->

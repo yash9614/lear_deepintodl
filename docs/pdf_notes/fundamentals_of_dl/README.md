@@ -1,5 +1,9 @@
 # Notes from *Fundamentals of Deep Learning* (2nd edition)
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Docs map](../../README.md) · Start: [Ch. 01](./01_linear_algebra.md) →
+<!-- /nav -->
+
 Section-wise study notes extracted from the PDF you shared and mapped onto this repo.
 
 | | |
@@ -43,3 +47,9 @@ Section-wise study notes extracted from the PDF you shared and mapped onto this 
 ## Skipped on purpose
 
 Long code listings and figures (reproduced would be copying; the repo has its own runnable versions), exercises and the book's TensorFlow-era historical asides, and everything in chapters 12–13 (absent from the PDF).
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Docs map](../../README.md) · Start: [Ch. 01](./01_linear_algebra.md) →
+<!-- /footnav -->

@@ -5,7 +5,9 @@ Concepts: generator G(z) vs discriminator D(x), the minimax game, the
 non-saturating generator loss, alternating updates, detach() for the D step,
 and mode collapse (watch whether both modes are produced).
 
-Run:  python 10_gan_1d.py                              (about 15 seconds on CPU)
+Run:     python 10_gan_1d.py   (~10 s on CPU)
+Expect:  generated samples match the two real modes with a ~50/50 split (no mode collapse).
+Docs:    cheat sheet §20 | DL_MATH §15 | diagram 19 (see docs/README.md)
 """
 import torch
 import torch.nn as nn

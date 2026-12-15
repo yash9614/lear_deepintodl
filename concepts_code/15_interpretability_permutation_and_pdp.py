@@ -1,11 +1,19 @@
-"""15 - Permutation importance and partial dependence, with the correlated-feature pitfall
-(Fundamentals of Deep Learning, ch. 11).
+"""
+15 - Permutation importance and partial dependence, with the correlated-feature pitfall.
+
+Concepts (Fundamentals of Deep Learning, ch. 11): permutation importance, partial dependence
+plots (PDP) by hand, and why correlated features break both.
 
 Target: ice-cream sales driven by temperature. We observe the temperature with SIX nearly
 identical sensors. A linear model spreads its weight over them (each ~ 1/6 of the effect), so
 permuting ONE sensor at a time looks unimportant (the other five still carry the signal), while
 permuting all six together shows the feature group is essential. Then a partial-dependence curve
 by hand, and its "franken-sample" caveat. Needs numpy and scikit-learn.
+
+Run:     python 15_interpretability_permutation_and_pdp.py   (~2 s on CPU)
+Expect:  one sensor of six: MSE rise ~39; all six together: ~1,400; the PDP slope is ~0.57 per degree
+         (the model splits the true effect of 3.0 across the sensors).
+Docs:    cheat sheet §26 | diagram 41 | docs/pdf_notes/fundamentals_of_dl/11_interpretability.md
 """
 import numpy as np
 from sklearn.ensemble import RandomForestRegressor

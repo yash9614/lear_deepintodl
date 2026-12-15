@@ -1,14 +1,43 @@
+# --- Python ---
 .venv/
 venv/
+env/
 __pycache__/
 *.pyc
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Secrets and local config ---
 .env
 .env.*
-.ipynb_checkpoints/
+
+# --- Experiment tracking, trained models and data dumps (keep the repo small) ---
 mlruns/
 mlartifacts/
+lightning_logs/
+runs/
+wandb/
 *.pkl
 *.pt
 *.pth
 *.ckpt
 *.h5
+*.onnx
+*.safetensors
+
+# --- Node (tools/ doc checks) ---
+node_modules/
+
+# --- Editors and OS clutter ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+*.swp

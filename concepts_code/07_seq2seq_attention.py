@@ -7,7 +7,9 @@ Concepts: encoder GRU, decoder GRU, attention weights alpha = softmax(score),
 context vector c = sum(alpha * h), teacher forcing, greedy decoding, and an
 attention map you can read.
 
-Run:  python 07_seq2seq_attention.py                   (about 30 seconds on CPU)
+Run:     python 07_seq2seq_attention.py   (~10 s on CPU)
+Expect:  ~98% exact-match on sequence reversal and a readable anti-diagonal attention map.
+Docs:    cheat sheet §10 | DL_MATH §11 | diagram 12 (see docs/README.md)
 """
 import torch
 import torch.nn as nn

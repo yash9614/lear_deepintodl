@@ -152,3 +152,5 @@ These apps already exist in the repo. Place the required model files in the fold
 Full set of numbered solutions: [colab_solutions/](https://github.com/yash9614/lear_deepintodl/tree/main/colab_solutions)
 
 Last updated: 2026-11-30
+
+**See also (added 2026-12-14):** each phase of the [ROADMAP](../ROADMAP.md) ends with a mini-project; the capstone ideas there build on these.

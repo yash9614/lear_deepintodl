@@ -1,10 +1,16 @@
-"""16 - Score functions, Langevin dynamics and denoising score matching in 1-D
-(Fundamentals of Deep Learning, ch. 10).
+"""
+16 - Score functions, Langevin dynamics and denoising score matching in 1-D.
 
+Concepts (Fundamentals of Deep Learning, ch. 10):
 1. Langevin dynamics x <- x + eta * score(x) + sqrt(2 eta) * noise samples a bimodal density
    using only its score (here the exact score of a Gaussian mixture).
 2. A small MLP learns the score of the noise-perturbed data by denoising score matching:
    target = -(x_noisy - x) / sigma^2.  Langevin sampling with the LEARNED score recovers the modes.
+
+Run:     python 16_score_matching_and_langevin.py   (~5 s on CPU)
+Expect:  both modes (-2 and 2) are found with the exact and the learned score; the mode weights are
+         not recovered (a known limitation of Langevin dynamics on separated modes).
+Docs:    cheat sheet §27 | DL_MATH §20 | diagram 40 | docs/pdf_notes/fundamentals_of_dl/10_generative_models.md
 """
 import numpy as np
 import torch

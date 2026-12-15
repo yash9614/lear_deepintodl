@@ -1,5 +1,9 @@
 # 01. Linear algebra for deep learning
 
+<!-- nav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · Next: [Ch. 02](./02_probability.md) →
+<!-- /nav -->
+
 > **Source:** *Fundamentals of Deep Learning*, 2nd ed. (Nithin Buduma, Nikhil Buduma, Joe Papa; O'Reilly, 2022), chapter 1. These are paraphrased study notes with added formulas, code pointers and exam angles, not a reproduction of the book. Index: [README](./README.md).
 
 **Repo sections:** [DL_MATH §1, §3, §19](../../DL_MATH.md#1-vectors-matrices-and-shapes) · [Cheat sheet §28](../../DL_CONCEPTS_CHEATSHEET.md#28-linear-algebra-probability-and-information-refresher) · [Must-know #41](../../MUST_KNOW_CONCEPTS.md#book-derived-extras-4150)
@@ -26,3 +30,9 @@ For $A=\begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}$ the second row is $2\times$ the
 - Interview: *"What does it mean for a weight matrix to be rank-deficient?"* Several input directions collapse to the same output, so the layer loses information; low-rank structure is exactly what LoRA exploits on purpose ([Interview C-30](../../DL_INTERVIEW_QUESTIONS.md#c4-recent-topics)).
 
 **Practice:** `numpy.linalg.matrix_rank`, `numpy.linalg.eig`, `numpy.linalg.svd`; [01_mlp_from_scratch_numpy.py](../../../concepts_code/01_mlp_from_scratch_numpy.py) for shape bookkeeping.
+
+---
+
+<!-- footnav -->
+**[← Back to README](../../../README.md)** · [Book notes index](./README.md) · [Docs map](../../README.md) · Next: [Ch. 02](./02_probability.md) →
+<!-- /footnav -->

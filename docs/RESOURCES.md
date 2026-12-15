@@ -1,5 +1,9 @@
 # Free Deep Learning Resources
 
+<!-- nav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) · Next: [Gap analysis](./GAP_ANALYSIS.md) →
+<!-- /nav -->
+
 Well-known, free resources that match this repo's [roadmap](../ROADMAP.md). Every link was checked to resolve on 2026-12-14. Papers link to arXiv abstract pages (free PDFs).
 
 > Related: [Roadmap](../ROADMAP.md) · [Must-know concepts](./MUST_KNOW_CONCEPTS.md) · [Math for DL](./DL_MATH.md)
@@ -99,3 +103,9 @@ Well-known, free resources that match this repo's [roadmap](../ROADMAP.md). Ever
 | [Full Stack Deep Learning (2022)](https://fullstackdeeplearning.com/course/2022/) | Shipping DL systems: data, deployment, monitoring |
 
 *Last updated: 2026-12-14*
+
+---
+
+<!-- footnav -->
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) · Next: [Gap analysis](./GAP_ANALYSIS.md) →
+<!-- /footnav -->

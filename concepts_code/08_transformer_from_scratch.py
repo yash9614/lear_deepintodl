@@ -6,7 +6,9 @@ attention (checked numerically against nn.MultiheadAttention), sinusoidal
 positional encoding, pre-norm encoder block (LayerNorm, residuals, FFN), and a
 tiny Transformer classifier trained on a task that needs token interactions.
 
-Run:  python 08_transformer_from_scratch.py           (about 30 seconds on CPU)
+Run:     python 08_transformer_from_scratch.py   (~6 s on CPU)
+Expect:  our multi-head attention equals nn.MultiheadAttention; the tiny Transformer reaches ~100% test accuracy.
+Docs:    cheat sheet §11 | DL_MATH §11, §12 | diagrams 13, 20, 27, 28 (see docs/README.md)
 """
 import math
 import torch

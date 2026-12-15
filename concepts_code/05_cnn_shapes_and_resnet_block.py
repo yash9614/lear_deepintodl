@@ -6,7 +6,9 @@ Conv2d, receptive field growth, 1x1 convolutions, global average pooling,
 BasicBlock (ResNet) with a projection shortcut, and a tiny ResNet trained on
 synthetic images.
 
-Run:  python 05_cnn_shapes_and_resnet_block.py         (about 15 seconds on CPU)
+Run:     python 05_cnn_shapes_and_resnet_block.py   (~3 s on CPU)
+Expect:  the size formula matches nn.Conv2d for every setting; a tiny ResNet learns the synthetic task (test acc ~1.0).
+Docs:    cheat sheet §8, §18 | DL_MATH §9 | diagrams 7, 17 (see docs/README.md)
 """
 import torch
 import torch.nn as nn
