@@ -46,6 +46,16 @@ $$x_{i+1}=x_i+\eta\,\nabla_x\log p(x_i)+\sqrt{2\eta}\,\epsilon,\qquad\epsilon\si
 
 [Diagram 40](../../DL_DIAGRAMS.md#40-three-families-of-generative-models) shows the same comparison as a flow.
 
+## Key derivations from the chapter
+
+- **Optimal GAN discriminator & Jensen-Shannon divergence:** for a fixed generator distribution $p_g(x)$, maximizing $p_{\text{data}}(x)\log D(x) + p_g(x)\log(1-D(x))$ pointwise gives
+  $$D^*(x) = \frac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_g(x)}$$
+  Plugging $D^*$ back into the minimax objective yields $2\,\mathrm{JSD}(p_{\text{data}} \,\|\, p_g) - \log 4$, which is minimized at $p_g = p_{\text{data}}$ (where $D^*(x) = \tfrac{1}{2}$ everywhere).
+- **VAE closed-form Gaussian KL:** with prior $p(z)=\mathcal{N}(0,I)$ and diagonal posterior $q_\phi(z|x)=\mathcal{N}(\mu,\operatorname{diag}(\sigma^2))$, the KL term in the ELBO needs no Monte Carlo sampling:
+  $$\mathrm{KL}\big(q_\phi(z|x)\,\|\,p(z)\big) = -\frac{1}{2}\sum_{j=1}^{d}\big(1 + \log\sigma_j^2 - \mu_j^2 - \sigma_j^2\big)$$
+  Verified against a 200,000-sample Monte Carlo estimate in [18_book_and_ref_notebooks_verified.py](../../../concepts_code/18_book_and_ref_notebooks_verified.py).
+- **Why multi-scale noise (Annealed Langevin dynamics) matters:** plain score matching fails in low-density regions between separated modes, so Langevin chains miss the true mode weights (as seen in [16_score_matching_and_langevin.py](../../../concepts_code/16_score_matching_and_langevin.py)). Perturbing the data across a decreasing noise ladder $\sigma_1 > \sigma_2 > \dots > \sigma_L$ fills low-density valleys at large $\sigma$ (recovering global mode weights) and sharpens details at small $\sigma$.
+
 ## Gotchas and interview angles
 
 - *"Why can't you compute $p_g(x)$ for a GAN?"* It is defined implicitly by pushing noise through $G$.

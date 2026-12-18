@@ -29,6 +29,16 @@ $$\frac{\partial E}{\partial y_i}=\sum_j w_{ij}\,y_j(1-y_j)\frac{\partial E}{\pa
  - **Dropout** keeps each neuron with probability $p$ during training: an implicit ensemble of exponentially many thinned networks. Use **inverted dropout** (divide by $p$ at training time) so inference needs no rescaling.
  - **Early stopping** and more data/augmentation round out the toolbox ([Diagram 6](../../DL_DIAGRAMS.md#6-regularization-toolbox)).
 
+## Worked example: the Fast-Food Problem & Delta Rule
+
+The chapter opens with a single linear neuron estimating unknown prices $w = (w_{\text{burger}}, w_{\text{fries}}, w_{\text{soda}})$ from meal receipts $(x_i, y_i)$, where $y_i = w^\top x_i$ is the total bill.
+
+With squared error $E = \frac{1}{2}\sum_i (y_i - \hat y_i)^2$, the **Delta Rule** updates the weights by
+
+$$\Delta w = \eta\,\frac{1}{N}\sum_{i=1}^{N} (y_i - \hat y_i)\,x_i$$
+
+For example, if the true prices are $(3, 2, 1)$ and we start at $w=(0,0,0)$ with $\eta=0.05$ on five meals, each batch step moves $w$ directly down the quadratic bowl until it recovers $[3.0, 2.0, 1.0]$. Verified in [18_book_and_ref_notebooks_verified.py](../../../concepts_code/18_book_and_ref_notebooks_verified.py).
+
 ## Gotchas and interview angles
 
 - Note the book's convention: dropout's $p$ is the **keep** probability; PyTorch's `nn.Dropout(p)` uses the **drop** probability.

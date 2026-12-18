@@ -14,14 +14,15 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | Look up an idea, its formula and its usual bug | [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) | 28 short sections: idea → formula → gotchas → where to practice |
 | See *why* a formula is true | [Math for DL](./DL_MATH.md) | 20 sections of short derivations (backprop, softmax + CE, Adam, attention, ELBO, Hessian, score matching) |
 | Test myself on the essentials | [Must-know concepts](./MUST_KNOW_CONCEPTS.md) | 50-item tick-box list; each item is one line plus a link to the explanation |
-| See a picture of a process or a decision | [Diagrams](./DL_DIAGRAMS.md) | 41 Mermaid diagrams (flows, architectures, "what to do when" trees) |
-| Practise answering questions | [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) | 203 questions in four parts, with short spoken-length answers |
+| See a picture of a process or a decision | [Diagrams](./DL_DIAGRAMS.md) | 43 Mermaid diagrams (flows, architectures, "what to do when" trees) |
+| Practise answering questions | [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) | 213 questions in four parts, with short spoken-length answers |
 | Read one book chapter in depth | [Book notes](./pdf_notes/fundamentals_of_dl/README.md) | Chapters 1–11 of *Fundamentals of Deep Learning*, each mapped back to the sections above |
-| Run something and watch it work | [concepts_code](../concepts_code/README.md) | 16 CPU-only PyTorch/NumPy scripts, one concept each |
+| Run something and watch it work | [concepts_code](../concepts_code/README.md) | 18 CPU-only PyTorch/NumPy scripts, one concept each |
 | Find a free book, course or paper | [Resources](./RESOURCES.md) | Checked links, grouped by roadmap phase |
 | Understand what was added and what was fixed | [Gap analysis](./GAP_ANALYSIS.md) · [CHANGELOG](../CHANGELOG.md) | Coverage matrix, bugs found in notebooks, per-round change history |
 | Map this repo to the source repo of the notes | [Reference repo map](./REFERENCE_REPO_MAP.md) | Keras → PyTorch table and how to run the Streamlit apps |
 | Redo the reference course's hand calculations | [Reference course worked examples](./REFERENCE_COURSE_WORKED_EXAMPLES.md) | 17 sections: forward pass, backprop, BPTT, LSTM gates, self-attention, positional encoding, LayerNorm, masks, with script 17 |
+| Inspect the reference notebooks' param counts, bugs & PyTorch versions | [Reference notebooks deep dive](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md) | Shape/param tables, `to_categorical` vs sparse CE, IMDB `+3` fix, temperature/top-k, Streamlit caching, PyTorch equivalents, script 18 |
 
 ## How the docs fit together
 
@@ -52,7 +53,7 @@ Cross-links go **down the page, not sideways**: a doc links to the doc that owns
 - **Notation** is defined once, in the [DL_MATH notation box](./DL_MATH.md#notation-used-in-this-repo): $\eta$ learning rate, $\beta$ momentum, $p$ dropout *drop* probability, $\epsilon$ small constant.
 - **Math** uses GitHub-rendered `$...$` and `$$...$$` only.
 - **Diagrams** are Mermaid; yellow diamonds are decisions, dotted arrows point to where to practise.
-- **Numbering:** cheat sheet §1–28, math §1–20, diagrams 1–41, must-know 1–50, interview questions A/B/C/D. Links use these numbers, so they are stable; new material is appended, not renumbered.
+- **Numbering:** cheat sheet §1–28, math §1–20, diagrams 1–43, must-know 1–50, interview questions A/B/C/D. Links use these numbers, so they are stable; new material is appended, not renumbered.
 - **Code pointers** always name the file (for example `14_loss_landscape_and_momentum.py`), and each script's docstring links back to the doc section it supports.
 
 ---

@@ -1,7 +1,7 @@
 # Reference Course Worked Examples (Nrish_Karik_SataDience)
 
 <!-- nav -->
-**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Reference repo map](./REFERENCE_REPO_MAP.md)
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Reference repo map](./REFERENCE_REPO_MAP.md) · Next: [Reference notebooks deep dive](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md) →
 <!-- /nav -->
 
 The handwritten slide decks in the reference repo's [`DL/` folder](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/DL) (and the two deep-learning decks kept in its `Stats/` folder) walk through forward propagation, backpropagation, RNNs, LSTM gates and self-attention **with numbers**. The other docs state the formulas; this page redoes those numerical walk-throughs step by step, in this repo's notation, and points out where the handwritten arithmetic slips. Every number below is recomputed by [concepts_code/17_reference_course_worked_examples.py](../concepts_code/17_reference_course_worked_examples.py).
@@ -382,5 +382,5 @@ None of these change the conclusions of the slides; they are arithmetic slips. S
 ---
 
 <!-- footnav -->
-**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Reference repo map](./REFERENCE_REPO_MAP.md)
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Reference repo map](./REFERENCE_REPO_MAP.md) · Next: [Reference notebooks deep dive](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md) →
 <!-- /footnav -->
