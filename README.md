@@ -48,7 +48,7 @@ In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/
 | Diagrams | 41 Mermaid diagrams: flows, architectures, "what to do when" trees | [Diagrams](docs/DL_DIAGRAMS.md) |
 | Checklist | 50 must-know concepts to tick off | [Must-know](docs/MUST_KNOW_CONCEPTS.md) |
 | Interview prep | 203 questions with spoken-length answers, in four parts | [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) |
-| Code | 16 runnable CPU demos plus solved notebooks | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
+| Code | 18 runnable CPU demos plus solved notebooks | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
 | Book notes | Chapters 1–11 of *Fundamentals of Deep Learning*, mapped to the rest | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) |
 | Course notes | Original Krish Naik notes, quizzes (32 DL + 40 ML MCQs), project ideas | [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md) |
 | Resources | Free books, courses and papers (links checked) | [Resources](docs/RESOURCES.md) |
@@ -95,14 +95,15 @@ Each document has one job; they link to each other instead of repeating. Full gu
 |---|---|---|
 | [Cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) | Quick reference: idea → formula → gotcha → where to practise | 28 sections |
 | [Math for DL](docs/DL_MATH.md) | Why the formulas hold (includes the [notation box](docs/DL_MATH.md#notation-used-in-this-repo)) | 20 sections |
-| [Diagrams](docs/DL_DIAGRAMS.md) | Pictures of processes, architectures and decisions | 41 diagrams |
+| [Diagrams](docs/DL_DIAGRAMS.md) | Pictures of processes, architectures and decisions | 43 diagrams |
 | [Must-know concepts](docs/MUST_KNOW_CONCEPTS.md) | Self-test checklist, one line each | 50 items (40 core + 10 book extras) |
-| [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) | Practise answering out loud | 203 questions (A 73 · B 60 · C 40 · D 30) |
+| [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) | Practise answering out loud | 213 questions (A 73 · B 60 · C 40 · D 40) |
 | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) | Chapter-level depth, each linked back to the sections above | 11 chapters |
 | [Resources](docs/RESOURCES.md) | Free books, courses, papers, compute | checked links |
 | [Gap analysis](docs/GAP_ANALYSIS.md) · [CHANGELOG](CHANGELOG.md) | What is covered, bugs found and fixed, history of each update | |
 | [Reference repo map](docs/REFERENCE_REPO_MAP.md) | Keras → PyTorch table for the source repo | |
 | [Reference course worked examples](docs/REFERENCE_COURSE_WORKED_EXAMPLES.md) | The reference slides' hand calculations redone step by step | 17 sections, checked by script 17 |
+| [Reference notebooks deep dive](docs/REFERENCE_NOTEBOOKS_DEEP_DIVE.md) | Exact param counts, leakage/memory fixes, decoding, Streamlit & PyTorch versions | checked by script 18 |
 
 Original course notes (all in [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md)):
 
@@ -158,7 +159,7 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 
 ## Concept code
 
-[concepts_code/](concepts_code/README.md) holds 17 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
+[concepts_code/](concepts_code/README.md) holds 18 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
 
 | # | Script | Concept |
 |---|---|---|
@@ -179,10 +180,11 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 | 15 | [interpretability_permutation_and_pdp](concepts_code/15_interpretability_permutation_and_pdp.py) | Permutation importance, partial dependence, correlated features |
 | 16 | [score_matching_and_langevin](concepts_code/16_score_matching_and_langevin.py) | Score function, Langevin dynamics, denoising score matching |
 | 17 | [reference_course_worked_examples](concepts_code/17_reference_course_worked_examples.py) | Reference-course hand calculations (forward pass, LSTM gates, self-attention, PE, LayerNorm, masks) |
+| 18 | [book_and_ref_notebooks_verified](concepts_code/18_book_and_ref_notebooks_verified.py) | Reference-notebook param counts, sparse CE, IMDB fix, top-k, Delta Rule, GroupNorm, sparse KL, GAN/VAE math |
 
 ```bash
 pip install -r concepts_code/requirements.txt
-python concepts_code/run_all.py            # all 17, pass/fail table
+python concepts_code/run_all.py            # all 18, pass/fail table
 python concepts_code/run_all.py 03 08      # just these
 ```
 
@@ -257,9 +259,9 @@ lear_deepintodl/
 │   ├── DL_CONCEPTS_CHEATSHEET.md, DL_MATH.md, DL_DIAGRAMS.md
 │   ├── MUST_KNOW_CONCEPTS.md, DL_INTERVIEW_QUESTIONS.md
 │   ├── RESOURCES.md, GAP_ANALYSIS.md, REFERENCE_REPO_MAP.md
-│   ├── REFERENCE_COURSE_WORKED_EXAMPLES.md
+│   ├── REFERENCE_COURSE_WORKED_EXAMPLES.md, REFERENCE_NOTEBOOKS_DEEP_DIVE.md
 │   └── pdf_notes/fundamentals_of_dl/      # chapter notes (ch. 1-11) + index
-├── concepts_code/                         # 17 runnable concept demos, run_all.py, requirements.txt
+├── concepts_code/                         # 18 runnable concept demos, run_all.py, requirements.txt
 ├── tools/                                 # doc checks (links, math, Mermaid) and a ready-to-enable CI workflow
 ├── Krish_Naik_Bootcamp_DL/                # original notes, quizzes, interview prep, Streamlit apps
 ├── PyTorch_Exercise/                      # Phase 1: tensors and PyTorch basics

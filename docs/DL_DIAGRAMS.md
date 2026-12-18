@@ -53,6 +53,8 @@ All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders native
 39. [Beam search: expand and prune](#39-beam-search-expand-and-prune)
 40. [Three families of generative models](#40-three-families-of-generative-models)
 41. [Choosing an interpretability method](#41-choosing-an-interpretability-method)
+42. [Reference-notebook artifact and leakage checklist](#42-reference-notebook-artifact-and-leakage-checklist)
+43. [Normalization axes: BatchNorm vs LayerNorm vs GroupNorm](#43-normalization-axes-batchnorm-vs-layernorm-vs-groupnorm)
 
 ---
 
@@ -826,6 +828,40 @@ flowchart TD
     B -- no --> B2["Permutation importance and partial<br/>dependence plots"]
     classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
     class W,G,B decision
+```
+
+## 42. Reference-notebook artifact and leakage checklist
+
+Based on the seven Keras notebooks and three Streamlit apps in [REFERENCE_NOTEBOOKS_DEEP_DIVE.md](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md).
+
+```mermaid
+flowchart TD
+    D["Raw dataset"] --> SP["Split: train / val / test<br/>(touch test once at the end)"]
+    SP --> Q1{"Using GridSearchCV?"}
+    Q1 -- yes --> P1["Put StandardScaler inside<br/>sklearn Pipeline"]
+    Q1 -- no --> P2["Fit encoders & scaler on<br/>X_train only"]
+    P1 --> TR["Train with EarlyStopping<br/>on val split (never X_test)"]
+    P2 --> TR
+    TR --> SV["Save model + encoders +<br/>scaler + column order"]
+    SV --> AP["Streamlit app: load once<br/>with @st.cache_resource"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class Q1 decision
+```
+
+## 43. Normalization axes: BatchNorm vs LayerNorm vs GroupNorm
+
+From *Fundamentals of Deep Learning* Ch. 7 ([07_convolutional_neural_networks.md](./pdf_notes/fundamentals_of_dl/07_convolutional_neural_networks.md)).
+
+```mermaid
+flowchart TD
+    X["Activation tensor<br/>(N, C, H, W) or (N, T, d)"] --> Q1{"Sequence / Transformer?"}
+    Q1 -- yes --> LN["LayerNorm<br/>normalize over feature dim d<br/>per token (batch-independent)"]
+    Q1 -- no --> Q2{"Vision CNN:<br/>batch size N >= 16?"}
+    Q2 -- yes --> BN["BatchNorm<br/>normalize over (N, H, W)<br/>per channel C"]
+    Q2 -- "no (N = 1..8)" --> GN["GroupNorm<br/>split C into G groups,<br/>normalize over (C/G, H, W)"]
+    GN -.-> EX["G = 1 -> LayerNorm<br/>G = C -> InstanceNorm"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class Q1,Q2 decision
 ```
 
 ---

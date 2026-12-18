@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the concept scripts one after another and print a pass/fail table.
 
-Usage:  python run_all.py                 run all 17 (about a minute on a laptop CPU)
+Usage:  python run_all.py                 run all 18 (about a minute on a laptop CPU)
         python run_all.py 01 05 14        run only the scripts whose number is listed
         python run_all.py --show 03       also print that script's output
 

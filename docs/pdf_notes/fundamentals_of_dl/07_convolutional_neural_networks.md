@@ -41,6 +41,13 @@ content loss $\sum_{ij}(P_{ij}^{(l)}-X_{ij}^{(l)})^2$ on a deep layer; style los
 
 3D convolutions on 5D tensors (time as a dimension) for **video**, 1D convolutions on **audiograms** for phoneme prediction, and convolutions for some **NLP** tasks.
 
+## Group Normalization & Visualizing CNN Learning
+
+- **Group Normalization (GroupNorm):** BatchNorm estimates channel-wise mean and variance across the batch dimension $N$, so its error spikes when memory constraints force small batches ($N = 1$ or $2$, common in object detection and 3-D medical imaging). GroupNorm splits the $C$ channels of **each single image** into $G$ groups of $C/G$ channels and normalizes over $(C/G, H, W)$:
+  $$\mu_{n,g} = \frac{1}{(C/G)HW}\sum_{c \in g,\, h,\, w} x_{n,c,h,w}, \qquad \hat x_{n,c,h,w} = \frac{x_{n,c,h,w} - \mu_{n,g}}{\sqrt{\sigma_{n,g}^2 + \epsilon}}$$
+  Two edge cases: $G=1$ is **LayerNorm**; $G=C$ is **InstanceNorm**. Verified at $N=1$ in [18_book_and_ref_notebooks_verified.py](../../../concepts_code/18_book_and_ref_notebooks_verified.py) and pictured in [Diagram 43](../../DL_DIAGRAMS.md#43-normalization-axes-batchnorm-vs-layernorm-vs-groupnorm).
+- **Visualizing what a CNN learned:** the book highlights four checks beyond loss curves (where BatchNorm cuts CIFAR/MNIST 90%-accuracy training from >80,000 minibatches to ~14,000): (1) inspect first-layer filters directly (edges, color blobs), (2) find input patches that **maximally activate** a deeper neuron, (3) **occlusion sensitivity** (slide a grey mask across the image and plot the drop in class probability to see what the model relies on), and (4) project penultimate-layer embeddings with t-SNE.
+
 ## Gotchas and interview angles
 
 - *"Why is weight sharing a good prior for images?"* Translation equivariance and far fewer parameters.

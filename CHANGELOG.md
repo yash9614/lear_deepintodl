@@ -2,6 +2,15 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 7 (2026-12-18): book depth (*Fundamentals of Deep Learning*) & reference-notebooks deep dive
+
+Sources: *Fundamentals of Deep Learning* (2nd ed., chapters 4, 7, 8, 10) and the 7 Keras notebooks + 3 Streamlit apps in `Nrish_Karik_SataDience/DL/`. No PDFs or extracted text were committed.
+
+- New [Reference notebooks deep dive](./docs/REFERENCE_NOTEBOOKS_DEEP_DIVE.md): exact architecture & parameter-count tables (ANN 2,945; IMDB SimpleRNN 1,313,025; Hamlet LSTM 1,219,418 vs GRU 1,157,418), train/test & CV leakage fixes, `to_categorical` (472.9 MB) vs sparse CE (0.20 MB), IMDB `+3` OOV/vocab-overflow fix, temperature & top-k decoding, Streamlit `@st.cache_resource` checklist, and clean PyTorch equivalents.
+- Enriched book chapter notes: Ch. 04 (Fast-Food Problem & Delta Rule), Ch. 07 (GroupNorm math & CNN visualization), Ch. 08 (sparse autoencoder Bernoulli KL penalty), Ch. 10 (optimal GAN discriminator $D^*$, VAE closed-form Gaussian KL, multi-scale score matching).
+- Added [Diagrams 42–43](./docs/DL_DIAGRAMS.md#42-reference-notebook-artifact-and-leakage-checklist) (43 diagrams total) and [Interview Q&A D5](./docs/DL_INTERVIEW_QUESTIONS.md#d5-reference-notebooks-and-book-depth) (10 new questions, 213 total).
+- New [concepts_code/18_book_and_ref_notebooks_verified.py](./concepts_code/18_book_and_ref_notebooks_verified.py) verifies every new calculation, shape, and parameter count (18 scripts total).
+
 ### Update 6 (2026-12-18): reference-course worked examples (Nrish_Karik_SataDience)
 
 Source: the reference repo's DL folder (slide decks and Keras notebooks) and the deep-learning deck in its Stats folder (5-8). No PDFs or extracted text were committed.

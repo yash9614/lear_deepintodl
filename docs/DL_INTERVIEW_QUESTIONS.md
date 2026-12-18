@@ -36,6 +36,7 @@ Answers are short on purpose: say them out loud in about 30 to 60 seconds, then 
   - [D2. Optimization landscape](#d2-optimization-landscape)
   - [D3. CNNs, representations and sequences](#d3-cnns-representations-and-sequences)
   - [D4. Generative models and interpretability](#d4-generative-models-and-interpretability)
+  - [D5. Reference notebooks and book depth](#d5-reference-notebooks-and-book-depth)
 
 ---
 
@@ -809,6 +810,38 @@ Langevin steps use only the score $\nabla_x\log p(x)$, and $\nabla_x\log\big(q_\
 **30. 🟡 Why can permutation importance and partial dependence plots mislead?**
 Permutation importance: if two features are strongly correlated (two nearby temperature sensors), shuffling one leaves the other to carry the signal, so both look unimportant; permute them together or drop one. Partial dependence assumes the plotted features are independent of the rest and averages over unrealistic "franken-samples" the model never saw; it is also only readable for one or two features. [15_interpretability_permutation_and_pdp.py](../concepts_code/15_interpretability_permutation_and_pdp.py)
 
+## D5. Reference notebooks and book depth
+
+**31. 🟢 Why does `Embedding(10000, 128) -> SimpleRNN(128) -> Dense(1)` have 1.31M parameters, and where do most of them live?**
+The embedding table alone has $10{,}000 \times 128 = 1{,}280{,}000$ parameters (**97.5%** of the 1,313,025 total), while `SimpleRNN(128)` has only $128(128+128+1)=32{,}896$ and `Dense(1)` has $129$. That is why text models with large vocabularies overfit quickly without dropout, weight decay, or pretrained embeddings. [REFERENCE_NOTEBOOKS_DEEP_DIVE §1.2](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md#12-imdb-sentiment-analysis-simplernn)
+
+**32. 🟢 Why should you avoid `to_categorical` on a next-word language model's targets?**
+One-hot encoding $N$ targets over vocabulary $V$ allocates an $N \times V$ float matrix (for *Hamlet*: $25{,}732 \times 4{,}818 \times 4\text{ B} \approx 473\text{ MB}$). Using `sparse_categorical_crossentropy` (Keras) or `nn.CrossEntropyLoss` (PyTorch) takes integer class IDs directly (~0.20 MB) and computes the exact same loss and gradients. [REFERENCE_NOTEBOOKS_DEEP_DIVE §2.2](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md#22-the-to_categorical-memory-explosion-in-hamlet)
+
+**33. 🟡 What goes wrong with `word_index.get(w, 2) + 3` when encoding user text for Keras IMDB?**
+Two bugs: unknown words return `2` and become `2 + 3 = 5` (a real common word instead of the reserved `<OOV>` ID `2`), and rare known words with index $\ge 9{,}997$ become $\ge 10{,}000$, crashing `Embedding(10000, 128)`. Map any missing word or any `idx + 3 >= num_words` directly to `2`. [REFERENCE_NOTEBOOKS_DEEP_DIVE §3](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md#3-imdb-index-offset-and-the-oovvocab-overflow-bug)
+
+**34. 🟡 Why does greedy `argmax` next-word decoding loop, and how do temperature and top-$k$ fix it?**
+Greedy decoding always picks the single highest-probability token, so small language models cycle on common phrases. Dividing logits by temperature $T$ controls entropy ($T<1$ sharper, $T>1$ flatter), and top-$k$ sampling restricts sampling to the $k$ most likely tokens so rare nonsense tokens are never drawn. [REFERENCE_NOTEBOOKS_DEEP_DIVE §4](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md#4-next-word-decoding-greedy-argmax-vs-temperature-and-top-k)
+
+**35. 🟢 Why is `Test MAE = 50,167` on `EstimatedSalary` in `Churn_Modelling.csv` a useful sanity check?**
+`EstimatedSalary` in that synthetic dataset is nearly $\text{Uniform}(0, 200{,}000)$, whose constant-median baseline (`100,000`) already has MAE $= 50{,}000$. Matching the dummy baseline tells you the other columns carry almost no signal for salary—always compare regression error to a trivial baseline. [REFERENCE_NOTEBOOKS_DEEP_DIVE §1.1](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md#11-tabular-ann-churn-classifier-and-salary-regressor)
+
+**36. 🟢 What is the Delta Rule in the book's Fast-Food Problem?**
+For a linear neuron $\hat y = w^\top x$ with squared error, each weight update is $\Delta w = \eta\,\frac{1}{N}\sum_i (y_i - \hat y_i) x_i$: nudge each item's estimated price in proportion to the receipt error and how many servings of that item were bought. [Ch. 04 notes](./pdf_notes/fundamentals_of_dl/04_training_feedforward_networks.md#worked-example-the-fast-food-problem--delta-rule)
+
+**37. 🟡 Why does Group Normalization outperform BatchNorm at batch size 1 or 2?**
+BatchNorm estimates mean and variance across the batch dimension $N$, which becomes noisy or undefined when $N$ is tiny (e.g. high-res object detection or 3-D scans). GroupNorm splits the $C$ channels of each single image into $G$ groups and normalizes over $(C/G, H, W)$, so its statistics do not depend on $N$ at all. [Ch. 07 notes](./pdf_notes/fundamentals_of_dl/07_convolutional_neural_networks.md#group-normalization--visualizing-cnn-learning)
+
+**38. 🟡 How does a sparse autoencoder prevent an over-complete hidden layer from learning the identity?**
+It adds $\beta\sum_j \mathrm{KL}(\rho \,\|\, \hat\rho_j)$ to the reconstruction loss, forcing each hidden unit's average activation $\hat\rho_j$ toward a small target $\rho$ (e.g. $0.05$). Most units must stay off for any given input, forcing specialized part detectors. [Ch. 08 notes](./pdf_notes/fundamentals_of_dl/08_embeddings_and_representation_learning.md#sparse-autoencoder-kl-penalty)
+
+**39. 🔴 What is the optimal GAN discriminator $D^*(x)$, and what divergence does the generator end up minimizing?**
+For fixed $p_g$, $D^*(x) = \frac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_g(x)}$. Substituting $D^*$ into the minimax value function gives $2\,\mathrm{JSD}(p_{\text{data}} \,\|\, p_g) - \log 4$, so an ideal generator minimizes the Jensen-Shannon divergence and reaches $p_g = p_{\text{data}}$ with $D^*(x) = \tfrac{1}{2}$. [Ch. 10 notes](./pdf_notes/fundamentals_of_dl/10_generative_models.md#key-derivations-from-the-chapter)
+
+**40. 🔴 Why do score-based models train with a ladder of noise levels $\sigma_1 > \dots > \sigma_L$?**
+In low-density regions between separated modes, data is scarce so the estimated score is inaccurate and plain Langevin dynamics cannot cross between modes with the right relative weights. Large noise $\sigma_1$ bridges the modes to establish global weights, and annealing down to small $\sigma_L$ sharpens the samples. [Ch. 10 notes](./pdf_notes/fundamentals_of_dl/10_generative_models.md#key-derivations-from-the-chapter)
+
 ---
 
 ## Counts
@@ -818,8 +851,8 @@ Permutation importance: if two features are strongly correlated (two nearby temp
 | A: existing bank (previously unanswered) | 9 | 73 |
 | B: new gap questions | 11 | 60 |
 | C: math, coding, scenarios, recent topics | 4 | 40 |
-| D: from Fundamentals of Deep Learning | 4 | 30 |
-| **Total** | | **203** |
+| D: from Fundamentals of Deep Learning & reference notebooks | 5 | 40 |
+| **Total** | | **213** |
 
 *Last updated: 2026-12-14*
 

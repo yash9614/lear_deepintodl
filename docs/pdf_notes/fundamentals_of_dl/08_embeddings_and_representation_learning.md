@@ -34,6 +34,14 @@ For words, one-hot vectors are orthogonal and say nothing about meaning, but a w
 - **Encoder = lookup table** with $V$ rows (`nn.Embedding(V, d)`); looking up row $i$ equals multiplying the table by a one-hot vector, but is far cheaper.
 - **Decoder trick (noise-contrastive estimation / negative sampling):** a full softmax over a huge vocabulary is expensive, so instead train a binary classifier to distinguish the true context word from a few randomly sampled non-context words. Word2Vec is not deep, but it shows the general strategy of **learning embeddings from context**, reused for skip-thought vectors and, much later, masked-language-model pretraining.
 
+## Sparse autoencoder KL penalty
+
+To keep an over-complete autoencoder from learning the identity function—and to encourage more interpretable, part-like features—a **sparse autoencoder** constrains the average activation $\hat\rho_j = \frac{1}{N}\sum_{i=1}^{N} h_j(x_i)$ of each hidden unit $j$ to stay near a small target $\rho$ (e.g. $\rho = 0.05$):
+
+$$\mathcal{L}_{\text{sparse}} = \mathcal{L}_{\text{recon}} + \beta \sum_{j=1}^{H} \mathrm{KL}(\rho \,\|\, \hat\rho_j), \qquad \mathrm{KL}(\rho \,\|\, \hat\rho_j) = \rho\log\frac{\rho}{\hat\rho_j} + (1-\rho)\log\frac{1-\rho}{1-\hat\rho_j}$$
+
+The penalty is $0$ when $\hat\rho_j = \rho$ and grows sharply as $\hat\rho_j \to 0$ or $1$ (checked numerically in [18_book_and_ref_notebooks_verified.py](../../../concepts_code/18_book_and_ref_notebooks_verified.py)).
+
 ## Gotchas and interview angles
 
 - *"PCA vs autoencoder?"* Linear vs nonlinear; closed-form vs trained.
