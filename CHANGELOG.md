@@ -2,6 +2,15 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 6 (2026-12-18): reference-course worked examples (Nrish_Karik_SataDience)
+
+Source: the reference repo's DL folder (slide decks and Keras notebooks) and the deep-learning deck in its Stats folder (5-8). No PDFs or extracted text were committed.
+
+- New [Reference course worked examples](./docs/REFERENCE_COURSE_WORKED_EXAMPLES.md): 17 sections redoing the slides' hand calculations (forward pass, loss and gradient sign, multi-path chain rule, sigmoid and BPTT vanishing products, RNN patterns, LSTM forget gate and variants, GRU, encoder-decoder and attention, "The cat sat" self-attention, $\sqrt{d_k}$ scaling, positional encoding, LayerNorm, masks), plus notebook patterns, a corrections table and 14 interview questions, with 1 Mermaid diagram.
+- New [concepts_code/17_reference_course_worked_examples.py](./concepts_code/17_reference_course_worked_examples.py) (NumPy only) asserts every worked value.
+- [Reference repo map](./docs/REFERENCE_REPO_MAP.md): notes that the slides' examples are now worked out here, and three more notebook observations.
+- "See also" links in cheat sheet §4, §9 and §10; index links in README, docs map and concepts_code README.
+
 ### Update 5 (2026-12-14): polish pass (this release)
 
 No new topics; the focus is consistency, navigation and checks.

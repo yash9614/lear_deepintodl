@@ -4,7 +4,7 @@
 
 Self-contained scripts for the deep learning concepts the course notebooks don't cover in code (or only mention). Each file:
 
-- runs on a laptop CPU in a few seconds (about 10 s at most; all 16 take about a minute),
+- runs on a laptop CPU in a few seconds (about 10 s at most; all 17 take about a minute),
 - uses synthetic data (no downloads, nothing written to the repo),
 - prints what it measured so you can see the concept, not just read about it,
 - is heavily commented, and its docstring has the same four lines: the concept, `Run:`, `Expect:` and `Docs:` (the cheat-sheet, math and diagram sections it supports; see the [docs map](../docs/README.md)).
@@ -14,7 +14,7 @@ Self-contained scripts for the deep learning concepts the course notebooks don't
 ~~~bash
 pip install -r requirements.txt     # torch + numpy (CPU build is enough); scikit-learn only for script 15
 python 01_mlp_from_scratch_numpy.py # one script
-python run_all.py                   # all 16 with a pass/fail table (python run_all.py 03 08 for a subset)
+python run_all.py                   # all 17 with a pass/fail table (python run_all.py 03 08 for a subset)
 ~~~
 
 To install the CPU-only PyTorch wheel: `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
@@ -39,6 +39,7 @@ To install the CPU-only PyTorch wheel: `pip install torch --index-url https://do
 | 14 | [14_loss_landscape_and_momentum.py](14_loss_landscape_and_momentum.py) | Model identifiability (permuting units, ReLU rescaling), init-to-solution interpolation, saddle point, ill-conditioning vs momentum | Output changes about 1e-8 under permutation/rescaling; loss falls smoothly along the interpolation line; GD needs 240 steps vs 95 with momentum on a condition-number-50 quadratic |
 | 15 | [15_interpretability_permutation_and_pdp.py](15_interpretability_permutation_and_pdp.py) | Permutation importance, partial dependence, the correlated-feature pitfall (needs scikit-learn) | One sensor of six: MSE rise about 39; all six together: about 1,400 |
 | 16 | [16_score_matching_and_langevin.py](16_score_matching_and_langevin.py) | Score function, Langevin dynamics, denoising score matching in 1-D | Both modes (-2, 2) are found with the exact and the learned score; mode weights are not recovered (known Langevin limitation) |
+| 17 | [17_reference_course_worked_examples.py](17_reference_course_worked_examples.py) | Reference-course hand calculations: forward pass, sigmoid/BPTT vanishing products, LSTM forget gate, "The cat sat" self-attention, sqrt(d_k) scaling, sinusoidal PE, LayerNorm, look-ahead mask | Every asserted value matches [Reference course worked examples](../docs/REFERENCE_COURSE_WORKED_EXAMPLES.md) (NumPy only) |
 
 Numbers vary a little between machines and PyTorch versions. All 16 scripts were re-run end to end on CPU with `run_all.py` in update 5 (script 15 also needs scikit-learn); the run log with timings is in [GAP_ANALYSIS](../docs/GAP_ANALYSIS.md#run-log-for-concepts_code-cpu-pytorch-2x-python-313-re-run-in-update-5). Scripts 14–16 accompany the notes on *Fundamentals of Deep Learning* in [docs/pdf_notes/fundamentals_of_dl/](../docs/pdf_notes/fundamentals_of_dl/README.md).
 
