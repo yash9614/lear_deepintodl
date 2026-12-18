@@ -102,6 +102,7 @@ Each document has one job; they link to each other instead of repeating. Full gu
 | [Resources](docs/RESOURCES.md) | Free books, courses, papers, compute | checked links |
 | [Gap analysis](docs/GAP_ANALYSIS.md) · [CHANGELOG](CHANGELOG.md) | What is covered, bugs found and fixed, history of each update | |
 | [Reference repo map](docs/REFERENCE_REPO_MAP.md) | Keras → PyTorch table for the source repo | |
+| [Reference course worked examples](docs/REFERENCE_COURSE_WORKED_EXAMPLES.md) | The reference slides' hand calculations redone step by step | 17 sections, checked by script 17 |
 
 Original course notes (all in [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md)):
 
@@ -157,7 +158,7 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 
 ## Concept code
 
-[concepts_code/](concepts_code/README.md) holds 16 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
+[concepts_code/](concepts_code/README.md) holds 17 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
 
 | # | Script | Concept |
 |---|---|---|
@@ -177,10 +178,11 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 | 14 | [loss_landscape_and_momentum](concepts_code/14_loss_landscape_and_momentum.py) | Identifiability, saddles, ill-conditioning vs momentum |
 | 15 | [interpretability_permutation_and_pdp](concepts_code/15_interpretability_permutation_and_pdp.py) | Permutation importance, partial dependence, correlated features |
 | 16 | [score_matching_and_langevin](concepts_code/16_score_matching_and_langevin.py) | Score function, Langevin dynamics, denoising score matching |
+| 17 | [reference_course_worked_examples](concepts_code/17_reference_course_worked_examples.py) | Reference-course hand calculations (forward pass, LSTM gates, self-attention, PE, LayerNorm, masks) |
 
 ```bash
 pip install -r concepts_code/requirements.txt
-python concepts_code/run_all.py            # all 16, pass/fail table
+python concepts_code/run_all.py            # all 17, pass/fail table
 python concepts_code/run_all.py 03 08      # just these
 ```
 
@@ -255,8 +257,9 @@ lear_deepintodl/
 │   ├── DL_CONCEPTS_CHEATSHEET.md, DL_MATH.md, DL_DIAGRAMS.md
 │   ├── MUST_KNOW_CONCEPTS.md, DL_INTERVIEW_QUESTIONS.md
 │   ├── RESOURCES.md, GAP_ANALYSIS.md, REFERENCE_REPO_MAP.md
+│   ├── REFERENCE_COURSE_WORKED_EXAMPLES.md
 │   └── pdf_notes/fundamentals_of_dl/      # chapter notes (ch. 1-11) + index
-├── concepts_code/                         # 16 runnable concept demos, run_all.py, requirements.txt
+├── concepts_code/                         # 17 runnable concept demos, run_all.py, requirements.txt
 ├── tools/                                 # doc checks (links, math, Mermaid) and a ready-to-enable CI workflow
 ├── Krish_Naik_Bootcamp_DL/                # original notes, quizzes, interview prep, Streamlit apps
 ├── PyTorch_Exercise/                      # Phase 1: tensors and PyTorch basics

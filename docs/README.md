@@ -21,6 +21,7 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | Find a free book, course or paper | [Resources](./RESOURCES.md) | Checked links, grouped by roadmap phase |
 | Understand what was added and what was fixed | [Gap analysis](./GAP_ANALYSIS.md) · [CHANGELOG](../CHANGELOG.md) | Coverage matrix, bugs found in notebooks, per-round change history |
 | Map this repo to the source repo of the notes | [Reference repo map](./REFERENCE_REPO_MAP.md) | Keras → PyTorch table and how to run the Streamlit apps |
+| Redo the reference course's hand calculations | [Reference course worked examples](./REFERENCE_COURSE_WORKED_EXAMPLES.md) | 17 sections: forward pass, backprop, BPTT, LSTM gates, self-attention, positional encoding, LayerNorm, masks, with script 17 |
 
 ## How the docs fit together
 

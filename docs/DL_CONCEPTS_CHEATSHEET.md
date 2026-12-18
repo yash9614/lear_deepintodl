@@ -139,6 +139,8 @@ for X, y in loader:
 - Vanishing gradients: a product of many small $\phi'$ terms shrinks toward zero. ReLU, careful initialization, normalization and residual or gated connections all exist to fight this.
 - Exploding gradients: use gradient clipping, especially for RNNs.
 
+**See also:** the reference course's forward-pass numbers (1.16 → 0.761 → 0.5113), the sign of the gradient, multi-path chain rule and sigmoid vanishing products: [Reference course worked examples §1–4](./REFERENCE_COURSE_WORKED_EXAMPLES.md#1-forward-propagation-through-a-2-hidden-layer-network).
+
 ---
 
 ## 5. Optimizers
@@ -259,6 +261,8 @@ Common text pipeline: tokenize, map to ids, **pad** to a fixed length, embed, re
 - Clip gradients for recurrent nets, and prefer LSTM or GRU over a plain RNN beyond short sequences.
 - LSTMs and GRUs still earn their place on small time-series and streaming problems, but for large text tasks Transformers dominate.
 
+**See also:** BPTT summed over time steps, RNN input/output patterns, the LSTM forget gate with numbers, LSTM variants and GRU gates: [Reference course worked examples §5–8](./REFERENCE_COURSE_WORKED_EXAMPLES.md#5-sequential-data-and-why-an-ann-struggles-with-it).
+
 ---
 
 ## 10. Seq2Seq and attention
@@ -272,6 +276,8 @@ $$\alpha_{t,i}=\operatorname{softmax}_i\big(\operatorname{score}(s_t,h_i)\big),\
 Bahdanau (additive) and Luong (multiplicative) attention differ only in the score function. Scaled dot-product attention, below, is the Transformer's version.
 
 **Code:** [07_seq2seq_attention.py](../concepts_code/07_seq2seq_attention.py) trains a GRU encoder-decoder with additive attention and prints the attention map.
+
+**See also:** encoder-decoder with start/end tokens, the "The cat sat" self-attention walk-through, scaling by $\sqrt{d_k}$, positional encoding, LayerNorm and masks with numbers: [Reference course worked examples §9–14](./REFERENCE_COURSE_WORKED_EXAMPLES.md#9-encoder-decoder-models-and-attention).
 
 ---
 

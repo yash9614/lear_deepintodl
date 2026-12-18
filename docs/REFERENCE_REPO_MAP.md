@@ -1,7 +1,7 @@
 # Reference Repo Map: Nrish_Karik_SataDience
 
 <!-- nav -->
-**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Gap analysis](./GAP_ANALYSIS.md)
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Gap analysis](./GAP_ANALYSIS.md) · Next: [Reference course worked examples](./REFERENCE_COURSE_WORKED_EXAMPLES.md) →
 <!-- /nav -->
 
 This repository's Krish Naik material is sourced from the companion repo [yash9614/Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience), specifically its [`DL/`](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/DL) folder. This page maps what lives there to the concepts and files here, and lists notes worth knowing before you rerun anything.
@@ -26,7 +26,7 @@ This repository's Krish Naik material is sourced from the companion repo [yash96
 | `DL/EncoderDecoderSeq2SEq.pdf`, `DL/Attention+Mechanism.pdf` | Slides: seq2seq and attention | Context vector, attention weights | [Concept 10](./DL_CONCEPTS_CHEATSHEET.md#10-seq2seq-and-attention), [Diagram 12](./DL_DIAGRAMS.md#12-encoder-decoder-with-attention) |
 | `DL/best+final+transformers.pdf` | Slides: Transformers | Self-attention, multi-head, encoder-decoder | [Concept 11](./DL_CONCEPTS_CHEATSHEET.md#11-transformers-and-fine-tuning), [TRANSFORMERS_IN_DEPTH.md](../Krish_Naik_Bootcamp_DL/TRANSFORMERS_IN_DEPTH.md) |
 
-The PDF slides are image-based, so they are described by title only; open them in the reference repo for the full content. The reference repo also contains `ML/`, `Stats/`, `DSA-Python/`, `generative-ai-mastery/` and `full-stack-ai-with-python/`, which are outside this repo's deep-learning scope. The `ML/` topics are summarized in [Krish_Naik_Bootcamp_DL/README.md](../Krish_Naik_Bootcamp_DL/README.md#machine-learning-topics-from-krish).
+The PDF slides are image-based. Their worked numerical examples (forward pass, BPTT, LSTM forget gate, self-attention on "The cat sat", positional encoding, LayerNorm, masks) are redone step by step in [Reference course worked examples](./REFERENCE_COURSE_WORKED_EXAMPLES.md), which also covers the deep-learning deck kept in the reference repo's Stats folder (5-8); the 1-4 deep-learning deck in Stats is byte-identical to the copy in DL. The reference repo also contains `ML/`, `Stats/`, `DSA-Python/`, `generative-ai-mastery/` and `full-stack-ai-with-python/`, which are outside this repo's deep-learning scope. The `ML/` topics are summarized in [Krish_Naik_Bootcamp_DL/README.md](../Krish_Naik_Bootcamp_DL/README.md#machine-learning-topics-from-krish).
 
 ## Two frameworks, one set of ideas
 
@@ -55,6 +55,9 @@ These are observations from reading the notebooks, not criticisms. They are good
 4. **Simple RNN uses ReLU.** `SimpleRNN(128, activation='relu')` departs from the usual `tanh`. ReLU in a recurrent cell makes exploding activations more likely; a good experiment is to swap in `tanh` and compare.
 5. **IMDB indices are offset.** Decoding and encoding both shift indices by 3 because 0, 1 and 2 are reserved for padding, start and unknown.
 6. **Next-word accuracy is a hard metric.** With a vocabulary of thousands of words, softmax accuracy stays low even for a decent language model. Perplexity or top-k accuracy is more informative.
+7. **`prediction.ipynb` naming.** The one-hot encoder is loaded into a variable called `label_encoder_geo`. It works (it is the `OneHotEncoder`), but the name is misleading.
+8. **Tuning wrapper argument.** `hyperparametertuningann.ipynb` passes `build_fn=` to `KerasClassifier`; current scikeras expects `model=` and warns that `build_fn` will raise an error in a future release.
+9. **Tuning re-saves the preprocessing pickles.** The tuning notebook overwrites `label_encoder_gender.pkl`, `onehot_encoder_geo.pkl` and `scaler.pkl` with encoders fitted on the full dataset, while the churn app expects the ones from `experiments.ipynb`.
 
 ## Running the Streamlit apps from this repo
 
@@ -79,5 +82,5 @@ streamlit run app.py
 ---
 
 <!-- footnav -->
-**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Gap analysis](./GAP_ANALYSIS.md)
+**[← Back to README](../README.md)** · [Docs map](./README.md) · ← Prev: [Gap analysis](./GAP_ANALYSIS.md) · Next: [Reference course worked examples](./REFERENCE_COURSE_WORKED_EXAMPLES.md) →
 <!-- /footnav -->
