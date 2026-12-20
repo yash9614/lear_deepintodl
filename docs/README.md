@@ -23,6 +23,10 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | Map this repo to the source repo of the notes | [Reference repo map](./REFERENCE_REPO_MAP.md) | Keras → PyTorch table and how to run the Streamlit apps |
 | Redo the reference course's hand calculations | [Reference course worked examples](./REFERENCE_COURSE_WORKED_EXAMPLES.md) | 17 sections: forward pass, backprop, BPTT, LSTM gates, self-attention, positional encoding, LayerNorm, masks, with script 17 |
 | Inspect the reference notebooks' param counts, bugs & PyTorch versions | [Reference notebooks deep dive](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md) | Shape/param tables, `to_categorical` vs sparse CE, IMDB `+3` fix, temperature/top-k, Streamlit caching, PyTorch equivalents, script 18 |
+| **Modern vision (detection, segmentation, ViT)** | [Modern Vision](./MODERN_VISION.md) | Object detection, segmentation, Vision Transformers beyond basic CNNs |
+| **Deeper diffusion models** | [Diffusion Models](./DIFFUSION_MODELS.md) | DDPM, score-based, latent diffusion, classifier-free guidance |
+| **Large-scale training systems** | [Large-Scale Training](./LARGE_SCALE_TRAINING.md) | Mixed precision, gradient accumulation, DDP, FSDP |
+| **Production MLOps** | [Production MLOps](./PRODUCTION_MLOPS.md) | Serving, monitoring, drift, reproducibility, feature stores |
 
 ## How the docs fit together
 
@@ -35,6 +39,7 @@ flowchart LR
     B["Book notes<br/>chapter depth"] --> C
     C --> N["Must-know checklist<br/>can I explain it?"]
     N --> Q["Interview Q&A<br/>say it out loud"]
+    R --> ADV["Advanced notes<br/>vision, diffusion, systems, MLOps"]
 ```
 
 Cross-links go **down the page, not sideways**: a doc links to the doc that owns the detail instead of repeating it. For example, the cheat sheet states the Adam update in one line and links to [DL_MATH §7](./DL_MATH.md#7-gradient-descent-momentum-and-adam) for the bias-correction argument.
@@ -47,6 +52,7 @@ Cross-links go **down the page, not sideways**: a doc links to the doc that owns
 | **Interview in a week** | Must-know (find the gaps) → cheat sheet for each gap → Interview Q&A parts A–C → Diagrams 25, 33 (debugging) |
 | **Theory first** | Math notation box → Math §1–15 → book notes 01–06 → Math §16–20 |
 | **Just the book** | [Book notes index](./pdf_notes/fundamentals_of_dl/README.md); every chapter ends with links to the cheat sheet, math, diagrams, code and questions |
+| **Close industry gaps** | After Phase 5: [Modern Vision](./MODERN_VISION.md) · After Phase 8: [Diffusion Models](./DIFFUSION_MODELS.md) · After Phase 2/9: [Large-Scale Training](./LARGE_SCALE_TRAINING.md) and [Production MLOps](./PRODUCTION_MLOPS.md) |
 
 ## Conventions (the same everywhere)
 
