@@ -10,6 +10,8 @@ A phase-by-phase path from prerequisites to deploying models, built on the mater
 
 **Quick links:** [Concepts cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) · [Math for DL](docs/DL_MATH.md) · [Must-know concepts](docs/MUST_KNOW_CONCEPTS.md) · [Diagrams](docs/DL_DIAGRAMS.md) · [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) · [Concept code](concepts_code/README.md) · [Resources](docs/RESOURCES.md)
 
+**Advanced notes (addressing industry gaps):** [Modern Vision](docs/MODERN_VISION.md) · [Diffusion Models](docs/DIFFUSION_MODELS.md) · [Large-Scale Training](docs/LARGE_SCALE_TRAINING.md) · [Production MLOps](docs/PRODUCTION_MLOPS.md)
+
 ## Contents
 
 - [Roadmap at a glance](#roadmap-at-a-glance)
@@ -24,6 +26,7 @@ A phase-by-phase path from prerequisites to deploying models, built on the mater
 - [Phase 8: Generative models](#phase-8-generative-models)
 - [Phase 9: Evaluation, deployment and MLOps basics](#phase-9-evaluation-deployment-and-mlops-basics)
 - [Phase 10: Capstone and interview prep](#phase-10-capstone-and-interview-prep)
+- [Advanced reading (industry gaps)](#advanced-reading-industry-gaps)
 - [Companion reading: Fundamentals of Deep Learning](#companion-reading-fundamentals-of-deep-learning)
 - [Progress tracker](#progress-tracker)
 
@@ -128,6 +131,8 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 **Mini-project:** learning-rate range test plus OneCycle on FashionMNIST; plot loss vs LR.
 
+**Advanced:** [Large-Scale Training](docs/LARGE_SCALE_TRAINING.md) (mixed precision, gradient accumulation, DDP, FSDP).
+
 ---
 
 ## Phase 3: Regularization and tuning
@@ -169,6 +174,8 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 **Mini-project:** a CIFAR-10 CNN reaching 80%+ test accuracy with augmentation and a small ResNet.
 
+**Advanced:** [Modern Vision](docs/MODERN_VISION.md) (detection, segmentation, Vision Transformers).
+
 ---
 
 ## Phase 5: Transfer learning
@@ -187,6 +194,8 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 - [ ] I can explain why the input must be resized and normalized like ImageNet.
 
 **Mini-project:** classify your own photos (3-5 classes, 50-100 images each) with a fine-tuned ResNet18 and report per-class precision and recall.
+
+**Advanced:** [Modern Vision](docs/MODERN_VISION.md).
 
 ---
 
@@ -248,6 +257,8 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 **Mini-project:** a convolutional VAE on MNIST; show reconstructions and a grid of samples from the prior.
 
+**Advanced:** [Diffusion Models](docs/DIFFUSION_MODELS.md) (DDPM, latent diffusion, classifier-free guidance).
+
 ---
 
 ## Phase 9: Evaluation, deployment and MLOps basics
@@ -268,6 +279,8 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 **Mini-project:** deploy the Phase 1 or Phase 5 model behind FastAPI with input validation, a Dockerfile, and a README.
 
+**Advanced:** [Production MLOps](docs/PRODUCTION_MLOPS.md) (monitoring, drift, serving options, feature stores) and [Large-Scale Training](docs/LARGE_SCALE_TRAINING.md).
+
 ---
 
 ## Phase 10: Capstone and interview prep
@@ -286,20 +299,22 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 ---
 
+## Advanced reading (industry gaps)
+
+These notes address common gaps for stronger industry readiness and interview depth:
+
+| Gap | Note | When to read |
+|-----|------|--------------|
+| Modern vision beyond CNNs | [MODERN_VISION.md](docs/MODERN_VISION.md) | After Phase 5 |
+| Current diffusion practices | [DIFFUSION_MODELS.md](docs/DIFFUSION_MODELS.md) | After Phase 8 |
+| Large-scale training systems | [LARGE_SCALE_TRAINING.md](docs/LARGE_SCALE_TRAINING.md) | After Phase 2 or 9 |
+| Production MLOps | [PRODUCTION_MLOPS.md](docs/PRODUCTION_MLOPS.md) | After Phase 9 |
+
+---
+
 ## Companion reading: *Fundamentals of Deep Learning*
 
-Chapter-by-chapter notes on the book (Buduma, Buduma, Papa; O'Reilly, 2nd ed.) are in [docs/pdf_notes/fundamentals_of_dl/](docs/pdf_notes/fundamentals_of_dl/README.md). Read the matching chapter alongside each phase:
-
-| Phase | Book chapter notes | Extra practice added with them |
-|---|---|---|
-| 0 Prerequisites | [1 Linear algebra](docs/pdf_notes/fundamentals_of_dl/01_linear_algebra.md) · [2 Probability](docs/pdf_notes/fundamentals_of_dl/02_probability.md) | [DL_MATH §17, §19](docs/DL_MATH.md#17-information-theory-and-bayes-in-one-page) |
-| 1 Neural networks | [3 The neural network](docs/pdf_notes/fundamentals_of_dl/03_neural_network.md) · [4 Training feed-forward nets](docs/pdf_notes/fundamentals_of_dl/04_training_feedforward_networks.md) · [5 PyTorch](docs/pdf_notes/fundamentals_of_dl/05_pytorch.md) | Interview Part D, D1 |
-| 2 Optimization | [6 Beyond gradient descent](docs/pdf_notes/fundamentals_of_dl/06_beyond_gradient_descent.md) | [script 14](concepts_code/14_loss_landscape_and_momentum.py), [diagram 35](docs/DL_DIAGRAMS.md#35-why-training-is-hard-and-what-fixes-it) |
-| 3 Regularization and tuning | [4 (overfitting section)](docs/pdf_notes/fundamentals_of_dl/04_training_feedforward_networks.md) | Must-know #46 |
-| 4 CNNs · 5 Transfer learning | [7 Convolutional networks](docs/pdf_notes/fundamentals_of_dl/07_convolutional_neural_networks.md) | [diagram 36](docs/DL_DIAGRAMS.md#36-neural-style-transfer-gram-matrix-losses) |
-| 6 Sequence models · 7 Transformers | [8 Embeddings](docs/pdf_notes/fundamentals_of_dl/08_embeddings_and_representation_learning.md) · [9 Sequence analysis](docs/pdf_notes/fundamentals_of_dl/09_models_for_sequence_analysis.md) | [diagram 39](docs/DL_DIAGRAMS.md#39-beam-search-expand-and-prune) |
-| 8 Generative models | [10 Generative models](docs/pdf_notes/fundamentals_of_dl/10_generative_models.md) | [script 16](concepts_code/16_score_matching_and_langevin.py), [diagram 40](docs/DL_DIAGRAMS.md#40-three-families-of-generative-models) |
-| 9 Evaluation and MLOps | [11 Interpretability](docs/pdf_notes/fundamentals_of_dl/11_interpretability.md) | [script 15](concepts_code/15_interpretability_permutation_and_pdp.py) |
+Chapter-by-chapter notes on the book (Buduma, Buduma, Papa; O'Reilly, 2nd ed.) are in [docs/pdf_notes/fundamentals_of_dl/](docs/pdf_notes/fundamentals_of_dl/README.md). Read the matching chapter alongside each phase.
 
 ---
 
@@ -321,7 +336,7 @@ Chapter-by-chapter notes on the book (Buduma, Buduma, Papa; O'Reilly, 2nd ed.) a
 
 Change ⬜ to ✅ as you finish each phase.
 
-*Last updated: 2026-12-14*
+*Last updated: 2026-12-21*
 
 ---
 
