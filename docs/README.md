@@ -23,6 +23,7 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | Map this repo to the source repo of the notes | [Reference repo map](./REFERENCE_REPO_MAP.md) | Keras → PyTorch table and how to run the Streamlit apps |
 | Redo the reference course's hand calculations | [Reference course worked examples](./REFERENCE_COURSE_WORKED_EXAMPLES.md) | 17 sections: forward pass, backprop, BPTT, LSTM gates, self-attention, positional encoding, LayerNorm, masks, with script 17 |
 | Inspect the reference notebooks' param counts, bugs & PyTorch versions | [Reference notebooks deep dive](./REFERENCE_NOTEBOOKS_DEEP_DIVE.md) | Shape/param tables, `to_categorical` vs sparse CE, IMDB `+3` fix, temperature/top-k, Streamlit caching, PyTorch equivalents, script 18 |
+| Review interview questions from a 2020 Q&A compilation | [Interview Q&A, Section D6](./DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation) | Questions 214–237, with corrections to outdated 2020 answers; [Diagrams 44–48](./DL_DIAGRAMS.md#44-valid-vs-same-padding-and-a-filter-larger-than-the-input) and script 19 |
 | **Modern vision (detection, segmentation, ViT)** | [Modern Vision](./MODERN_VISION.md) | Object detection, segmentation, Vision Transformers beyond basic CNNs |
 | **Deeper diffusion models** | [Diffusion Models](./DIFFUSION_MODELS.md) | DDPM, score-based, latent diffusion, classifier-free guidance |
 | **Large-scale training systems** | [Large-Scale Training](./LARGE_SCALE_TRAINING.md) | Mixed precision, gradient accumulation, DDP, FSDP |

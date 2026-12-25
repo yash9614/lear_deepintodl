@@ -55,6 +55,11 @@ All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders native
 41. [Choosing an interpretability method](#41-choosing-an-interpretability-method)
 42. [Reference-notebook artifact and leakage checklist](#42-reference-notebook-artifact-and-leakage-checklist)
 43. [Normalization axes: BatchNorm vs LayerNorm vs GroupNorm](#43-normalization-axes-batchnorm-vs-layernorm-vs-groupnorm)
+44. [Valid vs same padding, and a filter larger than the input](#44-valid-vs-same-padding-and-a-filter-larger-than-the-input)
+45. [LSTM cell state vs hidden state](#45-lstm-cell-state-vs-hidden-state)
+46. [Hard vs soft parameter sharing](#46-hard-vs-soft-parameter-sharing)
+47. [Static vs contextual word embeddings](#47-static-vs-contextual-word-embeddings)
+48. [GAN variants by what conditions the generator](#48-gan-variants-by-what-conditions-the-generator)
 
 ---
 
@@ -862,6 +867,87 @@ flowchart TD
     GN -.-> EX["G = 1 -> LayerNorm<br/>G = C -> InstanceNorm"]
     classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
     class Q1,Q2 decision
+```
+
+---
+
+# Part 5: From a 2020 interview Q&A compilation (44–48)
+
+Diagrams 44–48 go with [Interview Q&A Section D6](./DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation) (questions 214–237).
+
+## 44. Valid vs same padding, and a filter larger than the input
+
+Output size is $\left\lfloor (n + 2p - k)/s \right\rfloor + 1$. Examples use a $5\times5$ input and stride 1 ([D6 Q217](./DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation)).
+
+```mermaid
+flowchart TD
+    IN["Input 5 x 5"] --> K{"Kernel size vs input"}
+    K -- "3 x 3, valid (p = 0)" --> V["Output 3 x 3<br/>n - k + 1"]
+    K -- "3 x 3, same (p = 1)" --> S["Output 5 x 5<br/>same size as input"]
+    K -- "7 x 7, valid (p = 0)" --> BAD["5 - 7 + 1 = -1<br/>not defined"]
+    BAD --> P1["Add p = 1: padded 7 x 7<br/>output 1 x 1"]
+    BAD --> P3["Add p = 3 (same): padded 11 x 11<br/>output 5 x 5"]
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class K decision
+```
+
+## 45. LSTM cell state vs hidden state
+
+The cell state is the additive memory; the hidden state is the gated output ([D6 Q218](./DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation)).
+
+```mermaid
+flowchart LR
+    CP["Cell state c(t-1)"] --> FG["x forget gate f(t)"]
+    FG --> ADD["+"]
+    IG["Input gate i(t) x candidate"] --> ADD
+    ADD --> CT["Cell state c(t)<br/>long-term memory,<br/>additive path for gradients"]
+    CT --> TH["tanh"]
+    TH --> OG["x output gate o(t)"]
+    OG --> HT["Hidden state h(t)<br/>exposed output to next layer<br/>and next step"]
+    HT -.-> NX["Next step gates use h(t-1)"]
+```
+
+## 46. Hard vs soft parameter sharing
+
+Both share information across tasks. Soft sharing does not mean training one task at a time ([D6 Q225](./DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation)).
+
+```mermaid
+flowchart TD
+    MT["Multi-task learning"] --> H["Hard sharing"]
+    MT --> SO["Soft sharing"]
+    H --> HS["One shared trunk<br/>one head per task<br/>trunk updated by sum of losses"]
+    SO --> SS["Separate model per task<br/>penalty keeps corresponding<br/>weights close"]
+    MT -.-> NO["Not sharing: train each task<br/>on its own model, independently"]
+```
+
+## 47. Static vs contextual word embeddings
+
+One vector per word type, or one vector per occurrence ([D6 Q226](./DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation)).
+
+```mermaid
+flowchart TD
+    W["Word 'bank' in two sentences"] --> ST["Static: word2vec, GloVe, fastText"]
+    W --> CX["Contextual: ELMo, BERT, later Transformers"]
+    ST --> SV["One vector per word type<br/>river bank = bank account"]
+    CX --> CV["One vector per occurrence<br/>computed from surrounding words<br/>two senses get different vectors"]
+    SV -.-> AD["Can still be trained on your corpus<br/>or loaded and fine-tuned"]
+```
+
+## 48. GAN variants by what conditions the generator
+
+What the generator receives decides the variant ([D6 Q236](./DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation)).
+
+```mermaid
+flowchart TD
+    G["Generator input"] --> Z["Noise only"]
+    G --> L["Noise + class label"]
+    G --> I["Input image"]
+    Z --> GAN["Plain GAN<br/>random samples from p(x)"]
+    Z --> PG["Progressive growing<br/>start low resolution,<br/>add layers over training"]
+    L --> CG["Conditional GAN<br/>choose the class, models p(x given y)"]
+    I --> P2P["pix2pix<br/>paired image-to-image translation"]
+    I --> CY["CycleGAN<br/>unpaired domains,<br/>cycle-consistency loss"]
+    I --> SR["Super-resolution<br/>low resolution to high resolution"]
 ```
 
 ---

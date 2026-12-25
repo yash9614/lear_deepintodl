@@ -2,6 +2,14 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 8 (2026-12-25): interview Q&A from a 2020 compilation (DL only)
+
+Source: a 2020 data-science interview Q&A compilation. Only the Deep Learning section and the deep-learning questions in Miscellaneous were used. No PDF or extracted text was committed.
+
+- Added [Interview Q&A D6](./docs/DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation): questions 214–237 (24 questions; 237 in the file). Topics already answered elsewhere were not repeated.
+- Added [Diagrams 44–48](./docs/DL_DIAGRAMS.md#44-valid-vs-same-padding-and-a-filter-larger-than-the-input): padding, LSTM cell vs hidden state, hard vs soft parameter sharing, static vs contextual embeddings, GAN variants.
+- New [concepts_code/19_interview_qa_pdf_verified.py](./concepts_code/19_interview_qa_pdf_verified.py) checks the D6 claims (19 scripts total).
+
 ### Update 7 (2026-12-18): book depth (*Fundamentals of Deep Learning*) & reference-notebooks deep dive
 
 Sources: *Fundamentals of Deep Learning* (2nd ed., chapters 4, 7, 8, 10) and the 7 Keras notebooks + 3 Streamlit apps in `Nrish_Karik_SataDience/DL/`. No PDFs or extracted text were committed.

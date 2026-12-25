@@ -98,6 +98,7 @@ Each document has one job; they link to each other instead of repeating. Full gu
 | [Diagrams](docs/DL_DIAGRAMS.md) | Pictures of processes, architectures and decisions | 43 diagrams |
 | [Must-know concepts](docs/MUST_KNOW_CONCEPTS.md) | Self-test checklist, one line each | 50 items (40 core + 10 book extras) |
 | [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) | Practise answering out loud | 213 questions (A 73 · B 60 · C 40 · D 40) |
+| [Interview Q&A, Section D6](docs/DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation) | Questions 214–237 from a 2020 interview compilation, with outdated claims corrected | 24 questions; diagrams 44–48; script 19 |
 | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) | Chapter-level depth, each linked back to the sections above | 11 chapters |
 | [Resources](docs/RESOURCES.md) | Free books, courses, papers, compute | checked links |
 | [Gap analysis](docs/GAP_ANALYSIS.md) · [CHANGELOG](CHANGELOG.md) | What is covered, bugs found and fixed, history of each update | |
@@ -181,6 +182,7 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 | 16 | [score_matching_and_langevin](concepts_code/16_score_matching_and_langevin.py) | Score function, Langevin dynamics, denoising score matching |
 | 17 | [reference_course_worked_examples](concepts_code/17_reference_course_worked_examples.py) | Reference-course hand calculations (forward pass, LSTM gates, self-attention, PE, LayerNorm, masks) |
 | 18 | [book_and_ref_notebooks_verified](concepts_code/18_book_and_ref_notebooks_verified.py) | Reference-notebook param counts, sparse CE, IMDB fix, top-k, Delta Rule, GroupNorm, sparse KL, GAN/VAE math |
+| 19 | [interview_qa_pdf_verified](concepts_code/19_interview_qa_pdf_verified.py) | Checks for Interview Q&A D6: sigmoid vs ReLU gradients, identical init, conv/LSTM/GRU parameter counts, padding, dropout scaling, softmax + CE gradient |
 
 ```bash
 pip install -r concepts_code/requirements.txt
