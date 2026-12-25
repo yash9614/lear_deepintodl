@@ -60,6 +60,10 @@ All diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders native
 46. [Hard vs soft parameter sharing](#46-hard-vs-soft-parameter-sharing)
 47. [Static vs contextual word embeddings](#47-static-vs-contextual-word-embeddings)
 48. [GAN variants by what conditions the generator](#48-gan-variants-by-what-conditions-the-generator)
+49. [DDPM: forward noising, training and ancestral sampling](#49-ddpm-forward-noising-training-and-ancestral-sampling)
+50. [LoRA: frozen weights plus a low-rank update](#50-lora-frozen-weights-plus-a-low-rank-update)
+51. [Experiment tracking loop](#51-experiment-tracking-loop)
+52. [Capstone: SMS spam classifier pipeline](#52-capstone-sms-spam-classifier-pipeline)
 
 ---
 
@@ -351,12 +355,12 @@ flowchart LR
 flowchart TD
     ROOT["lear_deepintodl"] --> START["README.md and ROADMAP.md"]
     ROOT --> DOCS["docs/: cheat sheet, math,<br/>diagrams, interview Q&A, book<br/>notes"]
-    ROOT --> CC["concepts_code/: 19 runnable demos"]
+    ROOT --> CC["concepts_code/: 20 runnable demos"]
     ROOT --> EX["Exercise folders: PyTorch,<br/>NeuralNetworks,<br/>Model_Optimization_*, CNN,<br/>Transformers"]
     ROOT --> CS["colab_solutions/: 10 Colab-ready<br/>notebooks"]
     ROOT --> KN["Krish_Naik_Bootcamp_DL/: original<br/>notes, quizzes, Streamlit apps"]
     ROOT --> SS["SelfStudy_IndustryCV_VisualSort/:<br/>transfer-learning study"]
-    ROOT --> MISC["DL_Takeaways_CH7-13 PDFs, gpt2<br/>notebook, extras"]
+    ROOT --> MISC["gpt2 notebook, extras<br/>takeaways CH7-13 in release"]
 ```
 
 
@@ -948,6 +952,77 @@ flowchart TD
     I --> P2P["pix2pix<br/>paired image-to-image translation"]
     I --> CY["CycleGAN<br/>unpaired domains,<br/>cycle-consistency loss"]
     I --> SR["Super-resolution<br/>low resolution to high resolution"]
+```
+
+---
+
+# Part 6: Review suggestions: diffusion, LoRA, tracking and capstone (49–52)
+
+## 49. DDPM: forward noising, training and ancestral sampling
+
+Goes with [concepts_code/20_ddpm_toy.py](../concepts_code/20_ddpm_toy.py) and the [diffusion notes](./DIFFUSION_MODELS.md#hands-on-train-a-tiny-ddpm-on-2-d-data).
+
+```mermaid
+flowchart LR
+    X0["Data x0<br/>8 Gaussians on a ring"] --> FW["Forward: add noise<br/>x_t = sqrt(a_bar) x0 + sqrt(1 - a_bar) eps"]
+    T["Random step t"] --> FW
+    FW --> NET["Noise predictor<br/>MLP + time embedding"]
+    T --> NET
+    NET --> L["Loss: ||eps - eps_theta(x_t, t)||^2"]
+    L -.-> TR["Trained model"]
+    N["x_T ~ N(0, I)"] --> RV["Reverse step t -> t-1<br/>subtract predicted noise,<br/>add small noise"]
+    TR --> RV
+    RV --> RV
+    RV --> OUT["x_0: samples on the ring"]
+```
+
+## 50. LoRA: frozen weights plus a low-rank update
+
+Goes with the [LoRA lab](../LLM_PEFT_Exercise/README.md).
+
+```mermaid
+flowchart LR
+    X["Input x"] --> W["Frozen weight W<br/>(d x k)"]
+    X --> A["Trainable A<br/>(r x k), r << d"]
+    A --> B["Trainable B<br/>(d x r), starts at 0"]
+    W --> S["Output = W x + (alpha / r) B A x"]
+    B --> S
+    S --> M["Merge after training:<br/>W' = W + (alpha / r) B A"]
+```
+
+## 51. Experiment tracking loop
+
+Goes with [Experiment tracking](./EXPERIMENT_TRACKING.md).
+
+```mermaid
+flowchart LR
+    C["Config: lr, batch size,<br/>seed, LoRA rank"] --> RUN["Training run"]
+    RUN --> LOG["mlflow.log_params<br/>mlflow.log_metric (per epoch)<br/>log artifacts and model"]
+    LOG --> DB[("Local SQLite store<br/>mlflow.db")]
+    DB --> UI["mlflow ui<br/>compare runs side by side"]
+    UI --> Q{"Better than<br/>the last run?"}
+    Q -- yes --> KEEP["Keep config,<br/>save model with run"]
+    Q -- no --> C
+    classDef decision fill:#fff4d6,stroke:#c99a00,color:#222
+    class Q decision
+```
+
+## 52. Capstone: SMS spam classifier pipeline
+
+Goes with the [capstone](../Capstone_Spam_LoRA/README.md).
+
+```mermaid
+flowchart TD
+    D["SMS Spam Collection<br/>5,573 messages"] --> SP["Stratified split<br/>train 70% / val 10% / test 20%"]
+    SP --> B["Baseline:<br/>TF-IDF + logistic regression"]
+    SP --> F["DistilBERT frozen<br/>+ head"]
+    SP --> LO["DistilBERT + LoRA<br/>q_lin, v_lin"]
+    B --> TH["Pick threshold on validation<br/>(best spam F1)"]
+    F --> TH
+    LO --> TH
+    TH --> TE["Test metrics: accuracy, precision,<br/>recall, F1, ROC-AUC, PR-AUC"]
+    TE --> ML["MLflow: one run per model"]
+    LO --> APP["Streamlit app"]
 ```
 
 ---

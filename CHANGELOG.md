@@ -2,6 +2,16 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 9 (2026-12-25): review suggestions (diffusion demo, LoRA lab, MLflow tracking, root environment, capstone, housekeeping)
+
+- New [concepts_code/20_ddpm_toy.py](./concepts_code/20_ddpm_toy.py): tiny DDPM on a ring of 8 Gaussians, with a hands-on section in [Diffusion Models](./docs/DIFFUSION_MODELS.md#hands-on-train-a-tiny-ddpm-on-2-d-data).
+- New [LoRA instruction-tuning lab](./LLM_PEFT_Exercise/README.md): exercise and solution notebooks plus a script, comparing LoRA with full fine-tuning on distilgpt2.
+- Experiment tracking with local MLflow (SQLite): cells appended to the [neural networks clean solution](./NeuralNetworks_PyTorch_Exercise/Neural_Networks_PyTorch_Solutions_Clean.ipynb), logging in the LoRA lab and the capstone, and the guide [EXPERIMENT_TRACKING.md](./docs/EXPERIMENT_TRACKING.md).
+- Root [pyproject.toml](./pyproject.toml) with extras `core`, `notebooks`, `nlp`, `tracking`, `apps`, and [uv.lock](./uv.lock).
+- New [capstone](./Capstone_Spam_LoRA/README.md): SMS spam classifier, TF-IDF baseline vs frozen DistilBERT vs DistilBERT + LoRA, validation-tuned threshold, MLflow, Streamlit app.
+- Removed the Office lock file `~$epLearning.docx`. Large files are listed with options in [LARGE_FILES.md](./docs/LARGE_FILES.md); none were moved or deleted.
+- Added [Diagrams 49–52](./docs/DL_DIAGRAMS.md#49-ddpm-forward-noising-training-and-ancestral-sampling) and [Interview Q&A D7](./docs/DL_INTERVIEW_QUESTIONS.md#d7-diffusion-training-lorapeft-and-experiment-tracking) (questions 238–243). Counts updated to 243 questions, 52 diagrams and 20 scripts.
+
 ### Update 8 (2026-12-25): interview Q&A from a 2020 compilation (DL only)
 
 Source: a 2020 data-science interview Q&A compilation. Only the Deep Learning section and the deep-learning questions in Miscellaneous were used. No PDF or extracted text was committed.

@@ -15,10 +15,10 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | Look up an idea, its formula and its usual bug | [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) | 28 short sections: idea → formula → gotchas → where to practice |
 | See *why* a formula is true | [Math for DL](./DL_MATH.md) | 20 sections of short derivations (backprop, softmax + CE, Adam, attention, ELBO, Hessian, score matching) |
 | Test myself on the essentials | [Must-know concepts](./MUST_KNOW_CONCEPTS.md) | 50-item tick-box list; each item is one line plus a link to the explanation |
-| See a picture of a process or a decision | [Diagrams](./DL_DIAGRAMS.md) | 48 Mermaid diagrams (flows, architectures, "what to do when" trees) |
-| Practise answering questions | [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) | 237 questions in four parts plus Section D6, with short spoken-length answers |
+| See a picture of a process or a decision | [Diagrams](./DL_DIAGRAMS.md) | 52 Mermaid diagrams (flows, architectures, "what to do when" trees) |
+| Practise answering questions | [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) | 243 questions in four parts plus Sections D6–D7, with short spoken-length answers |
 | Read one book chapter in depth | [Book notes](./pdf_notes/fundamentals_of_dl/README.md) | Chapters 1–11 of *Fundamentals of Deep Learning*, each mapped back to the sections above |
-| Run something and watch it work | [concepts_code](../concepts_code/README.md) | 19 CPU-only PyTorch/NumPy scripts, one concept each |
+| Run something and watch it work | [concepts_code](../concepts_code/README.md) | 20 CPU-only PyTorch/NumPy scripts, one concept each |
 | Find a free book, course or paper | [Resources](./RESOURCES.md) | Checked links, grouped by roadmap phase |
 | Understand what was added and what was fixed | [Gap analysis](./GAP_ANALYSIS.md) · [CHANGELOG](../CHANGELOG.md) | Coverage matrix, bugs found in notebooks, per-round change history |
 | Map this repo to the source repo of the notes | [Reference repo map](./REFERENCE_REPO_MAP.md) | Keras → PyTorch table and how to run the Streamlit apps |
@@ -29,6 +29,10 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | **Deeper diffusion models** | [Diffusion Models](./DIFFUSION_MODELS.md) | DDPM, score-based, latent diffusion, classifier-free guidance |
 | **Large-scale training systems** | [Large-Scale Training](./LARGE_SCALE_TRAINING.md) | Mixed precision, gradient accumulation, DDP, FSDP |
 | **Production MLOps** | [Production MLOps](./PRODUCTION_MLOPS.md) | Serving, monitoring, drift, reproducibility, feature stores |
+| Track experiments | [Experiment tracking](./EXPERIMENT_TRACKING.md) | Local MLflow with SQLite: params, metrics, artifacts, models, `mlflow ui` |
+| Practise LoRA fine-tuning | [LoRA lab](../LLM_PEFT_Exercise/README.md) | Instruction tuning on distilgpt2, trainable-parameter comparison, perplexity and exact match |
+| Do the capstone | [SMS spam capstone](../Capstone_Spam_LoRA/README.md) | Spec, success criteria, measured results, Streamlit demo |
+| Decide what to do with large files | [Large files](./LARGE_FILES.md) | Which large files moved to the GitHub Release, and what was left in place |
 
 ## How the docs fit together
 
@@ -63,7 +67,7 @@ Cross-links go **down the page, not sideways**: a doc links to the doc that owns
 - **Notation** is defined once, in the [DL_MATH notation box](./DL_MATH.md#notation-used-in-this-repo): $\eta$ learning rate, $\beta$ momentum, $p$ dropout *drop* probability, $\epsilon$ small constant.
 - **Math** uses GitHub-rendered `$...$` and `$$...$$` only.
 - **Diagrams** are Mermaid; yellow diamonds are decisions, dotted arrows point to where to practise.
-- **Numbering:** cheat sheet §1–28, math §1–20, diagrams 1–48, must-know 1–50, interview questions A/B/C/D. Links use these numbers, so they are stable; new material is appended, not renumbered.
+- **Numbering:** cheat sheet §1–28, math §1–20, diagrams 1–52, must-know 1–50, interview questions A/B/C/D. Links use these numbers, so they are stable; new material is appended, not renumbered.
 - **Code pointers** always name the file (for example `14_loss_landscape_and_momentum.py`), and each script's docstring links back to the doc section it supports.
 
 ---

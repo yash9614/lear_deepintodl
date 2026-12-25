@@ -208,7 +208,7 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 **In this repo**
 - Apps: [simple_rnn_imdb](Krish_Naik_Bootcamp_DL/simple_rnn_imdb), [lstm_next_word](Krish_Naik_Bootcamp_DL/lstm_next_word) (Keras; source notebooks in the [reference repo](docs/REFERENCE_REPO_MAP.md))
 - Code: [06_rnn_lstm_gru_pytorch.py](concepts_code/06_rnn_lstm_gru_pytorch.py), [12_word_embeddings_skipgram.py](concepts_code/12_word_embeddings_skipgram.py)
-- Docs: [Cheat sheet §9, §22](docs/DL_CONCEPTS_CHEATSHEET.md#9-embeddings-and-sequence-models-rnn-lstm-gru), [Math §10](docs/DL_MATH.md#10-rnn-and-lstm-equations), [Diagrams 9-11](docs/DL_DIAGRAMS.md#9-text-pipeline-for-rnnlstm-models), [DL_Takeaways_CH12.pdf](DL_Takeaways_CH12.pdf)
+- Docs: [Cheat sheet §9, §22](docs/DL_CONCEPTS_CHEATSHEET.md#9-embeddings-and-sequence-models-rnn-lstm-gru), [Math §10](docs/DL_MATH.md#10-rnn-and-lstm-equations), [Diagrams 9-11](docs/DL_DIAGRAMS.md#9-text-pipeline-for-rnnlstm-models), [DL_Takeaways_CH12.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH12.pdf)
 
 **Checklist**
 - [ ] I can write the LSTM gate equations and explain the additive cell-state update.
@@ -227,6 +227,7 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 **In this repo**
 - Notebooks: [Transformers_Solutions_Clean.ipynb](Transformers_Exercise/Transformers_Solutions_Clean.ipynb), [bert_spam_classification.ipynb](Download%20files/bert_spam_classification.ipynb), [gpt2_next_word_prediction.ipynb](gpt2_next_word_prediction.ipynb)
+- LoRA lab: [LLM_PEFT_Exercise](LLM_PEFT_Exercise/README.md) (exercise + solution notebooks, script; instruction tuning on distilgpt2)
 - Code: [07_seq2seq_attention.py](concepts_code/07_seq2seq_attention.py), [08_transformer_from_scratch.py](concepts_code/08_transformer_from_scratch.py)
 - Docs: [TRANSFORMERS_IN_DEPTH.md](Krish_Naik_Bootcamp_DL/TRANSFORMERS_IN_DEPTH.md), [Cheat sheet §10-11](docs/DL_CONCEPTS_CHEATSHEET.md#11-transformers-and-fine-tuning), [Math §11-12](docs/DL_MATH.md#11-scaled-dot-product-attention), [Diagrams 12-14, 20](docs/DL_DIAGRAMS.md#13-transformer-encoder-block)
 
@@ -248,6 +249,7 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 **In this repo**
 - Code: [09_autoencoder_and_vae.py](concepts_code/09_autoencoder_and_vae.py), [10_gan_1d.py](concepts_code/10_gan_1d.py)
+- Diffusion demo: [20_ddpm_toy.py](concepts_code/20_ddpm_toy.py) (forward noising, noise-prediction loss, ancestral sampling)
 - Docs: [GENERATIVE_AND_INTERPRETABILITY.md](Krish_Naik_Bootcamp_DL/GENERATIVE_AND_INTERPRETABILITY.md), [Cheat sheet §19-20](docs/DL_CONCEPTS_CHEATSHEET.md#19-autoencoders-and-vaes), [Math §14-15](docs/DL_MATH.md#14-kl-divergence-and-the-vae-elbo), [Diagrams 18-19](docs/DL_DIAGRAMS.md#18-variational-autoencoder)
 
 **Checklist**
@@ -269,6 +271,7 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 **In this repo**
 - Code: [11_metrics_and_overfitting.py](concepts_code/11_metrics_and_overfitting.py), [13_save_load_and_deploy_basics.py](concepts_code/13_save_load_and_deploy_basics.py)
+- Tracking: [Experiment tracking with MLflow](docs/EXPERIMENT_TRACKING.md)
 - Apps: [ann_churn](Krish_Naik_Bootcamp_DL/ann_churn), [simple_rnn_imdb](Krish_Naik_Bootcamp_DL/simple_rnn_imdb), [lstm_next_word](Krish_Naik_Bootcamp_DL/lstm_next_word)
 - Docs: [Cheat sheet §21, §23-24](docs/DL_CONCEPTS_CHEATSHEET.md#21-evaluation-metrics-and-class-imbalance), [Diagrams 15, 21](docs/DL_DIAGRAMS.md#15-tabular-ann-deployment-flow), [INDUSTRY_PRACTICAL_PATTERNS.md](Krish_Naik_Bootcamp_DL/INDUSTRY_PRACTICAL_PATTERNS.md)
 
@@ -296,6 +299,7 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 - [ ] I scored 90%+ on [QUIZ.md](Krish_Naik_Bootcamp_DL/QUIZ.md).
 
 **Capstone ideas:** document classifier with a fine-tuned Transformer and a RAG-style search demo; defect detection with transfer learning; demand forecasting with an LSTM vs a gradient-boosting baseline.
+- Worked capstone: [SMS spam classifier with LoRA, MLflow and Streamlit](Capstone_Spam_LoRA/README.md) (spec, success criteria, measured results)
 
 ---
 

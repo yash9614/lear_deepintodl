@@ -1,14 +1,14 @@
 # lear_deepintodl
 
-**A hands-on deep learning study repo:** one roadmap, concept notes with formulas and diagrams, solved PyTorch notebooks, 19 runnable concept scripts, and 237 interview questions with answers.
+**A hands-on deep learning study repo:** one roadmap, concept notes with formulas and diagrams, solved PyTorch notebooks, 20 runnable concept scripts, and 243 interview questions with answers.
 
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20demos-EE4C2C?logo=pytorch&logoColor=white)
 ![Roadmap](https://img.shields.io/badge/roadmap-11%20phases-blueviolet)
 ![Cheat sheet](https://img.shields.io/badge/cheat%20sheet-28%20sections-informational)
-![Diagrams](https://img.shields.io/badge/diagrams-48-informational)
-![Interview Q&A](https://img.shields.io/badge/interview%20Q%26A-237-success)
-![Concept scripts](https://img.shields.io/badge/concept%20scripts-19-success)
+![Diagrams](https://img.shields.io/badge/diagrams-52-informational)
+![Interview Q&A](https://img.shields.io/badge/interview%20Q%26A-243-success)
+![Concept scripts](https://img.shields.io/badge/concept%20scripts-20-success)
 
 It combines Krish Naik bootcamp material (from [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience)), Codebasics Deep Learning exercises and takeaway PDFs, and notes on *Fundamentals of Deep Learning* (Buduma, Buduma and Papa).
 
@@ -45,10 +45,10 @@ In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/
 | Roadmap | 11 phases with goals, checklists, mini-projects and time estimates | [ROADMAP.md](ROADMAP.md) |
 | Concepts | 28-section formula-first cheat sheet with gotchas | [Cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) |
 | Math | 20 sections of short derivations (backprop to score matching) | [Math for DL](docs/DL_MATH.md) |
-| Diagrams | 48 Mermaid diagrams: flows, architectures, "what to do when" trees | [Diagrams](docs/DL_DIAGRAMS.md) |
+| Diagrams | 52 Mermaid diagrams: flows, architectures, "what to do when" trees | [Diagrams](docs/DL_DIAGRAMS.md) |
 | Checklist | 50 must-know concepts to tick off | [Must-know](docs/MUST_KNOW_CONCEPTS.md) |
-| Interview prep | 237 questions with spoken-length answers, in four parts plus Section D6 | [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) |
-| Code | 19 runnable CPU demos plus solved notebooks | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
+| Interview prep | 243 questions with spoken-length answers, in four parts plus Sections D6–D7 | [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) |
+| Code | 20 runnable CPU demos plus solved notebooks | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
 | Book notes | Chapters 1–11 of *Fundamentals of Deep Learning*, mapped to the rest | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) |
 | Course notes | Original Krish Naik notes, quizzes (32 DL + 40 ML MCQs), project ideas | [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md) |
 | Resources | Free books, courses and papers (links checked) | [Resources](docs/RESOURCES.md) |
@@ -95,10 +95,14 @@ Each document has one job; they link to each other instead of repeating. Full gu
 |---|---|---|
 | [Cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) | Quick reference: idea → formula → gotcha → where to practise | 28 sections |
 | [Math for DL](docs/DL_MATH.md) | Why the formulas hold (includes the [notation box](docs/DL_MATH.md#notation-used-in-this-repo)) | 20 sections |
-| [Diagrams](docs/DL_DIAGRAMS.md) | Pictures of processes, architectures and decisions | 48 diagrams |
+| [Diagrams](docs/DL_DIAGRAMS.md) | Pictures of processes, architectures and decisions | 52 diagrams |
 | [Must-know concepts](docs/MUST_KNOW_CONCEPTS.md) | Self-test checklist, one line each | 50 items (40 core + 10 book extras) |
-| [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) | Practise answering out loud | 237 questions (A 73 · B 60 · C 40 · D 40 · D6 24) |
+| [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) | Practise answering out loud | 243 questions (A 73 · B 60 · C 40 · D 40 · D6 24 · D7 6) |
 | [Interview Q&A, Section D6](docs/DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation) | Questions 214–237 from a 2020 interview compilation, with outdated claims corrected | 24 questions; diagrams 44–48; script 19 |
+| [Experiment tracking](docs/EXPERIMENT_TRACKING.md) | Log params, metrics, artifacts and models with local MLflow, and compare runs in the UI | Guide for phase 9 |
+| [LoRA instruction-tuning lab](LLM_PEFT_Exercise/README.md) | LoRA vs full fine-tuning on distilgpt2, with perplexity and exact match | Exercise + solution notebooks, script |
+| [Capstone: SMS spam with LoRA](Capstone_Spam_LoRA/README.md) | Baseline vs frozen DistilBERT vs LoRA, validation-tuned threshold, MLflow, Streamlit | Phase 10 project |
+| [Large files](docs/LARGE_FILES.md) | Large files moved to the GitHub Release, and files left in place | Inventory |
 | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) | Chapter-level depth, each linked back to the sections above | 11 chapters |
 | [Resources](docs/RESOURCES.md) | Free books, courses, papers, compute | checked links |
 | [Gap analysis](docs/GAP_ANALYSIS.md) · [CHANGELOG](CHANGELOG.md) | What is covered, bugs found and fixed, history of each update | |
@@ -149,6 +153,7 @@ flowchart LR
 | CNNs | [CNNs_Solutions_Clean.ipynb](CNN_Exercise/CNNs_Solutions_Clean.ipynb) | FashionMNIST (auto-download) |
 | Transfer learning | [Transfer_Learning_Solutions_Clean.ipynb](CNN_Exercise/Transfer_Learning_Solutions_Clean.ipynb) | Oxford Flowers102 (auto-download) |
 | Transformers | [Transformers_Solutions_Clean.ipynb](Transformers_Exercise/Transformers_Solutions_Clean.ipynb) | COVID tweets CSV (in folder) |
+| LoRA instruction tuning | [LoRA_Instruction_Tuning_Solutions.ipynb](LLM_PEFT_Exercise/LoRA_Instruction_Tuning_Solutions.ipynb) | Template-generated instructions (no download except the model) |
 
 Each exercise folder also holds the blank exercise notebook and the full solution notebook. [colab_solutions/](colab_solutions/README.md) has ten Colab-ready solved notebooks. Run once as written, change one thing, re-run, and note what changed.
 
@@ -160,7 +165,7 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 
 ## Concept code
 
-[concepts_code/](concepts_code/README.md) holds 19 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
+[concepts_code/](concepts_code/README.md) holds 20 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
 
 | # | Script | Concept |
 |---|---|---|
@@ -186,7 +191,7 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 
 ```bash
 pip install -r concepts_code/requirements.txt
-python concepts_code/run_all.py            # all 19, pass/fail table
+python concepts_code/run_all.py            # all 20, pass/fail table
 python concepts_code/run_all.py 03 08      # just these
 ```
 
@@ -210,7 +215,19 @@ Three small apps in [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md#pr
 
 **Easiest option:** open any notebook in [Google Colab](https://colab.research.google.com/) (File, then Upload notebook, or paste the raw GitHub URL) and use a GPU runtime for the CNN, transfer learning and Transformer notebooks.
 
-**Local setup** (Python 3.10 or newer):
+**With uv and the root environment file** (Python 3.12 or newer; `pyproject.toml` + `uv.lock`, torch locked to the CPU build):
+
+```bash
+uv sync --extra core                                   # concept scripts and core notebooks
+uv sync --extra core --extra notebooks                 # + running notebooks
+uv sync --extra core --extra nlp --extra tracking      # + LoRA lab, capstone, MLflow
+uv sync --extra core --extra nlp --extra tracking --extra apps   # + Streamlit demo
+uv run python concepts_code/run_all.py
+```
+
+For a CUDA build of torch, install it from the PyTorch CUDA index (for example `https://download.pytorch.org/whl/cu126`) instead of the locked CPU wheel. The per-folder `requirements.txt` files are kept.
+
+**Local setup with pip** (Python 3.10 or newer):
 
 ```bash
 git clone https://github.com/yash9614/lear_deepintodl.git
@@ -237,6 +254,14 @@ For the Streamlit apps, use each app's own `requirements.txt` (it pins TensorFlo
 5. Answer the matching [interview questions](Krish_Naik_Bootcamp_DL/INTERVIEW_QUESTIONS.md) out loud, then compare with the [answers](docs/DL_INTERVIEW_QUESTIONS.md).
 6. Tick the [must-know items](docs/MUST_KNOW_CONCEPTS.md); test yourself with the [DL quiz](Krish_Naik_Bootcamp_DL/QUIZ.md).
 7. After phase 7, build a project from [MUST_DO_PROJECTS.md](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md).
+
+**Where the newer pieces fit**
+
+- Phase 7 (Transformers): the [LoRA instruction-tuning lab](LLM_PEFT_Exercise/README.md).
+- Phase 8 (Generative models): [script 20, tiny DDPM](concepts_code/20_ddpm_toy.py) and the [diffusion notes](docs/DIFFUSION_MODELS.md#hands-on-train-a-tiny-ddpm-on-2-d-data).
+- Phase 9 (Deployment and MLOps): [experiment tracking with MLflow](docs/EXPERIMENT_TRACKING.md); the neural networks clean solution ends with tracked runs.
+- Phase 10 (Capstone): the [SMS spam capstone](Capstone_Spam_LoRA/README.md).
+- Interview practice: [Section D7](docs/DL_INTERVIEW_QUESTIONS.md#d7-diffusion-training-lorapeft-and-experiment-tracking) (questions 238–243).
 
 **Other ways in**
 
@@ -279,11 +304,12 @@ lear_deepintodl/
 ├── Download files/                        # BERT spam classification + SMS spam data
 ├── colab_solutions/                       # 10 Colab-ready solved notebooks
 ├── cmqs of ld/                            # extra DL/PyTorch quiz answers
-├── DL_Takeaways_CH7.pdf ... CH13.pdf      # Codebasics chapter takeaways
-├── DeepLearning.docx, ML_Quiz_Txt.txt     # course notes document; plain-text ML quiz
+├── ML_Quiz_Txt.txt                        # plain-text ML quiz
 ├── TELUSKO_Plan.txt, Telusko_Agentic_AI_Python_Playbook.pdf  # agentic AI material (outside the DL core)
 └── random_files/                          # miscellaneous reference files
 ```
+
+Large course files now live in the [Course assets release](https://github.com/yash9614/lear_deepintodl/releases/tag/assets-v1) instead of the repository tree: Codebasics takeaways [CH7](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH7.pdf), [CH8](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH8.pdf), [CH9](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH9.pdf), [CH10](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH10.pdf), [CH11](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH11.pdf), [CH12](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH12.pdf), [CH13](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH13.pdf); course notes [DeepLearning.docx](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DeepLearning.docx); [document.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/document.pdf) and [machine-learning-crash-course.zip](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/machine-learning-crash-course.zip) (formerly in `random_files/`).
 
 Codebasics chapter map: CH7 PyTorch neural networks, CH8 optimizers, CH9 regularization, CH10 hyperparameter tuning, CH11 CNNs, CH12 sequence models, CH13 Transformers.
 

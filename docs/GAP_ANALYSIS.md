@@ -30,7 +30,7 @@
 | Streamlit apps | ann_churn, simple_rnn_imdb, lstm_next_word | Keras; model files live in the reference repo |
 | Notes | Roadmap, Most Important Concepts, Notes, Book summaries (4), Transformers in depth, Industry patterns, RL, Generative and interpretability, Must-do projects | Theory-heavy, well organized |
 | Revision | QUIZ (32 MCQ, answered), ML_QUIZ (40 MCQ, answered), INTERVIEW_QUESTIONS (73 questions, **unanswered**), cmqs of ld (1 answered question) | |
-| Course PDFs | DL_Takeaways_CH7-CH13, DeepLearning.docx | |
+| Course PDFs | DL_Takeaways_CH7-CH13, DeepLearning.docx (now in the [Course assets release](https://github.com/yash9614/lear_deepintodl/releases/tag/assets-v1)) | |
 
 ## Coverage matrix
 
@@ -163,7 +163,7 @@ See [REFERENCE_REPO_MAP.md](./REFERENCE_REPO_MAP.md#things-worth-knowing-in-the-
 
 - `~$epLearning.docx` in the root is a Microsoft Office lock file left over from an open document; safe to delete if you want.
 - `PyTorch_Exercise/` contains two duplicate notebooks with `(2)` in the name; their checksums are identical to the originals, so they are safe to delete.
-- Large tracked binaries: `DeepLearning.docx` (42 MB), `random_files/document.pdf` (18 MB) and the course PDFs (4-6 MB each) make clones slow; Git LFS or release attachments would be lighter. Nothing was removed.
+- Large binaries: `DeepLearning.docx` (42 MB), `random_files/document.pdf` (18 MB) and the course PDFs (4-6 MB each) were moved to the [Course assets release](https://github.com/yash9614/lear_deepintodl/releases/tag/assets-v1) and removed from the branch. Older copies remain in git history because history was not rewritten. See [LARGE_FILES.md](./LARGE_FILES.md).
 - Folder/file names have typos (`Excerise`, `Alogrithms`, `Tunning`); renaming would break existing links, so they were left as is.
 - ~~`TRANSFORMERS_IN_DEPTH.md` writes math as `\( ... \)`, which GitHub doesn't render; GitHub uses `$...$` and `$$...$$`.~~ ✅ Fixed in update 3 (formatting only), together with the same issue in `REINFORCEMENT_LEARNING_SUMMARY.md`, `BOOK_CONCEPTS_EXPANDED.md` and `GENERATIVE_AND_INTERPRETABILITY.md`.
 - `SelfStudy_IndustryCV_VisualSort/README.md` mentions `visual_sort_colab_session.ipynb`, which isn't in the repo.
