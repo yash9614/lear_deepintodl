@@ -41,3 +41,7 @@ Thumbs.db
 ~$*
 *.tmp
 *.swp
+LLM_PEFT_Exercise/outputs/
+mlflow.db
+mlflow.db-*
+Capstone_Spam_LoRA/artifacts/

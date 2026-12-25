@@ -18,11 +18,11 @@ This folder organizes and extracts key materials from Krish Naik's bootcamp + Co
 | **[../docs/DL_MATH.md](../docs/DL_MATH.md)** | Math for DL: derivations of backprop, softmax + CE, Adam, normalization, conv arithmetic, LSTM, attention, VAE ELBO, GAN |
 | **[../docs/MUST_KNOW_CONCEPTS.md](../docs/MUST_KNOW_CONCEPTS.md)** | 50 must-know concepts as a checklist |
 | **[../docs/pdf_notes/fundamentals_of_dl/](../docs/pdf_notes/fundamentals_of_dl/README.md)** | Chapter-by-chapter notes on *Fundamentals of Deep Learning* (chapters 1-11), the book behind BOOK_CONCEPTS_EXPANDED.md |
-| **[../docs/DL_DIAGRAMS.md](../docs/DL_DIAGRAMS.md)** | 48 Mermaid diagrams: training loop, backprop graph, CNN, ResNet block, LSTM, attention, multi-head attention, Transformer families, BERT, VAE, GAN, LoRA, RAG, KV cache, MLOps |
+| **[../docs/DL_DIAGRAMS.md](../docs/DL_DIAGRAMS.md)** | 52 Mermaid diagrams: training loop, backprop graph, CNN, ResNet block, LSTM, attention, multi-head attention, Transformer families, BERT, VAE, GAN, LoRA, RAG, KV cache, MLOps |
 | **[../docs/RESOURCES.md](../docs/RESOURCES.md)** | Free books, courses, key papers and free compute |
-| **[../docs/DL_INTERVIEW_QUESTIONS.md](../docs/DL_INTERVIEW_QUESTIONS.md)** | 237 answered questions: all 73 in INTERVIEW_QUESTIONS.md, 60 gap questions, 40 on math, coding, debugging and recent topics, 40 from the book and reference notebooks, and 24 from a 2020 interview compilation |
+| **[../docs/DL_INTERVIEW_QUESTIONS.md](../docs/DL_INTERVIEW_QUESTIONS.md)** | 243 answered questions: all 73 in INTERVIEW_QUESTIONS.md, 60 gap questions, 40 on math, coding, debugging and recent topics, 40 from the book and reference notebooks, 24 from a 2020 interview compilation, and 6 on diffusion, LoRA and tracking |
 | **[../docs/GAP_ANALYSIS.md](../docs/GAP_ANALYSIS.md)** | Coverage matrix, bugs found in existing notebooks (now fixed), changelog, optional next topics |
-| **[../concepts_code/](../concepts_code/README.md)** | 19 runnable PyTorch demos for concepts not covered in the course notebooks |
+| **[../concepts_code/](../concepts_code/README.md)** | 20 runnable PyTorch demos for concepts not covered in the course notebooks |
 | **[../docs/REFERENCE_REPO_MAP.md](../docs/REFERENCE_REPO_MAP.md)** | Map of the reference repo's DL folder, Keras to PyTorch table |
 | **DL_LEARNING_ROADMAP.md** | 🚀 Structured learning path with practice steps (recommended start) |
 | **MUST_DO_PROJECTS.md** | Krish Naik-style project ideas with diagrams |

@@ -39,6 +39,7 @@ Answers are short on purpose: say them out loud in about 30 to 60 seconds, then 
   - [D4. Generative models and interpretability](#d4-generative-models-and-interpretability)
   - [D5. Reference notebooks and book depth](#d5-reference-notebooks-and-book-depth)
   - [D6. From a 2020 interview Q&A compilation](#d6-from-a-2020-interview-qa-compilation)
+  - [D7. Diffusion training, LoRA/PEFT and experiment tracking](#d7-diffusion-training-lorapeft-and-experiment-tracking)
 
 ---
 
@@ -923,6 +924,28 @@ A **conditional GAN** feeds a label or other condition to both generator and dis
 The generator's loss measures how well it fools the current discriminator, and the discriminator keeps changing. The generator loss can rise while the images get better, because the discriminator improved, and it can fall while quality stalls. So the loss curves do not reliably show progress or tell you which checkpoint is best. Track sample quality with FID or another metric, inspect samples, and watch for mode collapse by checking diversity. Other common GAN failures are oscillation without convergence, a discriminator that overpowers the generator, and sensitivity to hyperparameters.
 
 
+## D7. Diffusion training, LoRA/PEFT and experiment tracking
+
+Questions 238–243, added with the review-suggestion round: the DDPM demo, the LoRA lab, MLflow tracking and the spam capstone.
+
+**238. 🟡 How does a DDPM train, and what does the noise-prediction loss compute?**
+A DDPM defines a fixed forward process that gradually turns data into noise: $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$ with $\epsilon \sim \mathcal N(0, I)$. Training samples a data point, a random step $t$ and noise $\epsilon$, builds $x_t$ in one step, and trains a network $\epsilon_\theta(x_t, t)$ to predict the noise that was added. The loss is the mean squared error $\|\epsilon - \epsilon_\theta(x_t, t)\|^2$. It is a plain regression loss, which is one reason diffusion training is more stable than the adversarial game in a GAN. The time step is given to the network, usually through a sinusoidal embedding, so one network handles every noise level. [Diffusion notes](./DIFFUSION_MODELS.md#hands-on-train-a-tiny-ddpm-on-2-d-data) · [Script 20](../concepts_code/20_ddpm_toy.py)
+
+**239. 🟡 How does ancestral sampling generate data in a DDPM, and why is it slow?**
+Sampling starts from pure noise $x_T \sim \mathcal N(0, I)$ and applies the learned reverse step repeatedly down to $x_0$: $x_{t-1} = \frac{1}{\sqrt{\alpha_t}}\left(x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\, \epsilon_\theta(x_t, t)\right) + \sigma_t z$. Each step removes a little of the predicted noise and adds a smaller amount of fresh noise, except at the last step. It is slow because the steps are sequential: a sample needs one network evaluation per step, often hundreds or a thousand. Faster samplers (DDIM, DPM-Solver), distillation and latent diffusion reduce that cost. Predicting the noise is equivalent to estimating the score, which connects DDPM to score-based models. [Diagram 49](./DL_DIAGRAMS.md#49-ddpm-forward-noising-training-and-ancestral-sampling)
+
+**240. 🟢 What is LoRA, and how many parameters does it train?**
+LoRA freezes a pretrained weight matrix $W \in \mathbb R^{d \times k}$ and learns a low-rank update $W + \frac{\alpha}{r} BA$, where $B \in \mathbb R^{d \times r}$, $A \in \mathbb R^{r \times k}$ and $r \ll \min(d, k)$. Only $A$ and $B$ are trained, so each adapted matrix adds $r(d + k)$ parameters instead of $dk$. $B$ starts at zero, so training begins from the pretrained model. After training the update can be merged into $W$, so inference has no extra latency. In the lab, LoRA with $r = 8$ on the `c_attn` projections of distilgpt2 trains 147,456 parameters, 0.18% of 82,060,032. [LoRA lab](../LLM_PEFT_Exercise/README.md) · [Diagram 50](./DL_DIAGRAMS.md#50-lora-frozen-weights-plus-a-low-rank-update)
+
+**241. 🟡 How would you evaluate an instruction-tuned small language model beyond training loss?**
+Use a held-out set that differs from training in a meaningful way, for example unseen inputs, and report more than one metric. **Perplexity on the answer tokens** shows whether the model assigns higher probability to correct answers; it can improve even when generated answers are still wrong. **Exact match** after greedy decoding measures whether the generated answer is exactly right, but it is strict about formatting. Per-task exact match shows which instructions were learned. For open-ended answers, exact match is not meaningful; a fixed **LLM-as-judge rubric** (for example 2 correct, 1 partly correct, 0 wrong) with spot checks by hand is an option. In the lab, held-out answer perplexity fell from 4276.44 before training to 26.52 after LoRA, while exact match rose from 0.000 to 0.208, so the model learned the format before it reliably produced exact answers. [LoRA lab](../LLM_PEFT_Exercise/README.md#measured-results-cpu-4-epochs-seed-0)
+
+**242. 🟢 What should an experiment tracker record, and why use one?**
+Record **parameters** fixed before the run (learning rate, batch size, seed, architecture, LoRA rank), **metrics** over time (loss per epoch, validation metrics), **artifacts** (plots, confusion matrices, predictions, configs) and the **model or adapter** produced. Then runs can be compared, reproduced and explained later. In this repo, MLflow logs to a local SQLite file, and `mlflow ui --backend-store-uri sqlite:///mlflow.db` shows the runs side by side. Log the seed and split too, otherwise two runs may differ for reasons you did not change. [Experiment tracking](./EXPERIMENT_TRACKING.md) · [Diagram 51](./DL_DIAGRAMS.md#51-experiment-tracking-loop)
+
+**243. 🟡 In the spam capstone, why tune the decision threshold on validation data, and why compare against a simple baseline?**
+A classifier outputs a probability, and 0.5 is not always the best cut-off, especially with imbalanced classes such as 13% spam. Choosing the threshold on validation data and then applying it once to the test set avoids tuning on the test set. In the capstone the frozen DistilBERT model chose 0.90 and the LoRA model 0.05, and at 0.5 the frozen model's spam F1 was 0.9196 instead of 0.9619 at its tuned threshold. A simple baseline such as TF-IDF with logistic regression shows whether the larger model is worth its cost: it reached spam F1 0.9320, close to the DistilBERT variants at about 0.962, with far fewer trainable parameters. Also report precision, recall, F1 and PR-AUC, because accuracy is high for any model that predicts "ham" on most messages. [Capstone](../Capstone_Spam_LoRA/README.md) · [Diagram 52](./DL_DIAGRAMS.md#52-capstone-sms-spam-classifier-pipeline)
+
 ## Counts
 
 | Part | Sections | Questions answered |
@@ -932,7 +955,8 @@ The generator's loss measures how well it fools the current discriminator, and t
 | C: math, coding, scenarios, recent topics | 4 | 40 |
 | D: from Fundamentals of Deep Learning & reference notebooks | 5 | 40 |
 | D6: from a 2020 interview Q&A compilation | 1 | 24 |
-| **Total** | | **237** |
+| D7: diffusion training, LoRA/PEFT and experiment tracking | 1 | 6 |
+| **Total** | | **243** |
 
 *Last updated: 2026-12-14*
 
