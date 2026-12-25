@@ -32,7 +32,7 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | Track experiments | [Experiment tracking](./EXPERIMENT_TRACKING.md) | Local MLflow with SQLite: params, metrics, artifacts, models, `mlflow ui` |
 | Practise LoRA fine-tuning | [LoRA lab](../LLM_PEFT_Exercise/README.md) | Instruction tuning on distilgpt2, trainable-parameter comparison, perplexity and exact match |
 | Do the capstone | [SMS spam capstone](../Capstone_Spam_LoRA/README.md) | Spec, success criteria, measured results, Streamlit demo |
-| Decide what to do with large files | [Large files](./LARGE_FILES.md) | Sizes, references and options; nothing moved or deleted |
+| Decide what to do with large files | [Large files](./LARGE_FILES.md) | Which large files moved to the GitHub Release, and what was left in place |
 
 ## How the docs fit together
 

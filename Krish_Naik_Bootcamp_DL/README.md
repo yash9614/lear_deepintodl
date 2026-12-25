@@ -3,7 +3,7 @@
 This folder organizes and extracts key materials from Krish Naik's bootcamp + Codebasics Deep Learning Takeaways + Exercise Solutions + foundational DL concepts, sourced from:
 - **Deep Learning**: [Nrish_Karik_SataDience/DL](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/DL)
 - **Machine Learning**: [Nrish_Karik_SataDience/ML](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/ML)
-- **Codebasics Takeaways**: `DL_Takeaways_CH7.pdf` – `CH13.pdf` (repo root)
+- **Codebasics Takeaways**: `DL_Takeaways_CH7.pdf` – `CH13.pdf`, now in the [Course assets release](https://github.com/yash9614/lear_deepintodl/releases/tag/assets-v1): [CH7](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH7.pdf), [CH8](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH8.pdf), [CH9](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH9.pdf), [CH10](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH10.pdf), [CH11](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH11.pdf), [CH12](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH12.pdf), [CH13](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH13.pdf)
 - **Exercise Solutions**: PyTorch, CNN, Regularization, Hyperparameter Tuning, Transformers notebooks
 - **Fundamentals**: High-level synthesis and expanded concepts from *Fundamentals of Deep Learning* (Buduma et al.)
 

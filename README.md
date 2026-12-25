@@ -102,7 +102,7 @@ Each document has one job; they link to each other instead of repeating. Full gu
 | [Experiment tracking](docs/EXPERIMENT_TRACKING.md) | Log params, metrics, artifacts and models with local MLflow, and compare runs in the UI | Guide for phase 9 |
 | [LoRA instruction-tuning lab](LLM_PEFT_Exercise/README.md) | LoRA vs full fine-tuning on distilgpt2, with perplexity and exact match | Exercise + solution notebooks, script |
 | [Capstone: SMS spam with LoRA](Capstone_Spam_LoRA/README.md) | Baseline vs frozen DistilBERT vs LoRA, validation-tuned threshold, MLflow, Streamlit | Phase 10 project |
-| [Large files](docs/LARGE_FILES.md) | Sizes, references and options for the large binaries | Decision list |
+| [Large files](docs/LARGE_FILES.md) | Large files moved to the GitHub Release, and files left in place | Inventory |
 | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) | Chapter-level depth, each linked back to the sections above | 11 chapters |
 | [Resources](docs/RESOURCES.md) | Free books, courses, papers, compute | checked links |
 | [Gap analysis](docs/GAP_ANALYSIS.md) · [CHANGELOG](CHANGELOG.md) | What is covered, bugs found and fixed, history of each update | |
@@ -304,11 +304,12 @@ lear_deepintodl/
 ├── Download files/                        # BERT spam classification + SMS spam data
 ├── colab_solutions/                       # 10 Colab-ready solved notebooks
 ├── cmqs of ld/                            # extra DL/PyTorch quiz answers
-├── DL_Takeaways_CH7.pdf ... CH13.pdf      # Codebasics chapter takeaways
-├── DeepLearning.docx, ML_Quiz_Txt.txt     # course notes document; plain-text ML quiz
+├── ML_Quiz_Txt.txt                        # plain-text ML quiz
 ├── TELUSKO_Plan.txt, Telusko_Agentic_AI_Python_Playbook.pdf  # agentic AI material (outside the DL core)
 └── random_files/                          # miscellaneous reference files
 ```
+
+Large course files now live in the [Course assets release](https://github.com/yash9614/lear_deepintodl/releases/tag/assets-v1) instead of the repository tree: Codebasics takeaways [CH7](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH7.pdf), [CH8](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH8.pdf), [CH9](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH9.pdf), [CH10](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH10.pdf), [CH11](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH11.pdf), [CH12](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH12.pdf), [CH13](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH13.pdf); course notes [DeepLearning.docx](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DeepLearning.docx); [document.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/document.pdf) and [machine-learning-crash-course.zip](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/machine-learning-crash-course.zip) (formerly in `random_files/`).
 
 Codebasics chapter map: CH7 PyTorch neural networks, CH8 optimizers, CH9 regularization, CH10 hyperparameter tuning, CH11 CNNs, CH12 sequence models, CH13 Transformers.
 

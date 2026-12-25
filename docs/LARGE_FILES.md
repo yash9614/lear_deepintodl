@@ -1,38 +1,42 @@
-# Large Files: Inventory and Options
+# Large Files
 
 <!-- nav -->
 **[← Back to README](../README.md)** · [Docs map](./README.md) · [Cleanup candidates](../CONTRIBUTING.md#cleanup-candidates)
 <!-- /nav -->
 
-This is a decision list, not a change. **Nothing in this table was removed, moved or converted to Git LFS.** The only file removed in this round is the Office lock file `~$epLearning.docx` (162 bytes), which the review named.
+The large course files now live in the GitHub Release [Course assets (large files)](https://github.com/yash9614/lear_deepintodl/releases/tag/assets-v1) (tag `assets-v1`) and were removed from this branch. Links elsewhere in the repo point at the release assets.
 
-Sizes are from the working tree. "Referenced" means a Markdown file in the repo mentions the file by name or as part of a range such as `DL_Takeaways_CH7.pdf ... CH13.pdf`.
+Sizes are the uploaded asset sizes.
 
-| File | Size | Referenced from | Options |
+| Former path in the repo | Size | Now | Download |
 |---|---|---|---|
-| `DeepLearning.docx` | 41 MB | README repository structure, CONTRIBUTING, GAP_ANALYSIS | Keep; move to a GitHub Release asset and link it; Git LFS; external link (for example Drive) |
-| `random_files/document.pdf` | 18 MB | CONTRIBUTING, GAP_ANALYSIS | Keep; Release asset; Git LFS; remove later if it is not needed (your call) |
-| `DL_Takeaways_CH7.pdf` | 4.7 MB | README, Krish NOTES and README (as the CH7–CH13 range) | Keep; Release assets; Git LFS |
-| `DL_Takeaways_CH8.pdf` | 5.3 MB | Same range references | Keep; Release assets; Git LFS |
-| `DL_Takeaways_CH9.pdf` | 5.3 MB | Same range references | Keep; Release assets; Git LFS |
-| `DL_Takeaways_CH10.pdf` | 4.2 MB | Same range references | Keep; Release assets; Git LFS |
-| `DL_Takeaways_CH11.pdf` | 4.7 MB | Same range references | Keep; Release assets; Git LFS |
-| `DL_Takeaways_CH12.pdf` | 5.8 MB | Same range references; ROADMAP and cheat sheet link the range | Keep; Release assets; Git LFS |
-| `DL_Takeaways_CH13.pdf` | 5.8 MB | Same range references | Keep; Release assets; Git LFS |
-| `random_files/machine-learning-crash-course.zip` | 3.0 MB | CONTRIBUTING | Keep; Release asset; Git LFS; remove later if not needed (your call) |
-| `Telusko_Agentic_AI_Python_Playbook.pdf` | 36 KB | README | Keep (small) |
-| `random_files/First_App_Notes (1).pdf` | 16 KB | Not referenced | Keep; remove later if not needed (your call) |
-| `PyTorch_Exercise/Getting_Started_with_PyTorch_Exercise (2).ipynb` | 12 KB | CONTRIBUTING (cleanup candidates) | Byte-identical duplicate of the file without `(2)`; keep or delete (your call) |
-| `PyTorch_Exercise/Getting_Started_with_PyTorch_Exercise_Solutions (2).ipynb` | 24 KB | CONTRIBUTING (cleanup candidates) | Byte-identical duplicate of the file without `(2)`; keep or delete (your call) |
+| `DeepLearning.docx` | 41 MB | Release asset | [DeepLearning.docx](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DeepLearning.docx) |
+| `random_files/document.pdf` | 18 MB | Release asset | [document.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/document.pdf) |
+| `DL_Takeaways_CH7.pdf` | 4.7 MB | Release asset | [DL_Takeaways_CH7.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH7.pdf) |
+| `DL_Takeaways_CH8.pdf` | 5.3 MB | Release asset | [DL_Takeaways_CH8.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH8.pdf) |
+| `DL_Takeaways_CH9.pdf` | 5.3 MB | Release asset | [DL_Takeaways_CH9.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH9.pdf) |
+| `DL_Takeaways_CH10.pdf` | 4.2 MB | Release asset | [DL_Takeaways_CH10.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH10.pdf) |
+| `DL_Takeaways_CH11.pdf` | 4.7 MB | Release asset | [DL_Takeaways_CH11.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH11.pdf) |
+| `DL_Takeaways_CH12.pdf` | 5.8 MB | Release asset | [DL_Takeaways_CH12.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH12.pdf) |
+| `DL_Takeaways_CH13.pdf` | 5.8 MB | Release asset | [DL_Takeaways_CH13.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH13.pdf) |
+| `random_files/machine-learning-crash-course.zip` | 3.0 MB | Release asset | [machine-learning-crash-course.zip](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/machine-learning-crash-course.zip) |
 
-## What the options mean
+## Left in the repository
 
-- **Keep:** simplest. The packed git history is about 66 MB, so clones are slower but nothing breaks.
-- **GitHub Release asset:** upload the file to a release and replace it in the repo with a link. Old commits still contain the file unless history is rewritten, which is not proposed here.
-- **Git LFS:** keeps a pointer in git and stores the content separately. Cloning needs `git lfs`, and GitHub LFS has storage and bandwidth quotas.
-- **External link:** host the file elsewhere and link it. Links can rot.
+These were not part of the move and are unchanged.
 
-Changing history (for example `git lfs migrate` or filter-repo) rewrites commits and needs a force-push, so it should only happen if you decide to.
+| File | Size | Note |
+|---|---|---|
+| `Telusko_Agentic_AI_Python_Playbook.pdf` | 36 KB | Small; referenced from the README |
+| `random_files/First_App_Notes (1).pdf` | 16 KB | Small; not referenced |
+| `PyTorch_Exercise/Getting_Started_with_PyTorch_Exercise (2).ipynb` | 12 KB | Byte-identical duplicate of the file without `(2)` |
+| `PyTorch_Exercise/Getting_Started_with_PyTorch_Exercise_Solutions (2).ipynb` | 24 KB | Byte-identical duplicate of the file without `(2)` |
+
+## Git history
+
+Removing the files from the branch stops new clones of this branch from checking them out, but the old copies remain in earlier commits. Git history was not rewritten, and no force-push was done. Shrinking history would need a rewrite (for example filter-repo) and a force-push, which is not proposed here.
+
+The moved filenames are listed in `.gitignore` so a local copy placed back in the working tree is not committed again by accident.
 
 <!-- footnav -->
 **[← Back to README](../README.md)** · [Docs map](./README.md)

@@ -360,7 +360,7 @@ flowchart TD
     ROOT --> CS["colab_solutions/: 10 Colab-ready<br/>notebooks"]
     ROOT --> KN["Krish_Naik_Bootcamp_DL/: original<br/>notes, quizzes, Streamlit apps"]
     ROOT --> SS["SelfStudy_IndustryCV_VisualSort/:<br/>transfer-learning study"]
-    ROOT --> MISC["DL_Takeaways_CH7-13 PDFs, gpt2<br/>notebook, extras"]
+    ROOT --> MISC["gpt2 notebook, extras<br/>takeaways CH7-13 in release"]
 ```
 
 

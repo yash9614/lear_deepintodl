@@ -253,7 +253,7 @@ $$\tilde c_t=\tanh(W_c[h_{t-1},x_t]+b_c),\quad c_t=f_t\odot c_{t-1}+i_t\odot\til
 
 Common text pipeline: tokenize, map to ids, **pad** to a fixed length, embed, recurrent layer, dense output.
 
-**Where to practice:** the Streamlit apps in [Krish_Naik_Bootcamp_DL](../Krish_Naik_Bootcamp_DL/README.md#practical-dl-projects-streamlit-apps-included) (`simple_rnn_imdb`, `lstm_next_word`). The notebooks that train their models live in the reference repo; see the [reference-repo map](./REFERENCE_REPO_MAP.md). Course material: [DL_Takeaways_CH12.pdf](../DL_Takeaways_CH12.pdf). PyTorch RNN/LSTM/GRU with gradient-flow measurement: [06_rnn_lstm_gru_pytorch.py](../concepts_code/06_rnn_lstm_gru_pytorch.py); embeddings: [12_word_embeddings_skipgram.py](../concepts_code/12_word_embeddings_skipgram.py).
+**Where to practice:** the Streamlit apps in [Krish_Naik_Bootcamp_DL](../Krish_Naik_Bootcamp_DL/README.md#practical-dl-projects-streamlit-apps-included) (`simple_rnn_imdb`, `lstm_next_word`). The notebooks that train their models live in the reference repo; see the [reference-repo map](./REFERENCE_REPO_MAP.md). Course material: [DL_Takeaways_CH12.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH12.pdf). PyTorch RNN/LSTM/GRU with gradient-flow measurement: [06_rnn_lstm_gru_pytorch.py](../concepts_code/06_rnn_lstm_gru_pytorch.py); embeddings: [12_word_embeddings_skipgram.py](../concepts_code/12_word_embeddings_skipgram.py).
 
 **Gotchas**
 - Keras `pad_sequences` pads at the **front** by default (`padding='pre'`), which suits RNNs because the last time steps are real tokens.

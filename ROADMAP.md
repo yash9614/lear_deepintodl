@@ -208,7 +208,7 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 **In this repo**
 - Apps: [simple_rnn_imdb](Krish_Naik_Bootcamp_DL/simple_rnn_imdb), [lstm_next_word](Krish_Naik_Bootcamp_DL/lstm_next_word) (Keras; source notebooks in the [reference repo](docs/REFERENCE_REPO_MAP.md))
 - Code: [06_rnn_lstm_gru_pytorch.py](concepts_code/06_rnn_lstm_gru_pytorch.py), [12_word_embeddings_skipgram.py](concepts_code/12_word_embeddings_skipgram.py)
-- Docs: [Cheat sheet §9, §22](docs/DL_CONCEPTS_CHEATSHEET.md#9-embeddings-and-sequence-models-rnn-lstm-gru), [Math §10](docs/DL_MATH.md#10-rnn-and-lstm-equations), [Diagrams 9-11](docs/DL_DIAGRAMS.md#9-text-pipeline-for-rnnlstm-models), [DL_Takeaways_CH12.pdf](DL_Takeaways_CH12.pdf)
+- Docs: [Cheat sheet §9, §22](docs/DL_CONCEPTS_CHEATSHEET.md#9-embeddings-and-sequence-models-rnn-lstm-gru), [Math §10](docs/DL_MATH.md#10-rnn-and-lstm-equations), [Diagrams 9-11](docs/DL_DIAGRAMS.md#9-text-pipeline-for-rnnlstm-models), [DL_Takeaways_CH12.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH12.pdf)
 
 **Checklist**
 - [ ] I can write the LSTM gate equations and explain the additive cell-state update.

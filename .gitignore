@@ -45,3 +45,15 @@ LLM_PEFT_Exercise/outputs/
 mlflow.db
 mlflow.db-*
 Capstone_Spam_LoRA/artifacts/
+
+# --- Large course files moved to the assets-v1 GitHub Release ---
+/DeepLearning.docx
+/DL_Takeaways_CH7.pdf
+/DL_Takeaways_CH8.pdf
+/DL_Takeaways_CH9.pdf
+/DL_Takeaways_CH10.pdf
+/DL_Takeaways_CH11.pdf
+/DL_Takeaways_CH12.pdf
+/DL_Takeaways_CH13.pdf
+/random_files/document.pdf
+/random_files/machine-learning-crash-course.zip
