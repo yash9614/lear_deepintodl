@@ -4,7 +4,7 @@
 
 Self-contained scripts for the deep learning concepts the course notebooks don't cover in code (or only mention). Each file:
 
-- runs on a laptop CPU in a few seconds (about 10 s at most; all 18 take about a minute),
+- runs on a laptop CPU in a few seconds (about 10 s at most; all 19 take about a minute),
 - uses synthetic data (no downloads, nothing written to the repo),
 - prints what it measured so you can see the concept, not just read about it,
 - is heavily commented, and its docstring has the same four lines: the concept, `Run:`, `Expect:` and `Docs:` (the cheat-sheet, math and diagram sections it supports; see the [docs map](../docs/README.md)).
@@ -14,7 +14,7 @@ Self-contained scripts for the deep learning concepts the course notebooks don't
 ~~~bash
 pip install -r requirements.txt     # torch + numpy (CPU build is enough); scikit-learn only for script 15
 python 01_mlp_from_scratch_numpy.py # one script
-python run_all.py                   # all 18 with a pass/fail table (python run_all.py 03 08 for a subset)
+python run_all.py                   # all 19 with a pass/fail table (python run_all.py 03 08 for a subset)
 ~~~
 
 To install the CPU-only PyTorch wheel: `pip install torch --index-url https://download.pytorch.org/whl/cpu`.

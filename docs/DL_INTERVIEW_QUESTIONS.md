@@ -931,11 +931,10 @@ The generator's loss measures how well it fools the current discriminator, and t
 | B: new gap questions | 11 | 60 |
 | C: math, coding, scenarios, recent topics | 4 | 40 |
 | D: from Fundamentals of Deep Learning & reference notebooks | 5 | 40 |
-| **Total** | | **213** |
+| D6: from a 2020 interview Q&A compilation | 1 | 24 |
+| **Total** | | **237** |
 
 *Last updated: 2026-12-14*
-
-Section D6 (questions 214–237) adds 24 questions, so the interview file now has 237 questions. The table above is unchanged.
 
 ---
 

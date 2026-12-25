@@ -351,7 +351,7 @@ flowchart LR
 flowchart TD
     ROOT["lear_deepintodl"] --> START["README.md and ROADMAP.md"]
     ROOT --> DOCS["docs/: cheat sheet, math,<br/>diagrams, interview Q&A, book<br/>notes"]
-    ROOT --> CC["concepts_code/: 16 runnable demos"]
+    ROOT --> CC["concepts_code/: 19 runnable demos"]
     ROOT --> EX["Exercise folders: PyTorch,<br/>NeuralNetworks,<br/>Model_Optimization_*, CNN,<br/>Transformers"]
     ROOT --> CS["colab_solutions/: 10 Colab-ready<br/>notebooks"]
     ROOT --> KN["Krish_Naik_Bootcamp_DL/: original<br/>notes, quizzes, Streamlit apps"]
