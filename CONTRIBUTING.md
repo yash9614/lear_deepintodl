@@ -58,14 +58,14 @@ python tools/check_links.py        # relative links and #anchors in every .md
 python tools/check_math.py         # GitHub-math lint (delimiters, braces, \begin/\end)
 cd tools && npm ci && node check_mermaid.mjs && cd ..   # parses every Mermaid diagram (Node 22.22+ or 24)
 pip install -r concepts_code/requirements.txt           # CPU build: add --extra-index-url https://download.pytorch.org/whl/cpu
-python concepts_code/run_all.py    # all 16 scripts, about a minute
+python concepts_code/run_all.py    # all 19 scripts, about a minute
 ```
 
 The link check follows GitHub's anchor rules (lowercase, punctuation removed, spaces to hyphens, `-1` suffix for repeated headings). The math check is a lint, not a renderer: it catches the mistakes that make a whole paragraph show raw TeX.
 
 ## Turning on CI
 
-[`tools/ci/checks.yml`](./tools/ci/checks.yml) runs the three doc checks and all 16 scripts on every push and pull request. It sits in `tools/ci/` because the token that prepared it could not create workflow files. To enable it:
+[`tools/ci/checks.yml`](./tools/ci/checks.yml) runs the three doc checks and all 19 scripts on every push and pull request. It sits in `tools/ci/` because the token that prepared it could not create workflow files. To enable it:
 
 ```bash
 mkdir -p .github/workflows

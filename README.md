@@ -1,14 +1,14 @@
 # lear_deepintodl
 
-**A hands-on deep learning study repo:** one roadmap, concept notes with formulas and diagrams, solved PyTorch notebooks, 16 runnable concept scripts, and 203 interview questions with answers.
+**A hands-on deep learning study repo:** one roadmap, concept notes with formulas and diagrams, solved PyTorch notebooks, 19 runnable concept scripts, and 237 interview questions with answers.
 
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20demos-EE4C2C?logo=pytorch&logoColor=white)
 ![Roadmap](https://img.shields.io/badge/roadmap-11%20phases-blueviolet)
 ![Cheat sheet](https://img.shields.io/badge/cheat%20sheet-28%20sections-informational)
-![Diagrams](https://img.shields.io/badge/diagrams-41-informational)
-![Interview Q&A](https://img.shields.io/badge/interview%20Q%26A-203-success)
-![Concept scripts](https://img.shields.io/badge/concept%20scripts-16-success)
+![Diagrams](https://img.shields.io/badge/diagrams-48-informational)
+![Interview Q&A](https://img.shields.io/badge/interview%20Q%26A-237-success)
+![Concept scripts](https://img.shields.io/badge/concept%20scripts-19-success)
 
 It combines Krish Naik bootcamp material (from [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience)), Codebasics Deep Learning exercises and takeaway PDFs, and notes on *Fundamentals of Deep Learning* (Buduma, Buduma and Papa).
 
@@ -45,10 +45,10 @@ In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/
 | Roadmap | 11 phases with goals, checklists, mini-projects and time estimates | [ROADMAP.md](ROADMAP.md) |
 | Concepts | 28-section formula-first cheat sheet with gotchas | [Cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) |
 | Math | 20 sections of short derivations (backprop to score matching) | [Math for DL](docs/DL_MATH.md) |
-| Diagrams | 41 Mermaid diagrams: flows, architectures, "what to do when" trees | [Diagrams](docs/DL_DIAGRAMS.md) |
+| Diagrams | 48 Mermaid diagrams: flows, architectures, "what to do when" trees | [Diagrams](docs/DL_DIAGRAMS.md) |
 | Checklist | 50 must-know concepts to tick off | [Must-know](docs/MUST_KNOW_CONCEPTS.md) |
-| Interview prep | 203 questions with spoken-length answers, in four parts | [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) |
-| Code | 18 runnable CPU demos plus solved notebooks | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
+| Interview prep | 237 questions with spoken-length answers, in four parts plus Section D6 | [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) |
+| Code | 19 runnable CPU demos plus solved notebooks | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
 | Book notes | Chapters 1–11 of *Fundamentals of Deep Learning*, mapped to the rest | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) |
 | Course notes | Original Krish Naik notes, quizzes (32 DL + 40 ML MCQs), project ideas | [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md) |
 | Resources | Free books, courses and papers (links checked) | [Resources](docs/RESOURCES.md) |
@@ -95,9 +95,10 @@ Each document has one job; they link to each other instead of repeating. Full gu
 |---|---|---|
 | [Cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) | Quick reference: idea → formula → gotcha → where to practise | 28 sections |
 | [Math for DL](docs/DL_MATH.md) | Why the formulas hold (includes the [notation box](docs/DL_MATH.md#notation-used-in-this-repo)) | 20 sections |
-| [Diagrams](docs/DL_DIAGRAMS.md) | Pictures of processes, architectures and decisions | 43 diagrams |
+| [Diagrams](docs/DL_DIAGRAMS.md) | Pictures of processes, architectures and decisions | 48 diagrams |
 | [Must-know concepts](docs/MUST_KNOW_CONCEPTS.md) | Self-test checklist, one line each | 50 items (40 core + 10 book extras) |
-| [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) | Practise answering out loud | 213 questions (A 73 · B 60 · C 40 · D 40) |
+| [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) | Practise answering out loud | 237 questions (A 73 · B 60 · C 40 · D 40 · D6 24) |
+| [Interview Q&A, Section D6](docs/DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation) | Questions 214–237 from a 2020 interview compilation, with outdated claims corrected | 24 questions; diagrams 44–48; script 19 |
 | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) | Chapter-level depth, each linked back to the sections above | 11 chapters |
 | [Resources](docs/RESOURCES.md) | Free books, courses, papers, compute | checked links |
 | [Gap analysis](docs/GAP_ANALYSIS.md) · [CHANGELOG](CHANGELOG.md) | What is covered, bugs found and fixed, history of each update | |
@@ -159,7 +160,7 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 
 ## Concept code
 
-[concepts_code/](concepts_code/README.md) holds 18 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
+[concepts_code/](concepts_code/README.md) holds 19 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
 
 | # | Script | Concept |
 |---|---|---|
@@ -181,10 +182,11 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 | 16 | [score_matching_and_langevin](concepts_code/16_score_matching_and_langevin.py) | Score function, Langevin dynamics, denoising score matching |
 | 17 | [reference_course_worked_examples](concepts_code/17_reference_course_worked_examples.py) | Reference-course hand calculations (forward pass, LSTM gates, self-attention, PE, LayerNorm, masks) |
 | 18 | [book_and_ref_notebooks_verified](concepts_code/18_book_and_ref_notebooks_verified.py) | Reference-notebook param counts, sparse CE, IMDB fix, top-k, Delta Rule, GroupNorm, sparse KL, GAN/VAE math |
+| 19 | [interview_qa_pdf_verified](concepts_code/19_interview_qa_pdf_verified.py) | Checks for Interview Q&A D6: sigmoid vs ReLU gradients, identical init, conv/LSTM/GRU parameter counts, padding, dropout scaling, softmax + CE gradient |
 
 ```bash
 pip install -r concepts_code/requirements.txt
-python concepts_code/run_all.py            # all 18, pass/fail table
+python concepts_code/run_all.py            # all 19, pass/fail table
 python concepts_code/run_all.py 03 08      # just these
 ```
 
