@@ -34,6 +34,21 @@ $$x_{i+1}=x_i+\eta\,\nabla_x\log p(x_i)+\sqrt{2\eta}\,\epsilon,\qquad\epsilon\si
 - So learn the score directly by **score matching** (Hyvärinen 2005): minimize $\mathbb E\lVert s_\theta(x)-\nabla_x\log p(x)\rVert^2$.
 - **Denoising score matching** (Vincent 2011) connects this to denoising autoencoders: corrupt data with Gaussian noise $x'=x+\sigma\epsilon$; the denoiser's job is equivalent to learning the score of the noisy-data distribution, avoiding the unknown $\nabla\log p$ ([DL_MATH §20](../../DL_MATH.md#20-score-functions-langevin-dynamics-and-denoising-score-matching)). This line of work leads directly to modern diffusion models.
 
+## Diagram: three families of generative models
+
+```mermaid
+flowchart TD
+    Z["Noise or latent z"] --> GAN["GAN generator<br/>z to sample"]
+    GAN --> D{"Discriminator:<br/>real or fake?"}
+    D -. "adversarial signal" .-> GAN
+    X["Data x"] --> ENC["VAE encoder<br/>mu, sigma"]
+    ENC --> ZR["z = mu + sigma·eps"]
+    ZR --> DEC["VAE decoder<br/>reconstruction"]
+    X --> NOISE["Score-based:<br/>add noise"]
+    NOISE --> SCORE["Learn score<br/>by denoising"]
+    SCORE --> LANG["Sample with<br/>Langevin steps"]
+```
+
 ## Side-by-side
 
 | | GAN | VAE | Score-based |

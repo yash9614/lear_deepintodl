@@ -54,6 +54,20 @@ Typical $m=0.9$. Because the effective step grows, momentum often wants a somewh
 
 The book derives Adam's correction by expanding $v_i=(1-\beta_2)\sum_k\beta_2^{\,i-k}g_k\odot g_k$, so $\mathbb E[v_i]\approx\mathbb E[g\odot g]\,(1-\beta_2^{\,i})$; divide by $(1-\beta_2^{\,i})$ to remove the bias ([DL_MATH §7](../../DL_MATH.md#7-gradient-descent-momentum-and-adam)).
 
+## Diagram: choosing how to update the weights
+
+```mermaid
+flowchart TD
+    G["Gradient g"] --> M{"Oscillating or<br/>ill-conditioned?"}
+    M -- yes --> MOM["Momentum:<br/>average past gradients"]
+    M -- no --> SGD["Plain SGD"]
+    MOM --> AD{"Different scales<br/>per parameter?"}
+    SGD --> AD
+    AD -- yes --> ADAM["RMSProp / Adam:<br/>per-parameter step size"]
+    AD -- no --> KEEP["Keep SGD<br/>with momentum"]
+    ADAM --> ARCH["Also fix the architecture:<br/>normalization, residuals"]
+```
+
 ## 7. Philosophy of optimizer choice
 
 There is **no consensus** on which optimizer is best; popular choices are minibatch SGD (± momentum), RMSProp (± momentum), Adam, AdaDelta. The authors stress that most progress came from **architectures that are easier to optimize** (convolutions, residual connections, normalization, attention), not from cleverer optimizers. That is the bridge to the next chapters.

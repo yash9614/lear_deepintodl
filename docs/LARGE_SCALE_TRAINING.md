@@ -4,7 +4,7 @@
 **[← Back to README](../README.md)** · [Docs map](./README.md) · [Roadmap Phase 2 & 9](../ROADMAP.md)
 <!-- /nav -->
 
-Practical notes on techniques used when models or datasets no longer fit on a single GPU.
+Practical notes on techniques used when models or datasets no longer fit on a single GPU. For memory math, ZeRO/FSDP communication, tensor and pipeline parallelism, and interview questions, see the [Advanced topics overview](./ADVANCED_TOPICS_OVERVIEW.md#1-large-scale-distributed-training).
 
 ## Mixed Precision
 
@@ -54,6 +54,22 @@ optimizer.step()
 2. Move to DDP when you have multiple GPUs and the model still fits.
 3. Move to FSDP (or DeepSpeed ZeRO) when the model itself does not fit.
 4. Add tensor/pipeline parallelism only for very large models.
+
+## Diagram: scaling training across GPUs
+
+```mermaid
+flowchart TD
+    ONE["One GPU:<br/>mixed precision +
+ gradient accumulation"] --> FIT{"Model states fit<br/>on one GPU?"}
+    FIT -- yes --> DDP["DDP: replicate model,<br/>all-reduce gradients"]
+    FIT -- no --> FSDP["FSDP / ZeRO-3:<br/>shard parameters,<br/>gradients, optimizer"]
+    FSDP --> BIG{"Still too large?"}
+    BIG -- "wide layers" --> TP["Tensor parallelism<br/>within a node"]
+    BIG -- "deep model" --> PP["Pipeline parallelism<br/>across stages"]
+    BIG -- no --> OK["Train"]
+```
+
+Details and memory math: [Advanced topics overview](./ADVANCED_TOPICS_OVERVIEW.md#1-large-scale-distributed-training).
 
 ## Interview angles
 

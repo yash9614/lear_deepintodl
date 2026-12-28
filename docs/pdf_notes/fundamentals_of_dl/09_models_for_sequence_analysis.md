@@ -39,6 +39,24 @@ A memory cell $c_t$ is modified by three gates (all sigmoids approximating 0/1 m
 - **Scaled dot-product attention:** score by dot product (it grows as the angle between vectors shrinks) and divide by $\sqrt{d_k}$. Derivation in the book: with i.i.d. zero-mean, unit-variance entries, $\mathbb E[s^\top h]=0$ and $\mathrm{Var}(s^\top h)=k$, so scores grow with dimension, push softmax to saturation and starve gradients; scaling restores unit variance ([DL_MATH §11](../../DL_MATH.md#11-scaled-dot-product-attention)).
 - **Self-attention** applies attention within one sequence (queries, keys and values all come from the same tokens), so every token can relate to every other token in one step. Transformers (Vaswani et al. 2017) stack self-attention with positional encodings and have largely **replaced LSTMs** for seq2seq quality.
 
+## Diagram: scaled dot-product self-attention
+
+```mermaid
+flowchart LR
+    T["Token embeddings<br/>+ positions"] --> Q["Queries Q"]
+    T --> K["Keys K"]
+    T --> V["Values V"]
+    Q --> S["Scores<br/>QKᵀ / sqrt(dk)"]
+    K --> S
+    S --> MK{"Causal or padding<br/>mask?"}
+    MK -- yes --> FILL["Set blocked scores<br/>to -inf"]
+    MK -- no --> SM["Softmax<br/>over keys"]
+    FILL --> SM
+    SM --> W["Weighted sum<br/>of values"]
+    V --> W
+    W --> MH["Concatenate heads<br/>+ output projection"]
+```
+
 ## Gotchas and interview angles
 
 - *"Why does a Transformer need positional encoding but an RNN does not?"* Attention is permutation-equivariant; recurrence encodes order itself.

@@ -22,6 +22,22 @@ Extends the deployment basics already in the repo toward production concerns.
 - Support batching for throughput.
 - Expose a health check and metrics endpoint.
 
+## Diagram: from trained model to monitored service
+
+```mermaid
+flowchart LR
+    TR["Trained model<br/>+ preprocessing"] --> REG["Model registry:<br/>versioned together"]
+    REG --> EXP{"Export needed?"}
+    EXP -- "yes" --> ONNX["ONNX / TorchScript<br/>or quantized model"]
+    EXP -- "no" --> API["API service:<br/>FastAPI, TorchServe"]
+    ONNX --> API
+    API --> VAL["Input validation"]
+    VAL --> PRED["Predictions"]
+    PRED --> MON["Monitoring:<br/>latency, drift,<br/>prediction mix"]
+    MON -- "regression" --> RB["Roll back to<br/>previous version"]
+    RB --> REG
+```
+
 ## Monitoring and Drift
 
 Track at least:
