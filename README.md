@@ -12,6 +12,12 @@
 
 It combines Krish Naik bootcamp material (from [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience)), Codebasics Deep Learning exercises and takeaway PDFs, and notes on *Fundamentals of Deep Learning* (Buduma, Buduma and Papa).
 
+## Companion repositories
+
+| Before this repo | After this repo |
+|---|---|
+| [st_aats1](https://github.com/yash9614/st_aats1): statistics and probability foundations · [ml-core-notes](https://github.com/yash9614/ml-core-notes): classical machine learning ([Classical ML vs deep learning](docs/CLASSICAL_ML_VS_DL.md)) | [generative-ai-learning-path](https://github.com/yash9614/generative-ai-learning-path): LangChain, RAG, Hugging Face · [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path): LangGraph, agents, MCP |
+
 ## Start here
 
 1. **Pick your pace in the [ROADMAP](ROADMAP.md):** 11 phases, prerequisites to deployment and a capstone, about 14 to 18 weeks at 1 to 2 hours a day.
@@ -24,6 +30,7 @@ In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/
 
 ## Contents
 
+- [Companion repositories](#companion-repositories)
 - [Start here](#start-here)
 - [Recommended learning tracks](#recommended-learning-tracks)
 - [What is in this repo](#what-is-in-this-repo)
@@ -349,13 +356,7 @@ The Keras notebooks, datasets, trained models and PDF slides that this repo's no
 
 ## Related repositories
 
-| Repository | Use it for |
-|---|---|
-| [st_aats1](https://github.com/yash9614/st_aats1) | Statistics foundations: probability, distributions, inference |
-| [ml-core-notes](https://github.com/yash9614/ml-core-notes) | Classical machine learning notes, interview questions and production ML; see [Classical ML vs deep learning](docs/CLASSICAL_ML_VS_DL.md) |
-| [generative-ai-learning-path](https://github.com/yash9614/generative-ai-learning-path) | Generative AI applications: LangChain, RAG, Hugging Face, projects |
-| [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path) | Agentic AI: LangGraph, ReAct agents, agentic RAG, MCP |
-| [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/DL) | Reference repository this repo's notes were built from |
+The companion repositories are listed at the top of this page: [Companion repositories](#companion-repositories). The reference repository this repo's notes were built from is described under [Reference repository](#reference-repository).
 
 ## Maintenance
 

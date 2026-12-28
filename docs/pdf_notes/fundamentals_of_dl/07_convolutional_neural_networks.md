@@ -32,6 +32,20 @@
 - **Degradation problem:** very deep plain networks get *higher training error* than shallower ones. That is an optimization failure, not overfitting, because stacking identity layers on a trained shallow net would match its performance.
 - **Skip connection:** output $=F(x)+x$ (or skip two layers). The identity path adds **no parameters**, needs matching dimensions, and gives gradients a direct route, so each block only has to learn a *residual*. ResNets with 30+ layers (He et al. 2015) won image classification; much deeper variants (over 100 layers) have been trained. ([Diagram 17](../../DL_DIAGRAMS.md#17-residual-block-resnet-basicblock), [05_cnn_shapes_and_resnet_block.py](../../../concepts_code/05_cnn_shapes_and_resnet_block.py).)
 
+## Diagram: a residual block
+
+```mermaid
+flowchart LR
+    X["Input x"] --> C1["Conv 3x3<br/>+ BatchNorm + ReLU"]
+    C1 --> C2["Conv 3x3<br/>+ BatchNorm"]
+    X -- "identity shortcut" --> ADD(("+"))
+    C2 -- "residual F(x)" --> ADD
+    ADD --> R["ReLU"]
+    R --> Y["Output F(x) + x"]
+```
+
+The shortcut adds no parameters and gives gradients a direct path back, so very deep networks can still be optimized.
+
 ## Neural style transfer (Gatys et al.)
 
 Use a pretrained VGG and optimize the **pixels** of a new image $x$ to match the **content** of photo $p$ and the **style** of artwork $a$:

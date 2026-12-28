@@ -29,6 +29,21 @@ $$\frac{\partial E}{\partial y_i}=\sum_j w_{ij}\,y_j(1-y_j)\frac{\partial E}{\pa
  - **Dropout** keeps each neuron with probability $p$ during training: an implicit ensemble of exponentially many thinned networks. Use **inverted dropout** (divide by $p$ at training time) so inference needs no rescaling.
  - **Early stopping** and more data/augmentation round out the toolbox ([Diagram 6](../../DL_DIAGRAMS.md#6-regularization-toolbox)).
 
+## Diagram: forward and backward pass
+
+```mermaid
+flowchart LR
+    X["Input x"] --> L1["Layer 1<br/>z1 = W1x + b1<br/>h = ReLU(z1)"]
+    L1 --> L2["Layer 2<br/>logits = W2h + b2"]
+    L2 --> LOSS["Loss<br/>cross-entropy"]
+    LOSS -. "dL/dlogits = p - y" .-> G2["Gradients<br/>dW2, db2"]
+    G2 -. "propagate through W2<br/>and ReLU mask" .-> G1["Gradients<br/>dW1, db1"]
+    G1 --> UPD["Optimizer update<br/>W = W - lr·dW"]
+    G2 --> UPD
+```
+
+Solid arrows are the forward pass; dotted arrows are backpropagation, which reuses each layer's derivatives for the layer below.
+
 ## Worked example: the Fast-Food Problem & Delta Rule
 
 The chapter opens with a single linear neuron estimating unknown prices $w = (w_{\text{burger}}, w_{\text{fries}}, w_{\text{soda}})$ from meal receipts $(x_i, y_i)$, where $y_i = w^\top x_i$ is the total bill.

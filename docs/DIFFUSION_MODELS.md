@@ -26,6 +26,22 @@ The training objective is typically a simple noise-prediction loss (mean-squared
 - Noise schedule (linear, cosine).
 - Guidance scale for conditional generation.
 
+## Diagram: DDPM training and sampling
+
+```mermaid
+flowchart LR
+    X0["Clean data x0"] --> FWD["Forward process:<br/>add noise at step t"]
+    EPS["Noise eps"] --> FWD
+    FWD --> XT["Noisy xt"]
+    XT --> NET["Network predicts<br/>the noise"]
+    T["Step t<br/>embedding"] --> NET
+    NET --> LOSS["MSE between<br/>true and predicted noise"]
+    EPS --> LOSS
+    NOISE["Start from<br/>pure noise xT"] --> REV["Reverse steps:<br/>denoise t to t-1"]
+    NET -.-> REV
+    REV --> OUT["Generated sample"]
+```
+
 ## Score-Based and Continuous Views
 
 - Score function = gradient of the log-density.

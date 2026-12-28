@@ -16,6 +16,18 @@
 - **Activations (the book's trio):** sigmoid $\sigma(z)=1/(1+e^{-z})$ squashes to (0,1); tanh to (−1,1) and is zero-centered; ReLU $\max(0,z)$ is cheap, does not saturate for $z>0$, and is the default hidden activation. Gotchas: sigmoid/tanh saturate (tiny gradients), ReLU can "die" (always 0).
 - **Softmax output layer** turns logits into a probability distribution over mutually exclusive classes: $y_i=e^{z_i}/\sum_j e^{z_j}$. Unlike other layers, each softmax output depends on **all** logits in the layer. A confident prediction has one entry near 1; a weak one spreads probability across classes.
 
+## Diagram: from inputs to a prediction
+
+```mermaid
+flowchart LR
+    X["Inputs<br/>x1 ... xn"] --> Z["Weighted sum<br/>z = w·x + b"]
+    Z --> A{"Activation<br/>non-linear?"}
+    A -- "no: linear" --> LIN["Stack of layers<br/>= one linear map"]
+    A -- "yes: ReLU, sigmoid, tanh" --> H["Hidden layers learn<br/>non-linear features"]
+    H --> OUT["Output layer:<br/>linear, sigmoid<br/>or softmax"]
+    OUT --> L["Loss vs target"]
+```
+
 ## Quick reference
 
 | Output layer | Use | Pair with loss |

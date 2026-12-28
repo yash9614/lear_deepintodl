@@ -72,7 +72,7 @@ Question IDs follow the Q&A file (`A1.1` = question 1 of section A1). Links open
 | 0:20–0:25 | 5 | LLM systems | What is the KV cache and what does it cost? How do quantization and FlashAttention help serving? | [C4.35](./DL_INTERVIEW_QUESTIONS.md#c4-recent-topics), [C4.33](./DL_INTERVIEW_QUESTIONS.md#c4-recent-topics), [C4.37](./DL_INTERVIEW_QUESTIONS.md#c4-recent-topics); serving trade-offs in the [production checklist](./PRODUCTION_CHECKLIST.md#3-serving-trade-offs-latency-throughput-batching-memory-and-quantization). |
 | 0:25–0:30 | 6 | Scenario | Your LLM-based RAG system answers confidently but wrongly. How do you debug it? | [C3.28](./DL_INTERVIEW_QUESTIONS.md#c3-scenarios-and-debugging): check retrieval first (are the right passages returned?), then context length and prompt, then grounding and evaluation of faithfulness. |
 
-**Follow-ups:** Pre-norm vs post-norm ([B4.20](./DL_INTERVIEW_QUESTIONS.md#b4-normalization-and-regularization)). What is a Mixture of Experts layer ([C4.39](./DL_INTERVIEW_QUESTIONS.md#c4-recent-topics))? How do RLHF and DPO fit after supervised fine-tuning ([preference optimization overview](./ADVANCED_TOPICS_OVERVIEW.md#2-rlhf-and-preference-optimization-dpo))?
+**Follow-ups:** Pre-norm vs post-norm ([B4.20](./DL_INTERVIEW_QUESTIONS.md#b4-normalization-and-regularization)). What is a Mixture of Experts layer ([C4.39](./DL_INTERVIEW_QUESTIONS.md#c4-recent-topics))? How do RLHF and DPO fit after supervised fine-tuning ([preference optimization overview](./ADVANCED_TOPICS_OVERVIEW.md#2-rlhf-and-preference-optimization))?
 
 ---
 

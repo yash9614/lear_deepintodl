@@ -2,6 +2,12 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 11 (2026-12-28): polish (distributed training and preference optimization depth, inline diagrams, companion repositories)
+
+- **Deeper advanced topics:** [Advanced topics overview](./docs/ADVANCED_TOPICS_OVERVIEW.md) now covers mixed-precision Adam memory (about 16 bytes per parameter), ZeRO-1/2/3 and FSDP memory and communication, DDP bucketing and batch/LR scaling, Megatron-style tensor parallelism, GPipe vs 1F1B and the pipeline bubble fraction, activation checkpointing and FlashAttention, a "which parallelism when" table, the three-stage RLHF pipeline with the PPO clipped objective, DPO's implicit reward and pitfalls, a comparison of PPO, DPO, GRPO, ORPO, SimPO and RLAIF, reward hacking and evaluation pitfalls, and 10 collapsible interview Q&As. Two new diagrams.
+- **Inline diagrams:** 9 inline Mermaid diagrams added to topic notes that had none: book notes chapters 03 (neurons), 04 (backprop), 06 (optimizers), 07 (residual block), 09 (self-attention) and 10 (generative families), plus [Diffusion models](./docs/DIFFUSION_MODELS.md), [Large-scale training](./docs/LARGE_SCALE_TRAINING.md) and [Production MLOps](./docs/PRODUCTION_MLOPS.md). The repo now has 80 Mermaid diagrams; the central [diagrams file](./docs/DL_DIAGRAMS.md) still has 52.
+- **Companion repositories:** a [Companion repositories](./README.md#companion-repositories) section near the top of the README links `st_aats1` and `ml-core-notes` (before this repo) and the generative and agentic AI learning paths (after it). The bottom "Related repositories" section now points to it.
+
 ### Update 10 (2026-12-28): evaluation feedback (learning tracks, interview shortlist, mocks, production, drills)
 
 Implements the 11 suggestions from the repository evaluation.
