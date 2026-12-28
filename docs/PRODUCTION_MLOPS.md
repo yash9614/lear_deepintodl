@@ -6,6 +6,8 @@
 
 Extends the deployment basics already in the repo toward production concerns.
 
+> **Practical checklist:** for drift and label delay, monitoring and alerting, serving trade-offs (latency percentiles, batching, KV cache, quantization), cost vs latency, and safe rollout and rollback, see [Production checklist: what breaks in production](./PRODUCTION_CHECKLIST.md). Worked examples: [End-to-end case studies](./END_TO_END_CASE_STUDIES.md). Evaluation beyond accuracy: [Evaluation beyond accuracy](./EVALUATION_BEYOND_ACCURACY.md).
+
 ## Serving
 
 | Option | Good for |
@@ -63,6 +65,7 @@ A feature store provides consistent feature computation for training and serving
 
 ## Related material
 
+- [Production checklist](./PRODUCTION_CHECKLIST.md) · [Evaluation beyond accuracy](./EVALUATION_BEYOND_ACCURACY.md) · [End-to-end case studies](./END_TO_END_CASE_STUDIES.md)
 - [INDUSTRY_PRACTICAL_PATTERNS.md](../Krish_Naik_Bootcamp_DL/INDUSTRY_PRACTICAL_PATTERNS.md)
 - [concepts_code/13_save_load_and_deploy_basics.py](../concepts_code/13_save_load_and_deploy_basics.py)
 - [Cheat sheet §23](./DL_CONCEPTS_CHEATSHEET.md#23-saving-loading-and-deployment-basics)

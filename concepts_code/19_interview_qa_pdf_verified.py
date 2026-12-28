@@ -1,3 +1,6 @@
+# Demonstrates: numerical checks for Interview Q&A Section D6: gradient flow, identical initialization, parameter counts, padding, dropout scaling, softmax + CE gradient.
+# Related note: docs/DL_INTERVIEW_QUESTIONS.md Section D6 | docs/DL_DIAGRAMS.md diagrams 44-48
+# Related interview Qs: D6.214-D6.237 (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 19 - Checks for interview Q&A Section D6 (2020 interview compilation, corrected).
 

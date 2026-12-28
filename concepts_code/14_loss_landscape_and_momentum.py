@@ -1,3 +1,6 @@
+# Demonstrates: model identifiability, init-to-solution interpolation, a saddle point, and ill-conditioning vs momentum.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md section 25 | docs/DL_MATH.md section 16 | docs/DL_DIAGRAMS.md diagram 35
+# Related interview Qs: D2.10-D2.15 (local minima, identifiability, interpolation, saddles, Hessian, momentum) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 14 - Loss-landscape facts: identifiability, interpolation, saddles, ill-conditioning.
 

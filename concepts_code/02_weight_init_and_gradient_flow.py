@@ -1,3 +1,6 @@
+# Demonstrates: Xavier vs Kaiming initialization, vanishing/exploding gradients, and gradient clipping.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md section 15 | docs/DL_MATH.md section 13 | docs/DL_DIAGRAMS.md diagram 35
+# Related interview Qs: B2.7-B2.10 (initialization, detecting vanishing/exploding gradients, clipping), C1.8 (Kaiming derivation), A2.8 (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 02 - Weight initialization, vanishing/exploding gradients, gradient clipping.
 

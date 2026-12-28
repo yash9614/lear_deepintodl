@@ -1,3 +1,6 @@
+# Demonstrates: the score function, Langevin dynamics and denoising score matching in 1-D.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md section 27 | docs/DL_MATH.md section 20 | docs/DL_DIAGRAMS.md diagram 40 | docs/DIFFUSION_MODELS.md
+# Related interview Qs: D4.29 (Langevin without the normalizing constant), D5.40 (ladder of noise levels), B8.45 (diffusion vs GANs and VAEs) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 16 - Score functions, Langevin dynamics and denoising score matching in 1-D.
 

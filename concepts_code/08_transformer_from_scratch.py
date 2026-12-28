@@ -1,3 +1,6 @@
+# Demonstrates: scaled dot-product attention, the causal mask, multi-head attention, sinusoidal positional encoding and a pre-norm encoder block.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md section 11 | docs/DL_MATH.md sections 11 and 12 | docs/DL_DIAGRAMS.md diagrams 13, 20, 27 and 28
+# Related interview Qs: A7.1-A7.6 (attention, multi-head, masks, positional encodings), C1.5 (sqrt(d_k) scaling), C2.11 (implement attention), B7.34 (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 08 - Transformer building blocks from scratch.
 

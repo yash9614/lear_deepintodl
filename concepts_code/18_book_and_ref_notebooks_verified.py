@@ -1,3 +1,6 @@
+# Demonstrates: reference-notebook parameter counts, sparse cross-entropy memory, the IMDB encoding fix, temperature/top-k, GroupNorm, sparse KL, GAN and VAE math.
+# Related note: docs/REFERENCE_NOTEBOOKS_DEEP_DIVE.md | docs/pdf_notes/fundamentals_of_dl/
+# Related interview Qs: D5.31-D5.40 (reference notebooks and book depth) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 18 - Verified math and architectures from Fundamentals of Deep Learning & DL/ reference notebooks.
 

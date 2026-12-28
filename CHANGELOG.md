@@ -2,6 +2,18 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 10 (2026-12-28): evaluation feedback (learning tracks, interview shortlist, mocks, production, drills)
+
+Implements the 11 suggestions from the repository evaluation.
+
+- **Learning tracks:** [Recommended learning tracks](./README.md#recommended-learning-tracks) in the README and [ROADMAP](./ROADMAP.md#recommended-learning-tracks) (Core, Vision, Sequence / LLM, Generative, Production), plus a [progress checklist](./ROADMAP.md#progress-checklist) near the top of the roadmap.
+- **Interview prep:** [2-week shortlist](./docs/INTERVIEW_2WEEK_SHORTLIST.md) of 50 questions drawn from the 243, by day with tags and recall cues; [four timed 30-minute mock interviews](./docs/MOCK_INTERVIEWS_30MIN.md) with answer keys and a scoring rubric.
+- **Production and evaluation:** [Production checklist](./docs/PRODUCTION_CHECKLIST.md) (drift and label delay, monitoring, serving trade-offs, cost vs latency, rollout and rollback), [Evaluation beyond accuracy](./docs/EVALUATION_BEYOND_ACCURACY.md), and three [end-to-end case studies](./docs/END_TO_END_CASE_STUDIES.md) with illustrative numbers.
+- **Coding drills:** [Coding drills from scratch](./docs/CODING_DRILLS_FROM_SCRATCH.md) and new [concepts_code/21_from_scratch_interview_drills.py](./concepts_code/21_from_scratch_interview_drills.py) with 10 NumPy drills (21 scripts total).
+- **Lighter areas:** [Advanced topics overview](./docs/ADVANCED_TOPICS_OVERVIEW.md) on distributed training, RLHF/DPO and multimodal models.
+- **Navigation:** [How the pieces fit together](./docs/HOW_IT_FITS_TOGETHER.md) (tracks diagram), [Classical ML vs deep learning](./docs/CLASSICAL_ML_VS_DL.md), and Related repositories sections in the README and roadmap.
+- **Script headers:** every script in `concepts_code/` now starts with `# Demonstrates:`, `# Related note:` and `# Related interview Qs:` comments.
+
 ### Update 9 (2026-12-25): review suggestions (diffusion demo, LoRA lab, MLflow tracking, root environment, capstone, housekeeping)
 
 - New [concepts_code/20_ddpm_toy.py](./concepts_code/20_ddpm_toy.py): tiny DDPM on a ring of 8 Gaussians, with a hands-on section in [Diffusion Models](./docs/DIFFUSION_MODELS.md#hands-on-train-a-tiny-ddpm-on-2-d-data).

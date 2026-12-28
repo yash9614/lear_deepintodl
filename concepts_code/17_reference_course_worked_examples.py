@@ -1,3 +1,6 @@
+# Demonstrates: the reference course's hand calculations: forward pass, vanishing products, LSTM gate, self-attention, positional encoding, LayerNorm, masks.
+# Related note: docs/REFERENCE_COURSE_WORKED_EXAMPLES.md
+# Related interview Qs: A7.1 (Q, K, V), A7.6 (positional encodings), B4.18 (LayerNorm), C1.5 (sqrt(d_k)) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 17 - Worked numerical examples from the reference course slides (Nrish_Karik_SataDience).
 

@@ -1,6 +1,6 @@
 # lear_deepintodl
 
-**A hands-on deep learning study repo:** one roadmap, concept notes with formulas and diagrams, solved PyTorch notebooks, 20 runnable concept scripts, and 243 interview questions with answers.
+**A hands-on deep learning study repo:** one roadmap, concept notes with formulas and diagrams, solved PyTorch notebooks, 21 runnable concept scripts, and 243 interview questions with answers.
 
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20demos-EE4C2C?logo=pytorch&logoColor=white)
@@ -8,7 +8,7 @@
 ![Cheat sheet](https://img.shields.io/badge/cheat%20sheet-28%20sections-informational)
 ![Diagrams](https://img.shields.io/badge/diagrams-52-informational)
 ![Interview Q&A](https://img.shields.io/badge/interview%20Q%26A-243-success)
-![Concept scripts](https://img.shields.io/badge/concept%20scripts-20-success)
+![Concept scripts](https://img.shields.io/badge/concept%20scripts-21-success)
 
 It combines Krish Naik bootcamp material (from [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience)), Codebasics Deep Learning exercises and takeaway PDFs, and notes on *Fundamentals of Deep Learning* (Buduma, Buduma and Papa).
 
@@ -17,13 +17,15 @@ It combines Krish Naik bootcamp material (from [Nrish_Karik_SataDience](https://
 1. **Pick your pace in the [ROADMAP](ROADMAP.md):** 11 phases, prerequisites to deployment and a capstone, about 14 to 18 weeks at 1 to 2 hours a day.
 2. **Learn a phase:** read its [cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) sections, glance at the [diagram](docs/DL_DIAGRAMS.md), run the matching [script](concepts_code/README.md) and notebook.
 3. **Check yourself:** tick the [must-know items](docs/MUST_KNOW_CONCEPTS.md) and answer the [interview questions](docs/DL_INTERVIEW_QUESTIONS.md) out loud.
-4. **Lost?** The [docs map](docs/README.md) says which document answers which question.
+4. **Choose a track:** see [Recommended learning tracks](#recommended-learning-tracks) instead of reading everything in order.
+5. **Lost?** The [docs map](docs/README.md) says which document answers which question.
 
 In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/run_all.py` to see every concept in action (about a minute on a laptop CPU).
 
 ## Contents
 
 - [Start here](#start-here)
+- [Recommended learning tracks](#recommended-learning-tracks)
 - [What is in this repo](#what-is-in-this-repo)
 - [Learning path](#learning-path)
 - [Docs map](#docs-map)
@@ -34,9 +36,24 @@ In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/
 - [How to use this repo](#how-to-use-this-repo)
 - [Repository structure](#repository-structure)
 - [Reference repository](#reference-repository)
+- [Related repositories](#related-repositories)
 - [Maintenance](#maintenance)
 
 ---
+
+## Recommended learning tracks
+
+The repo is large, so don't read it straight through. Do the **Core track** first; after that, each other track stands on its own. Details and a progress checklist are in the [ROADMAP](ROADMAP.md#recommended-learning-tracks); the [How the pieces fit together](docs/HOW_IT_FITS_TOGETHER.md) page shows how the tracks connect the notes, code and interview prep.
+
+| Track | Phases | Scope (at 1–2 h/day) | Start here |
+|---|---|---|---|
+| **1. Core** | 0–3 + basic CNN | About 6–8 weeks | [Phase 0](ROADMAP.md#phase-0-prerequisites-python-numpy-and-math) · [Phase 1](ROADMAP.md#phase-1-neural-networks-ann) · scripts [01](concepts_code/01_mlp_from_scratch_numpy.py)–[04](concepts_code/04_batchnorm_layernorm_dropout.py) |
+| **2. Vision** | 4–5 | About 3 weeks | [Phase 4](ROADMAP.md#phase-4-convolutional-neural-networks) · [Phase 5](ROADMAP.md#phase-5-transfer-learning) · [Modern vision](docs/MODERN_VISION.md) |
+| **3. Sequence / LLM** | 6–7 + LoRA/PEFT | About 4–5 weeks | [Phase 6](ROADMAP.md#phase-6-sequence-models-rnn-lstm-gru) · [Phase 7](ROADMAP.md#phase-7-attention-and-transformers) · [LoRA lab](LLM_PEFT_Exercise/README.md) |
+| **4. Generative** | 8 | About 1–2 weeks | [Phase 8](ROADMAP.md#phase-8-generative-models) · [Diffusion models](docs/DIFFUSION_MODELS.md) |
+| **5. Production** | 9 + MLOps notes | About 1–2 weeks | [Phase 9](ROADMAP.md#phase-9-evaluation-deployment-and-mlops-basics) · [Production checklist](docs/PRODUCTION_CHECKLIST.md) · [Case studies](docs/END_TO_END_CASE_STUDIES.md) |
+
+**Interview prep, any track:** [2-week shortlist (50 questions)](docs/INTERVIEW_2WEEK_SHORTLIST.md) · [4 timed mock interviews](docs/MOCK_INTERVIEWS_30MIN.md) · [coding drills from scratch](docs/CODING_DRILLS_FROM_SCRATCH.md). Phase 10 (capstone) comes after the tracks you choose.
 
 ## What is in this repo
 
@@ -48,7 +65,7 @@ In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/
 | Diagrams | 52 Mermaid diagrams: flows, architectures, "what to do when" trees | [Diagrams](docs/DL_DIAGRAMS.md) |
 | Checklist | 50 must-know concepts to tick off | [Must-know](docs/MUST_KNOW_CONCEPTS.md) |
 | Interview prep | 243 questions with spoken-length answers, in four parts plus Sections D6–D7 | [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) |
-| Code | 20 runnable CPU demos plus solved notebooks | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
+| Code | 21 runnable CPU demos plus solved notebooks | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
 | Book notes | Chapters 1–11 of *Fundamentals of Deep Learning*, mapped to the rest | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) |
 | Course notes | Original Krish Naik notes, quizzes (32 DL + 40 ML MCQs), project ideas | [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md) |
 | Resources | Free books, courses and papers (links checked) | [Resources](docs/RESOURCES.md) |
@@ -103,6 +120,15 @@ Each document has one job; they link to each other instead of repeating. Full gu
 | [LoRA instruction-tuning lab](LLM_PEFT_Exercise/README.md) | LoRA vs full fine-tuning on distilgpt2, with perplexity and exact match | Exercise + solution notebooks, script |
 | [Capstone: SMS spam with LoRA](Capstone_Spam_LoRA/README.md) | Baseline vs frozen DistilBERT vs LoRA, validation-tuned threshold, MLflow, Streamlit | Phase 10 project |
 | [Large files](docs/LARGE_FILES.md) | Large files moved to the GitHub Release, and files left in place | Inventory |
+| [How the pieces fit together](docs/HOW_IT_FITS_TOGETHER.md) | One-page diagram of the five tracks and the material each one uses | Overview |
+| [2-week interview shortlist](docs/INTERVIEW_2WEEK_SHORTLIST.md) | 50 must-answer questions from the 243, one day at a time, with recall cues | 14 days |
+| [Mock interviews](docs/MOCK_INTERVIEWS_30MIN.md) | Four timed 30-minute sets with answer keys and a scoring rubric | 4 × 30 min |
+| [Coding drills from scratch](docs/CODING_DRILLS_FROM_SCRATCH.md) | Attention, LayerNorm, training loop, LoRA, backprop, schedules, calibration, focal loss | 10 drills, script 21 |
+| [Production checklist](docs/PRODUCTION_CHECKLIST.md) | What breaks in production: drift, monitoring, serving trade-offs, cost, rollout and rollback | Checklist |
+| [Evaluation beyond accuracy](docs/EVALUATION_BEYOND_ACCURACY.md) | Calibration, robustness, fairness and slices, cost-sensitive thresholds | Guide |
+| [End-to-end case studies](docs/END_TO_END_CASE_STUDIES.md) | Defect classifier, LLM fine-tuning and serving, post-launch distribution shift | 3 case studies |
+| [Advanced topics overview](docs/ADVANCED_TOPICS_OVERVIEW.md) | Distributed training (DDP, FSDP, ZeRO, TP, PP), RLHF and DPO, multimodal models | Overview |
+| [Classical ML vs deep learning](docs/CLASSICAL_ML_VS_DL.md) | When to choose classical ML, deep learning or a hybrid, with links to ml-core-notes | Decision guide |
 | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) | Chapter-level depth, each linked back to the sections above | 11 chapters |
 | [Resources](docs/RESOURCES.md) | Free books, courses, papers, compute | checked links |
 | [Gap analysis](docs/GAP_ANALYSIS.md) · [CHANGELOG](CHANGELOG.md) | What is covered, bugs found and fixed, history of each update | |
@@ -165,7 +191,7 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 
 ## Concept code
 
-[concepts_code/](concepts_code/README.md) holds 20 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
+[concepts_code/](concepts_code/README.md) holds 21 small scripts for concepts the course notebooks don't implement. Each runs on CPU in seconds on synthetic data, prints what it measured, and its docstring says what to expect and which doc sections it supports.
 
 | # | Script | Concept |
 |---|---|---|
@@ -188,10 +214,12 @@ Bugs found in a few existing notebooks (softmax before `CrossEntropyLoss`, scale
 | 17 | [reference_course_worked_examples](concepts_code/17_reference_course_worked_examples.py) | Reference-course hand calculations (forward pass, LSTM gates, self-attention, PE, LayerNorm, masks) |
 | 18 | [book_and_ref_notebooks_verified](concepts_code/18_book_and_ref_notebooks_verified.py) | Reference-notebook param counts, sparse CE, IMDB fix, top-k, Delta Rule, GroupNorm, sparse KL, GAN/VAE math |
 | 19 | [interview_qa_pdf_verified](concepts_code/19_interview_qa_pdf_verified.py) | Checks for Interview Q&A D6: sigmoid vs ReLU gradients, identical init, conv/LSTM/GRU parameter counts, padding, dropout scaling, softmax + CE gradient |
+| 20 | [ddpm_toy](concepts_code/20_ddpm_toy.py) | Tiny DDPM: forward noising, noise-prediction loss, ancestral sampling |
+| 21 | [from_scratch_interview_drills](concepts_code/21_from_scratch_interview_drills.py) | Ten from-scratch interview coding drills in NumPy, each checked by assertions |
 
 ```bash
 pip install -r concepts_code/requirements.txt
-python concepts_code/run_all.py            # all 20, pass/fail table
+python concepts_code/run_all.py            # all 21, pass/fail table
 python concepts_code/run_all.py 03 08      # just these
 ```
 
@@ -318,6 +346,16 @@ Codebasics chapter map: CH7 PyTorch neural networks, CH8 optimizers, CH9 regular
 ## Reference repository
 
 The Keras notebooks, datasets, trained models and PDF slides that this repo's notes were built from live in [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/DL). The [Reference Repo Map](docs/REFERENCE_REPO_MAP.md) lists each file, the concept it teaches, where it is covered here, and a Keras to PyTorch translation table.
+
+## Related repositories
+
+| Repository | Use it for |
+|---|---|
+| [st_aats1](https://github.com/yash9614/st_aats1) | Statistics foundations: probability, distributions, inference |
+| [ml-core-notes](https://github.com/yash9614/ml-core-notes) | Classical machine learning notes, interview questions and production ML; see [Classical ML vs deep learning](docs/CLASSICAL_ML_VS_DL.md) |
+| [generative-ai-learning-path](https://github.com/yash9614/generative-ai-learning-path) | Generative AI applications: LangChain, RAG, Hugging Face, projects |
+| [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path) | Agentic AI: LangGraph, ReAct agents, agentic RAG, MCP |
+| [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/DL) | Reference repository this repo's notes were built from |
 
 ## Maintenance
 

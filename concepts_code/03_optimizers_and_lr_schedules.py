@@ -1,3 +1,6 @@
+# Demonstrates: SGD, Momentum, RMSprop, Adam and AdamW, plus StepLR, cosine, warmup, OneCycle and ReduceLROnPlateau.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md sections 5 and 16 | docs/DL_MATH.md section 7 | docs/DL_DIAGRAMS.md diagram 24
+# Related interview Qs: A2.1-A2.9 (optimizers), B3.13-B3.16 (schedules, warmup, batch size, LR range test), C1.6 (Adam bias correction) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 03 - Optimizers (SGD, Momentum, RMSprop, Adam, AdamW) and learning-rate schedules.
 

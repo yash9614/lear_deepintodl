@@ -1,3 +1,6 @@
+# Demonstrates: one-hot vs dense embeddings, skip-gram with negative sampling, and cosine similarity.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md sections 9 and 22 | docs/DL_DIAGRAMS.md diagram 38
+# Related interview Qs: D3.25 (skip-gram with NCE), D6.226 (static vs contextual embeddings) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 12 - Word embeddings: one-hot vs dense vectors, and a tiny skip-gram (word2vec) model.
 

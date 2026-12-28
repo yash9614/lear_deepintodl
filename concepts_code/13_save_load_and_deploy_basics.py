@@ -1,3 +1,6 @@
+# Demonstrates: state_dict checkpoints, resuming, map_location, inference_mode, torch.export, seeds, and a predict() handler.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md section 23 | docs/DL_DIAGRAMS.md diagram 32 | docs/PRODUCTION_MLOPS.md | docs/PRODUCTION_CHECKLIST.md
+# Related interview Qs: B11.56-B11.59 (saving, what to save with the weights, no_grad vs inference_mode, faster inference), C3.23 (works in notebook, fails in app) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 13 - Saving, loading and serving a PyTorch model (deployment basics).
 

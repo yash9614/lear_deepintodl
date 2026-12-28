@@ -1,3 +1,6 @@
+# Demonstrates: a linear model vs a 2-layer MLP on XOR, hand-written backpropagation, and a finite-difference gradient check (NumPy).
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md sections 1 and 4 | docs/DL_MATH.md sections 2 and 6 | docs/DL_DIAGRAMS.md diagram 23
+# Related interview Qs: B1.1 (perceptron and XOR), C1.4 (backprop for a 2-layer network), C2.14 (checking a hand-written gradient), B2.7 (zero initialization) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 01 - A 2-layer MLP trained with hand-written backpropagation (NumPy only).
 

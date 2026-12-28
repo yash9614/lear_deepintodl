@@ -1,3 +1,6 @@
+# Demonstrates: an encoder-decoder with additive (Bahdanau-style) attention, teacher forcing and greedy decoding.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md section 10 | docs/DL_MATH.md section 11 | docs/DL_DIAGRAMS.md diagram 12
+# Related interview Qs: A7.10 (scaled dot-product vs Bahdanau), B6.29-B6.31 (teacher forcing, exposure bias, decoding) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 07 - Encoder-decoder (seq2seq) with additive (Bahdanau-style) attention.
 

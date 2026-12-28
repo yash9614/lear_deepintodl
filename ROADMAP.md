@@ -6,7 +6,7 @@
 
 A phase-by-phase path from prerequisites to deploying models, built on the material in this repository. Every phase lists goals, must-know concepts, what to open in this repo, a checklist, a mini-project, and a suggested time.
 
-> **How to use it:** work top to bottom. In each phase, read the concepts, run the notebooks and scripts, tick the checklist, then build the mini-project before moving on. Budget about 1 to 2 hours a day, which gives roughly **14 to 18 weeks** for the full path. The shorter course-only version is [Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md).
+> **How to use it:** pick a track in [Recommended learning tracks](#recommended-learning-tracks) (start with Core), then work through its phases. Within a track, work top to bottom. In each phase, read the concepts, run the notebooks and scripts, tick the checklist, then build the mini-project before moving on. Budget about 1 to 2 hours a day, which gives roughly **14 to 18 weeks** for the full path. The shorter course-only version is [Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md).
 
 **Quick links:** [Concepts cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) · [Math for DL](docs/DL_MATH.md) · [Must-know concepts](docs/MUST_KNOW_CONCEPTS.md) · [Diagrams](docs/DL_DIAGRAMS.md) · [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) · [Concept code](concepts_code/README.md) · [Resources](docs/RESOURCES.md)
 
@@ -14,6 +14,8 @@ A phase-by-phase path from prerequisites to deploying models, built on the mater
 
 ## Contents
 
+- [Progress checklist](#progress-checklist)
+- [Recommended learning tracks](#recommended-learning-tracks)
 - [Roadmap at a glance](#roadmap-at-a-glance)
 - [Phase 0: Prerequisites](#phase-0-prerequisites-python-numpy-and-math)
 - [Phase 1: Neural networks (ANN)](#phase-1-neural-networks-ann)
@@ -29,6 +31,100 @@ A phase-by-phase path from prerequisites to deploying models, built on the mater
 - [Advanced reading (industry gaps)](#advanced-reading-industry-gaps)
 - [Companion reading: Fundamentals of Deep Learning](#companion-reading-fundamentals-of-deep-learning)
 - [Progress tracker](#progress-tracker)
+- [Related repositories](#related-repositories)
+
+---
+
+## Progress checklist
+
+Tick items as you finish them. The phase table at the bottom of this page ([Progress tracker](#progress-tracker)) has room for dates.
+
+**By track**
+
+- [ ] **Core track:** Phases 0–3 and the basics of CNNs ([details](#1-core-track-phases-03--basic-cnn))
+- [ ] **Vision track:** Phases 4–5 ([details](#2-vision-track-phases-45))
+- [ ] **Sequence / LLM track:** Phases 6–7 and LoRA/PEFT ([details](#3-sequence--llm-track-phases-67--lorapeft))
+- [ ] **Generative track:** Phase 8 ([details](#4-generative-track-phase-8))
+- [ ] **Production track:** Phase 9 and the MLOps notes ([details](#5-production-track-phase-9--mlops-notes))
+
+**By phase**
+
+- [ ] Phase 0: Prerequisites
+- [ ] Phase 1: Neural networks
+- [ ] Phase 2: Optimization
+- [ ] Phase 3: Regularization and tuning
+- [ ] Phase 4: CNNs
+- [ ] Phase 5: Transfer learning
+- [ ] Phase 6: Sequence models
+- [ ] Phase 7: Attention and Transformers
+- [ ] Phase 8: Generative models
+- [ ] Phase 9: Evaluation, deployment and MLOps basics
+- [ ] Phase 10: Capstone and interview prep
+
+**Interview and production readiness**
+
+- [ ] [2-week interview shortlist](docs/INTERVIEW_2WEEK_SHORTLIST.md): all 50 questions answered out loud
+- [ ] [Coding drills from scratch](docs/CODING_DRILLS_FROM_SCRATCH.md): all 10 drills written without looking
+- [ ] [Mock interviews](docs/MOCK_INTERVIEWS_30MIN.md): all four 30-minute sets scored with the rubric
+- [ ] [Production checklist](docs/PRODUCTION_CHECKLIST.md#the-one-page-checklist): every item understood and explained
+- [ ] [Evaluation beyond accuracy](docs/EVALUATION_BEYOND_ACCURACY.md#evaluation-checklist): calibration, robustness, slices and cost-sensitive thresholds
+- [ ] [End-to-end case studies](docs/END_TO_END_CASE_STUDIES.md): all three read and retold in your own words
+
+---
+
+## Recommended learning tracks
+
+The full roadmap is about 14 to 18 weeks if read in order. Splitting it into tracks makes it manageable: finish the **Core track**, then take any other track on its own, in any order. See [How the pieces fit together](docs/HOW_IT_FITS_TOGETHER.md) for a one-page diagram of the tracks and the material each one uses.
+
+| Track | Phases | Scope (at 1–2 h/day) | Depends on |
+|---|---|---|---|
+| 1. Core | 0–3 + basic CNN | About 6–8 weeks | Nothing |
+| 2. Vision | 4–5 | About 3 weeks | Core |
+| 3. Sequence / LLM | 6–7 + LoRA/PEFT | About 4–5 weeks | Core |
+| 4. Generative | 8 | About 1–2 weeks | Core; Vision or Sequence / LLM recommended |
+| 5. Production | 9 + MLOps notes | About 1–2 weeks | Core; best after at least one model track |
+
+### 1. Core track: Phases 0–3 + basic CNN
+
+The foundations most interviews expect: math and NumPy, neural networks and backpropagation, optimization, regularization, and the basics of convolution.
+
+- Phases: [Phase 0](#phase-0-prerequisites-python-numpy-and-math) · [Phase 1](#phase-1-neural-networks-ann) · [Phase 2](#phase-2-optimization) · [Phase 3](#phase-3-regularization-and-tuning) · basic CNN ideas from [Phase 4](#phase-4-convolutional-neural-networks) (convolution, kernels, pooling, output sizes)
+- Docs: [Cheat sheet §1–7](docs/DL_CONCEPTS_CHEATSHEET.md#1-neuron-layer-network) · [Math §1–8](docs/DL_MATH.md#1-vectors-matrices-and-shapes) · [Must-know concepts](docs/MUST_KNOW_CONCEPTS.md)
+- Code: scripts [01](concepts_code/01_mlp_from_scratch_numpy.py), [02](concepts_code/02_weight_init_and_gradient_flow.py), [03](concepts_code/03_optimizers_and_lr_schedules.py), [04](concepts_code/04_batchnorm_layernorm_dropout.py), [14](concepts_code/14_loss_landscape_and_momentum.py) · [Neural networks notebook](NeuralNetworks_PyTorch_Exercise/Neural_Networks_PyTorch_Solutions_Clean.ipynb)
+- Interview: [Shortlist Days 1–4](docs/INTERVIEW_2WEEK_SHORTLIST.md#day-1-neural-networks-and-losses) · [Mock 1](docs/MOCK_INTERVIEWS_30MIN.md#mock-1-core-dl-foundations) · [Coding drills 3, 4, 6, 7](docs/CODING_DRILLS_FROM_SCRATCH.md)
+
+### 2. Vision track: Phases 4–5
+
+- Phases: [Phase 4 CNNs](#phase-4-convolutional-neural-networks) · [Phase 5 Transfer learning](#phase-5-transfer-learning)
+- Docs: [Cheat sheet §8, §18](docs/DL_CONCEPTS_CHEATSHEET.md#8-convolutional-networks-and-transfer-learning) · [Math §9](docs/DL_MATH.md#9-convolution-arithmetic) · [Modern vision](docs/MODERN_VISION.md)
+- Code: script [05](concepts_code/05_cnn_shapes_and_resnet_block.py) · [CNN notebook](CNN_Exercise/CNNs_Solutions_Clean.ipynb) · [Transfer learning notebook](CNN_Exercise/Transfer_Learning_Solutions_Clean.ipynb) · [Visual Sort self-study](SelfStudy_IndustryCV_VisualSort/README.md)
+- Practice: [Case study 1: defect classifier](docs/END_TO_END_CASE_STUDIES.md#case-study-1-fine-tune-calibrate-and-monitor-a-defect-classifier)
+- Interview: [Shortlist Day 5](docs/INTERVIEW_2WEEK_SHORTLIST.md#day-5-cnns-and-transfer-learning) · [Mock 2](docs/MOCK_INTERVIEWS_30MIN.md#mock-2-vision-and-architectures)
+
+### 3. Sequence / LLM track: Phases 6–7 + LoRA/PEFT
+
+- Phases: [Phase 6 Sequence models](#phase-6-sequence-models-rnn-lstm-gru) · [Phase 7 Attention and Transformers](#phase-7-attention-and-transformers)
+- Docs: [Cheat sheet §9–11](docs/DL_CONCEPTS_CHEATSHEET.md#9-embeddings-and-sequence-models-rnn-lstm-gru) · [Math §10–12](docs/DL_MATH.md#10-rnn-and-lstm-equations) · [Transformers in depth](Krish_Naik_Bootcamp_DL/TRANSFORMERS_IN_DEPTH.md) · [Advanced topics: preference optimization and multimodal models](docs/ADVANCED_TOPICS_OVERVIEW.md)
+- Code: scripts [06](concepts_code/06_rnn_lstm_gru_pytorch.py), [07](concepts_code/07_seq2seq_attention.py), [08](concepts_code/08_transformer_from_scratch.py), [12](concepts_code/12_word_embeddings_skipgram.py) · [Transformers notebook](Transformers_Exercise/Transformers_Solutions_Clean.ipynb) · [LoRA lab](LLM_PEFT_Exercise/README.md) · [GPT-2 notebook](gpt2_next_word_prediction.ipynb)
+- Practice: [Coding drills 1, 2, 5](docs/CODING_DRILLS_FROM_SCRATCH.md) · [Case study 2: LLM fine-tuning and serving](docs/END_TO_END_CASE_STUDIES.md#case-study-2-loraqlora-fine-tuning-of-an-llm-latency-cost-and-quantized-serving)
+- Interview: [Shortlist Days 6–8](docs/INTERVIEW_2WEEK_SHORTLIST.md#day-6-sequence-models) · [Mock 3](docs/MOCK_INTERVIEWS_30MIN.md#mock-3-transformers-and-modern-llms)
+
+### 4. Generative track: Phase 8
+
+- Phase: [Phase 8 Generative models](#phase-8-generative-models)
+- Docs: [Cheat sheet §19–20, §27](docs/DL_CONCEPTS_CHEATSHEET.md#19-autoencoders-and-vaes) · [Math §14–15, §20](docs/DL_MATH.md#14-kl-divergence-and-the-vae-elbo) · [Diffusion models](docs/DIFFUSION_MODELS.md)
+- Code: scripts [09](concepts_code/09_autoencoder_and_vae.py), [10](concepts_code/10_gan_1d.py), [16](concepts_code/16_score_matching_and_langevin.py), [20](concepts_code/20_ddpm_toy.py)
+- Interview: [Shortlist Day 9](docs/INTERVIEW_2WEEK_SHORTLIST.md#day-9-generative-models)
+
+### 5. Production track: Phase 9 + MLOps notes
+
+- Phase: [Phase 9 Evaluation, deployment and MLOps basics](#phase-9-evaluation-deployment-and-mlops-basics)
+- Docs: [Production MLOps](docs/PRODUCTION_MLOPS.md) · [Production checklist: what breaks in production](docs/PRODUCTION_CHECKLIST.md) · [Evaluation beyond accuracy](docs/EVALUATION_BEYOND_ACCURACY.md) · [Experiment tracking](docs/EXPERIMENT_TRACKING.md) · [Large-scale training](docs/LARGE_SCALE_TRAINING.md) · [Distributed training overview](docs/ADVANCED_TOPICS_OVERVIEW.md#1-large-scale-distributed-training)
+- Code: scripts [11](concepts_code/11_metrics_and_overfitting.py), [13](concepts_code/13_save_load_and_deploy_basics.py), [15](concepts_code/15_interpretability_permutation_and_pdp.py), [21](concepts_code/21_from_scratch_interview_drills.py) (calibration and imbalance drills)
+- Practice: [End-to-end case studies](docs/END_TO_END_CASE_STUDIES.md) · [Capstone](Capstone_Spam_LoRA/README.md)
+- Interview: [Shortlist Days 10, 12 and 13](docs/INTERVIEW_2WEEK_SHORTLIST.md#day-10-evaluation-beyond-accuracy) · [Mock 4](docs/MOCK_INTERVIEWS_30MIN.md#mock-4-production-dl-and-evaluation)
+
+Then [Phase 10: Capstone and interview prep](#phase-10-capstone-and-interview-prep) combines the tracks you chose.
 
 ---
 
@@ -282,7 +378,7 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 **Mini-project:** deploy the Phase 1 or Phase 5 model behind FastAPI with input validation, a Dockerfile, and a README.
 
-**Advanced:** [Production MLOps](docs/PRODUCTION_MLOPS.md) (monitoring, drift, serving options, feature stores) and [Large-Scale Training](docs/LARGE_SCALE_TRAINING.md).
+**Advanced:** [Production MLOps](docs/PRODUCTION_MLOPS.md) (monitoring, drift, serving options, feature stores) and [Large-Scale Training](docs/LARGE_SCALE_TRAINING.md). Also: [Production checklist](docs/PRODUCTION_CHECKLIST.md) (what breaks in production), [Evaluation beyond accuracy](docs/EVALUATION_BEYOND_ACCURACY.md) and [End-to-end case studies](docs/END_TO_END_CASE_STUDIES.md).
 
 ---
 
@@ -290,7 +386,7 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 
 **Time:** 2-3 weeks. **Goal:** one portfolio-grade project and confident interview answers.
 
-**In this repo:** [MUST_DO_PROJECTS.md](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md), [DL_INTERVIEW_QUESTIONS.md](docs/DL_INTERVIEW_QUESTIONS.md) (Parts A-C), [QUIZ.md](Krish_Naik_Bootcamp_DL/QUIZ.md), [MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md)
+**In this repo:** [2-week interview shortlist](docs/INTERVIEW_2WEEK_SHORTLIST.md), [Mock interviews](docs/MOCK_INTERVIEWS_30MIN.md), [Coding drills](docs/CODING_DRILLS_FROM_SCRATCH.md), [MUST_DO_PROJECTS.md](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md), [DL_INTERVIEW_QUESTIONS.md](docs/DL_INTERVIEW_QUESTIONS.md) (Parts A-C), [QUIZ.md](Krish_Naik_Bootcamp_DL/QUIZ.md), [MUST_KNOW_CONCEPTS.md](docs/MUST_KNOW_CONCEPTS.md)
 
 **Checklist**
 - [ ] Capstone: data pipeline, baseline, deep model, error analysis, deployed demo, written report.
@@ -341,6 +437,17 @@ Chapter-by-chapter notes on the book (Buduma, Buduma, Papa; O'Reilly, 2nd ed.) a
 Change ⬜ to ✅ as you finish each phase.
 
 *Last updated: 2026-12-21*
+
+---
+
+## Related repositories
+
+| Repository | Use it for |
+|---|---|
+| [st_aats1](https://github.com/yash9614/st_aats1) | Statistics foundations for Phase 0 |
+| [ml-core-notes](https://github.com/yash9614/ml-core-notes) | Classical machine learning; see [Classical ML vs deep learning](docs/CLASSICAL_ML_VS_DL.md) |
+| [generative-ai-learning-path](https://github.com/yash9614/generative-ai-learning-path) | Generative AI applications: LangChain, RAG, Hugging Face |
+| [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path) | Agentic AI: LangGraph, ReAct agents, agentic RAG, MCP |
 
 ---
 
