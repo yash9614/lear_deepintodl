@@ -1,3 +1,6 @@
+# Demonstrates: autoencoder, denoising autoencoder, VAE (reparameterization, KL, ELBO) and autoencoder anomaly detection.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md section 19 | docs/DL_MATH.md section 14 | docs/DL_DIAGRAMS.md diagrams 18 and 37
+# Related interview Qs: A9.3, A9.4, A9.10 (autoencoders and VAEs), B8.41-B8.42 (reparameterization, VAE loss), C1.9 (ELBO) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 09 - Autoencoder, denoising autoencoder, and Variational Autoencoder (VAE).
 

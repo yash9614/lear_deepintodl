@@ -1,3 +1,6 @@
+# Demonstrates: RNN vs LSTM vs GRU, the forget-gate bias, gradient flow through time, and packed sequences.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md section 9 | docs/DL_MATH.md section 10 | docs/DL_DIAGRAMS.md diagrams 10 and 11
+# Related interview Qs: A6.2-A6.4 (vanishing gradients, LSTM gates, GRU vs LSTM), B2.11 (forget-gate bias), B6.33 (packing), D3.26 (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 06 - RNN vs LSTM vs GRU in PyTorch on a long-range memory task.
 

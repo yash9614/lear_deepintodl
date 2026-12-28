@@ -1,3 +1,6 @@
+# Demonstrates: permutation importance and partial dependence, and why correlated features mislead both (needs scikit-learn).
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md section 26 | docs/DL_DIAGRAMS.md diagram 41
+# Related interview Qs: A9.8 (saliency mapping), D4.30 (permutation importance and PDP pitfalls) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 15 - Permutation importance and partial dependence, with the correlated-feature pitfall.
 

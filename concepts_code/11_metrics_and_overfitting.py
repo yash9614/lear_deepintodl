@@ -1,3 +1,6 @@
+# Demonstrates: precision, recall, F1, ROC-AUC and PR-AUC from scratch, threshold tuning, pos_weight, and early stopping.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md sections 13 and 21 | docs/DL_MATH.md section 4 | docs/DL_DIAGRAMS.md diagrams 21 and 25 | docs/EVALUATION_BEYOND_ACCURACY.md
+# Related interview Qs: B9.46-B9.49 (precision/recall, misleading accuracy, ROC vs PR, thresholds), C3.22 (95% accuracy on fraud), D7.243 (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 11 - Evaluation metrics and overfitting diagnosis with early stopping.
 

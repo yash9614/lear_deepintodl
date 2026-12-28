@@ -1,3 +1,6 @@
+# Demonstrates: convolution output sizes, parameter counts, receptive field, a residual block and global average pooling.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md sections 8 and 18 | docs/DL_MATH.md section 9 | docs/DL_DIAGRAMS.md diagrams 7 and 17
+# Related interview Qs: A5.1-A5.8 (kernels, pooling, receptive field, residual connections), B5.24 (conv output size), C1.7 (conv size and parameters) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 05 - Convolution arithmetic, parameter counts, receptive field, and a residual block.
 

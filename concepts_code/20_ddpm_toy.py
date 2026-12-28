@@ -1,3 +1,6 @@
+# Demonstrates: a tiny DDPM on a ring of 8 Gaussians: forward noising, noise-prediction loss and ancestral sampling.
+# Related note: docs/DIFFUSION_MODELS.md | docs/DL_DIAGRAMS.md diagram 49
+# Related interview Qs: D7.238-D7.239 (DDPM training and sampling), B8.45 (diffusion vs GANs and VAEs) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 20 - A tiny DDPM (denoising diffusion probabilistic model) on 2-D toy data.
 

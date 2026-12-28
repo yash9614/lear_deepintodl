@@ -1,3 +1,6 @@
+# Demonstrates: a minimal GAN training loop, the non-saturating loss, detach(), and a mode-collapse check.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md section 20 | docs/DL_MATH.md section 15 | docs/DL_DIAGRAMS.md diagram 19
+# Related interview Qs: A9.2 (GAN idea), B8.43-B8.44 (mode collapse, non-saturating loss), C1.10 and D4.28 (optimal discriminator) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 10 - A minimal GAN that learns a 1-D bimodal distribution.
 

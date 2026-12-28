@@ -33,6 +33,15 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | Practise LoRA fine-tuning | [LoRA lab](../LLM_PEFT_Exercise/README.md) | Instruction tuning on distilgpt2, trainable-parameter comparison, perplexity and exact match |
 | Do the capstone | [SMS spam capstone](../Capstone_Spam_LoRA/README.md) | Spec, success criteria, measured results, Streamlit demo |
 | Decide what to do with large files | [Large files](./LARGE_FILES.md) | Which large files moved to the GitHub Release, and what was left in place |
+| **Choose a learning track** | [Recommended learning tracks](../ROADMAP.md#recommended-learning-tracks) · [How the pieces fit together](./HOW_IT_FITS_TOGETHER.md) | Core, Vision, Sequence / LLM, Generative and Production tracks, each independent after Core |
+| **Revise for interviews in 2 weeks** | [2-week interview shortlist](./INTERVIEW_2WEEK_SHORTLIST.md) | 50 must-answer questions from the 243, by day, with recall cues and links to the full answers |
+| **Rehearse a timed interview** | [Mock interviews](./MOCK_INTERVIEWS_30MIN.md) | Four 30-minute sets (core, vision, Transformers/LLMs, production) with answer keys and a rubric |
+| **Practise coding from scratch** | [Coding drills](./CODING_DRILLS_FROM_SCRATCH.md) | 10 drills: attention, LayerNorm, training loop, LoRA, backprop, schedules, calibration, focal loss; script 21 |
+| **Prepare a model for production** | [Production checklist](./PRODUCTION_CHECKLIST.md) | What breaks in production: drift, label delay, monitoring, serving trade-offs, cost, rollout and rollback |
+| **Evaluate beyond accuracy** | [Evaluation beyond accuracy](./EVALUATION_BEYOND_ACCURACY.md) | Calibration, robustness and OOD, fairness and slices, cost-sensitive thresholds |
+| **See an end-to-end project story** | [End-to-end case studies](./END_TO_END_CASE_STUDIES.md) | Defect classifier, LLM LoRA/QLoRA serving, post-launch distribution shift (illustrative numbers) |
+| **Fill advanced gaps** | [Advanced topics overview](./ADVANCED_TOPICS_OVERVIEW.md) | Distributed training (DDP, FSDP, ZeRO, TP, PP), RLHF and DPO, multimodal models |
+| **Decide between classical ML and DL** | [Classical ML vs deep learning](./CLASSICAL_ML_VS_DL.md) | Tabular vs unstructured data, data size, latency, cost, interpretability, hybrid pipelines |
 
 ## How the docs fit together
 

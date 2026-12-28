@@ -1,3 +1,6 @@
+# Demonstrates: BatchNorm vs LayerNorm (manual vs nn), running statistics, train/eval behaviour, and inverted dropout.
+# Related note: docs/DL_CONCEPTS_CHEATSHEET.md sections 6 and 17 | docs/DL_MATH.md sections 8 and 13 | docs/DL_DIAGRAMS.md diagrams 22 and 26
+# Related interview Qs: A3.1, A3.3, A3.7 (Dropout, BatchNorm, train vs eval), B4.18 (BatchNorm vs LayerNorm), B4.20 (pre-norm vs post-norm), D1.7 (inverted dropout) (docs/DL_INTERVIEW_QUESTIONS.md)
 """
 04 - BatchNorm vs LayerNorm vs Dropout: what they compute and how train/eval mode changes them.
 
