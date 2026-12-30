@@ -15,6 +15,7 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | Look up an idea, its formula and its usual bug | [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) | 28 short sections: idea → formula → gotchas → where to practice |
 | See *why* a formula is true | [Math for DL](./DL_MATH.md) | 20 sections of short derivations (backprop, softmax + CE, Adam, attention, ELBO, Hessian, score matching) |
 | Test myself on the essentials | [Must-know concepts](./MUST_KNOW_CONCEPTS.md) | 50-item tick-box list; each item is one line plus a link to the explanation |
+| **Rapid self-test with 127 quiz questions** | [Zero-to-Hero Quiz Bank](./DL_ZERO_TO_HERO_QUIZ.md) | Krish-style multiple-choice practice covering foundations through CNNs |
 | See a picture of a process or a decision | [Diagrams](./DL_DIAGRAMS.md) | 52 Mermaid diagrams (flows, architectures, "what to do when" trees) |
 | Practise answering questions | [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) | 243 questions in four parts plus Sections D6–D7, with short spoken-length answers |
 | Read one book chapter in depth | [Book notes](./pdf_notes/fundamentals_of_dl/README.md) | Chapters 1–11 of *Fundamentals of Deep Learning*, each mapped back to the sections above |
@@ -56,6 +57,7 @@ flowchart LR
     N --> Q["Interview Q&A<br/>say it out loud"]
     R --> ADV["Advanced notes<br/>vision, diffusion, systems, MLOps"]
     R --> TYPES["8 Types overview<br/>visual map"]
+    N --> QUIZ["Zero-to-Hero Quiz<br/>127 MCQs"]
 ```
 
 Cross-links go **down the page, not sideways**: a doc links to the doc that owns the detail instead of repeating it. For example, the cheat sheet states the Adam update in one line and links to [DL_MATH §7](./DL_MATH.md#7-gradient-descent-momentum-and-adam) for the bias-correction argument.
@@ -70,6 +72,7 @@ Cross-links go **down the page, not sideways**: a doc links to the doc that owns
 | **Just the book** | [Book notes index](./pdf_notes/fundamentals_of_dl/README.md); every chapter ends with links to the cheat sheet, math, diagrams, code and questions |
 | **Close industry gaps** | After Phase 5: [Modern Vision](./MODERN_VISION.md) · After Phase 8: [Diffusion Models](./DIFFUSION_MODELS.md) · After Phase 2/9: [Large-Scale Training](./LARGE_SCALE_TRAINING.md) and [Production MLOps](./PRODUCTION_MLOPS.md) |
 | **Quick visual orientation** | [8 Types of Neural Networks](./EIGHT_TYPES_OF_NEURAL_NETWORKS.md) |
+| **Rapid quiz practice** | [Zero-to-Hero Quiz Bank](./DL_ZERO_TO_HERO_QUIZ.md) |
 
 ## Conventions (the same everywhere)
 
