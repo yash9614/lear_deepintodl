@@ -2,6 +2,10 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 14 (2027-01-02): GitHub math formatting
+
+- Converted 12 inline expressions in [Zero-to-Hero quiz](./docs/DL_ZERO_TO_HERO_QUIZ.md) and 2 in the model optimization exercises, solution 2 notebook, to dollar-delimited math so GitHub renders them. No wording or formulas changed.
+
 ### Update 13 (2027-01-02): compressed time-boxed study paths
 
 - New [START_HERE.md](./START_HERE.md): a 2-week core interview sprint (28 h), a 4-week core + one track path (40 h, five track choices) and an 8-week fuller path (64 h), each with minimum reading, code to run and a question set.
