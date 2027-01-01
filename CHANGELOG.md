@@ -37,7 +37,7 @@ Source: the user-supplied *100 Machine Learning Interview Questions and Answers*
 
 Implements the 11 suggestions from the repository evaluation.
 
-- **Learning tracks:** [Recommended learning tracks](./README.md#recommended-learning-tracks) in the README and [ROADMAP](./ROADMAP.md#recommended-learning-tracks) (Core, Vision, Sequence / LLM, Generative, Production), plus a [progress checklist](./ROADMAP.md#progress-checklist) near the top of the roadmap.
+- **Learning tracks:** [Recommended learning tracks](./docs/README_DETAILED.md#recommended-learning-tracks) in the README and [ROADMAP](./ROADMAP.md#recommended-learning-tracks) (Core, Vision, Sequence / LLM, Generative, Production), plus a [progress checklist](./ROADMAP.md#progress-checklist) near the top of the roadmap.
 - **Interview prep:** [2-week shortlist](./docs/INTERVIEW_2WEEK_SHORTLIST.md) of 50 questions drawn from the 243, by day with tags and recall cues; [four timed 30-minute mock interviews](./docs/MOCK_INTERVIEWS_30MIN.md) with answer keys and a scoring rubric.
 - **Production and evaluation:** [Production checklist](./docs/PRODUCTION_CHECKLIST.md) (drift and label delay, monitoring, serving trade-offs, cost vs latency, rollout and rollback), [Evaluation beyond accuracy](./docs/EVALUATION_BEYOND_ACCURACY.md), and three [end-to-end case studies](./docs/END_TO_END_CASE_STUDIES.md) with illustrative numbers.
 - **Coding drills:** [Coding drills from scratch](./docs/CODING_DRILLS_FROM_SCRATCH.md) and new [concepts_code/21_from_scratch_interview_drills.py](./concepts_code/21_from_scratch_interview_drills.py) with 10 NumPy drills (21 scripts total).

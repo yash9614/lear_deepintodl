@@ -11,6 +11,7 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | I want to… | Open | Why this one |
 |---|---|---|
 | Follow a study plan, phase by phase | [ROADMAP](../ROADMAP.md) | 11 phases with checklists, mini-projects and time estimates |
+| **Set up quickly or see the full learning tracks** | [Detailed guide](./README_DETAILED.md) | Complete contents, learning tracks, notebooks and setup |
 | **See a visual overview of 8 network types** | [8 Types of Neural Networks](./EIGHT_TYPES_OF_NEURAL_NETWORKS.md) | Intuitive infographic + one-line summary of each architecture |
 | Look up an idea, its formula and its usual bug | [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) | 28 short sections: idea → formula → gotchas → where to practice |
 | See *why* a formula is true | [Math for DL](./DL_MATH.md) | 20 sections of short derivations (backprop, softmax + CE, Adam, attention, ELBO, Hessian, score matching) |
