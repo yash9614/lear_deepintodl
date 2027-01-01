@@ -9,6 +9,7 @@ This is a personal study repo, so "contributing" mostly means **keeping it consi
 - [Where things go](#where-things-go)
 - [Writing conventions](#writing-conventions)
 - [Adding a concept end to end](#adding-a-concept-end-to-end)
+- [Keeping notes, concept scripts and verification scripts consistent](#keeping-notes-concept-scripts-and-verification-scripts-consistent)
 - [Checks to run before committing](#checks-to-run-before-committing)
 - [Turning on CI](#turning-on-ci)
 - [Cleanup candidates](#cleanup-candidates)
@@ -49,6 +50,14 @@ Original course material (`Krish_Naik_Bootcamp_DL/`, exercise folders, notebooks
 5. A Must-know item and two or three interview questions.
 6. Update counts (README, docs map, CHANGELOG) and run the checks below.
 
+## Keeping notes, concept scripts and verification scripts consistent
+
+- When you change a number, formula or code result in the notes, cheat sheet, quiz or interview answers, update the matching script in [concepts_code](./concepts_code/README.md) or the matching verification script at the same time. Use the script headers (`Demonstrates:` and `Related note:`) and the `Docs:` line of its docstring to find the related files.
+- Run the affected script, then update its expected values and assertions, its `Expect:` line, and any recorded output in the notes or the concepts_code table. Use only values measured by the actual run, and label illustrative examples as such.
+- If you add or remove a dependency, update `pyproject.toml`, any matching `requirements.txt` or `requirements-notebooks.txt`, run `uv lock`, and check with `uv lock --check`. Keep `concepts_code/requirements.txt` limited to what the concept scripts import. Rename files with `git mv` and update every reference to them.
+- Before committing, run `python concepts_code/run_all.py` and `python tools/check_links.py` (or `make run-concepts` and `make links`).
+- Write math only as `$...$` for inline math and `$$...$$` for display math, and run `python tools/check_math.py`.
+
 ## Checks to run before committing
 
 From the repo root:
@@ -58,14 +67,16 @@ python tools/check_links.py        # relative links and #anchors in every .md
 python tools/check_math.py         # GitHub-math lint (delimiters, braces, \begin/\end)
 cd tools && npm ci && node check_mermaid.mjs && cd ..   # parses every Mermaid diagram (Node 22.22+ or 24)
 pip install -r concepts_code/requirements.txt           # CPU build: add --extra-index-url https://download.pytorch.org/whl/cpu
-python concepts_code/run_all.py    # all 19 scripts, about a minute
+python concepts_code/run_all.py    # all 21 concept scripts, about a minute
 ```
+
+With GNU Make, `make help` lists equivalent shortcuts, including `make test`, which runs the link and math checks, all concept scripts and the MLOps tests.
 
 The link check follows GitHub's anchor rules (lowercase, punctuation removed, spaces to hyphens, `-1` suffix for repeated headings). The math check is a lint, not a renderer: it catches the mistakes that make a whole paragraph show raw TeX.
 
 ## Turning on CI
 
-[`tools/ci/checks.yml`](./tools/ci/checks.yml) runs the three doc checks and all 19 scripts on every push and pull request. It sits in `tools/ci/` because the token that prepared it could not create workflow files. To enable it:
+[`tools/ci/checks.yml`](./tools/ci/checks.yml) runs the three doc checks and all 21 concept scripts on every push and pull request. It sits in `tools/ci/` because the token that prepared it could not create workflow files. To enable it:
 
 ```bash
 mkdir -p .github/workflows

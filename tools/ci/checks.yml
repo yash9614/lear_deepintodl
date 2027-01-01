@@ -61,5 +61,5 @@ jobs:
           cache-dependency-path: concepts_code/requirements.txt
       - name: Install CPU-only dependencies
         run: pip install -r concepts_code/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
-      - name: Run all 16 scripts
+      - name: Run all 21 scripts
         run: python concepts_code/run_all.py

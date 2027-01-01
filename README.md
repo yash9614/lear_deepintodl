@@ -43,6 +43,20 @@ Next, pick a study plan in [START_HERE.md](START_HERE.md) or follow the full cou
 
 [START_HERE.md](START_HERE.md) lists the minimum reading, code and questions for each week. The longer, complete course is in the [ROADMAP](ROADMAP.md).
 
+## Convenience commands
+
+If you have GNU Make and uv, run `make help` for the available shortcuts. Without make, including on Windows PowerShell, use the plain commands:
+
+| Make | Equivalent command |
+|---|---|
+| `make setup` | `uv sync --locked` |
+| `make run-concepts` | `uv run --locked python concepts_code/run_all.py` |
+| `make run-concepts-subset SCRIPTS="03 08"` | `uv run --locked python concepts_code/run_all.py 03 08` |
+| `make links` | `python tools/check_links.py` and `python tools/check_math.py` |
+| `make test` | Run the checks above and the MLOps tests; see [Makefile](Makefile) |
+
+With pip, activate your virtual environment and run `python concepts_code/run_all.py`, optionally adding script numbers or names.
+
 ## Companion repositories
 
 | Before this repo | After this repo |

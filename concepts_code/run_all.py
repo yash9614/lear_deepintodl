@@ -4,6 +4,7 @@
 Usage:  python run_all.py                 run all 21 (about a minute on a laptop CPU)
         python run_all.py 01 05 14        run only the scripts whose number is listed
         python run_all.py --show 03       also print that script's output
+        python run_all.py optimizers_and_lr_schedules    run a script by name
 
 Each script is run in a fresh process with the current Python interpreter; the exit code is
 non-zero if any script fails or takes longer than the timeout (default 300 s).
@@ -19,14 +20,21 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("numbers", nargs="*", help="script numbers such as 01 05 (default: all)")
+    ap.add_argument("numbers", nargs="*", help="script numbers such as 01 05, or script names (default: all)")
     ap.add_argument("--show", action="store_true", help="print each script's output")
     ap.add_argument("--timeout", type=int, default=300, help="seconds per script")
     args = ap.parse_args()
 
     scripts = sorted(p for p in HERE.glob("[0-9][0-9]_*.py"))
     if args.numbers:
-        wanted = {n.zfill(2) for n in args.numbers}
+        wanted = set()
+        by_name = {}
+        for p in scripts:
+            for name in (p.name, p.stem, p.stem[3:]):
+                by_name[name] = p.name[:2]
+        for n in args.numbers:
+            key = n.replace("\\", "/").rsplit("/", 1)[-1]
+            wanted.add(by_name.get(key, n.zfill(2)))
         scripts = [p for p in scripts if p.name[:2] in wanted]
     if not scripts:
         sys.exit("no matching scripts")

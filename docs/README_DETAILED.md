@@ -356,6 +356,7 @@ For the legacy Keras Streamlit apps, use each app's own `requirements.txt` in a 
 lear_deepintodl/
 ├── README.md                              # overview and quick start
 ├── START_HERE.md                          # 2-, 4- and 8-week compressed paths
+├── Makefile                               # shortcuts for setup, concept scripts and tests
 ├── pyproject.toml, uv.lock                # dependency groups and locked versions
 ├── requirements-notebooks.txt             # pip alternative for notebooks and Transformers
 ├── ROADMAP.md                             # 11-phase study roadmap with checklists
