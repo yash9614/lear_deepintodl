@@ -8,8 +8,9 @@ The full learning tracks, complete contents, notebooks and setup options. For a 
 
 ## Contents
 
+- [Choose a time-boxed path](../README.md#choose-a-time-boxed-path)
+- [Companion repositories](../README.md#companion-repositories)
 - [Start here](#start-here)
-- [Contents](#contents)
 - [Recommended learning tracks](#recommended-learning-tracks)
 - [What is in this repo](#what-is-in-this-repo)
 - [Learning path](#learning-path)
@@ -37,28 +38,6 @@ The full learning tracks, complete contents, notebooks and setup options. For a 
 5. **Lost?** The [docs map](../docs/README.md) says which document answers which question.
 
 In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/run_all.py` to see every concept in action (about a minute on a laptop CPU).
-
-## Contents
-
-- [Choose a time-boxed path](../README.md#choose-a-time-boxed-path)
-- [Companion repositories](../README.md#companion-repositories)
-- [Start here](#start-here)
-- [Recommended learning tracks](#recommended-learning-tracks)
-- [What is in this repo](#what-is-in-this-repo)
-- [Learning path](#learning-path)
-- [Docs map](#docs-map)
-- [Practice notebooks](#practice-notebooks)
-- [Concept code](#concept-code)
-- [MLOps example](#mlops-example)
-- [Streamlit apps](#streamlit-apps)
-- [Setup](#setup)
-- [How to use this repo](#how-to-use-this-repo)
-- [Repository structure](#repository-structure)
-- [Reference repository](#reference-repository)
-- [Related repositories](#related-repositories)
-- [Maintenance](#maintenance)
-
----
 
 ## Recommended learning tracks
 
