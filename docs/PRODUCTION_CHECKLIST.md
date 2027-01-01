@@ -8,6 +8,8 @@ A practical checklist for deep learning models after they leave the notebook. It
 
 > **About the numbers:** every threshold, latency and cost figure on this page is an **illustrative example**, not a measured result. Set your own from your traffic, hardware and business costs.
 
+**Hands-on:** [End-to-end MLOps example](../MLOps_End_to_End/README.md) runs through training, calibration, threshold tuning, simulated drift monitoring and serving in one script and [executed notebook](../MLOps_End_to_End/MLOps_End_to_End.ipynb).
+
 ## Contents
 
 - [1. Data drift, concept drift and label delay](#1-data-drift-concept-drift-and-label-delay)

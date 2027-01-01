@@ -8,6 +8,8 @@ Extends the deployment basics already in the repo toward production concerns.
 
 > **Practical checklist:** for drift and label delay, monitoring and alerting, serving trade-offs (latency percentiles, batching, KV cache, quantization), cost vs latency, and safe rollout and rollback, see [Production checklist: what breaks in production](./PRODUCTION_CHECKLIST.md). Worked examples: [End-to-end case studies](./END_TO_END_CASE_STUDIES.md). Evaluation beyond accuracy: [Evaluation beyond accuracy](./EVALUATION_BEYOND_ACCURACY.md).
 
+**Hands-on:** the [end-to-end MLOps example](../MLOps_End_to_End/README.md) connects training, calibration, simulated drift monitoring and FastAPI serving.
+
 ## Serving
 
 | Option | Good for |
@@ -87,4 +89,4 @@ A feature store provides consistent feature computation for training and serving
 - [Cheat sheet §23](./DL_CONCEPTS_CHEATSHEET.md#23-saving-loading-and-deployment-basics)
 - Streamlit apps in [Krish_Naik_Bootcamp_DL](../Krish_Naik_Bootcamp_DL/)
 
-Last updated: 2026-12-21
+Last updated: 2027-01-02

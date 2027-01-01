@@ -49,6 +49,7 @@ In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/
 - [Docs map](#docs-map)
 - [Practice notebooks](#practice-notebooks)
 - [Concept code](#concept-code)
+- [MLOps example](#mlops-example)
 - [Streamlit apps](#streamlit-apps)
 - [Setup](#setup)
 - [How to use this repo](#how-to-use-this-repo)
@@ -69,7 +70,7 @@ The repo is large, so don't read it straight through. The tracks below are the f
 | **2. Vision** | 4–5 | About 3 weeks | [Phase 4](ROADMAP.md#phase-4-convolutional-neural-networks) · [Phase 5](ROADMAP.md#phase-5-transfer-learning) · [Modern vision](docs/MODERN_VISION.md) |
 | **3. Sequence / LLM** | 6–7 + LoRA/PEFT | About 4–5 weeks | [Phase 6](ROADMAP.md#phase-6-sequence-models-rnn-lstm-gru) · [Phase 7](ROADMAP.md#phase-7-attention-and-transformers) · [LoRA lab](LLM_PEFT_Exercise/README.md) |
 | **4. Generative** | 8 | About 1–2 weeks | [Phase 8](ROADMAP.md#phase-8-generative-models) · [Diffusion models](docs/DIFFUSION_MODELS.md) |
-| **5. Production** | 9 + MLOps notes | About 1–2 weeks | [Phase 9](ROADMAP.md#phase-9-evaluation-deployment-and-mlops-basics) · [Production checklist](docs/PRODUCTION_CHECKLIST.md) · [Case studies](docs/END_TO_END_CASE_STUDIES.md) |
+| **5. Production** | 9 + MLOps notes | About 1–2 weeks | [Phase 9](ROADMAP.md#phase-9-evaluation-deployment-and-mlops-basics) · [Production checklist](docs/PRODUCTION_CHECKLIST.md) · [Case studies](docs/END_TO_END_CASE_STUDIES.md) · [MLOps example](MLOps_End_to_End/README.md) |
 
 **Interview prep, any track:** [2-week shortlist (50 questions)](docs/INTERVIEW_2WEEK_SHORTLIST.md) · [4 timed mock interviews](docs/MOCK_INTERVIEWS_30MIN.md) · [coding drills from scratch](docs/CODING_DRILLS_FROM_SCRATCH.md). Phase 10 (capstone, 2–3 weeks) comes after the tracks you choose.
 
@@ -86,7 +87,7 @@ The full linear ROADMAP is **16–18 weeks**, adding up Phases 0–10. The track
 | Diagrams | 52 Mermaid diagrams: flows, architectures, "what to do when" trees | [Diagrams](docs/DL_DIAGRAMS.md) |
 | Checklist | 50 must-know concepts to tick off | [Must-know](docs/MUST_KNOW_CONCEPTS.md) |
 | Interview prep | 243 questions with spoken-length answers, in four parts plus Sections D6–D7 | [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) |
-| Code | 21 runnable CPU demos plus solved notebooks | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
+| Code | 21 runnable CPU demos plus solved notebooks and one end-to-end MLOps example | [concepts_code](concepts_code/README.md) · [notebooks](#practice-notebooks) |
 | Book notes | Chapters 1–11 of *Fundamentals of Deep Learning*, mapped to the rest | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) |
 | Course notes | Original Krish Naik notes, quizzes (32 DL + 40 ML MCQs), project ideas | [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md) |
 | Resources | Free books, courses and papers (links checked) | [Resources](docs/RESOURCES.md) |
@@ -118,7 +119,7 @@ flowchart LR
 | 6 | [Sequence models](ROADMAP.md#phase-6-sequence-models-rnn-lstm-gru) | [Streamlit apps](#streamlit-apps) · scripts [06](concepts_code/06_rnn_lstm_gru_pytorch.py), [12](concepts_code/12_word_embeddings_skipgram.py) |
 | 7 | [Attention and Transformers](ROADMAP.md#phase-7-attention-and-transformers) | [Transformers notebook](Transformers_Exercise/Transformers_Solutions_Clean.ipynb) · [GPT-2 notebook](gpt2_next_word_prediction.ipynb) · scripts [07](concepts_code/07_seq2seq_attention.py), [08](concepts_code/08_transformer_from_scratch.py) |
 | 8 | [Generative models](ROADMAP.md#phase-8-generative-models) | Scripts [09](concepts_code/09_autoencoder_and_vae.py), [10](concepts_code/10_gan_1d.py), [16](concepts_code/16_score_matching_and_langevin.py) |
-| 9 | [Evaluation, deployment and MLOps basics](ROADMAP.md#phase-9-evaluation-deployment-and-mlops-basics) | Scripts [11](concepts_code/11_metrics_and_overfitting.py), [13](concepts_code/13_save_load_and_deploy_basics.py), [15](concepts_code/15_interpretability_permutation_and_pdp.py) |
+| 9 | [Evaluation, deployment and MLOps basics](ROADMAP.md#phase-9-evaluation-deployment-and-mlops-basics) | Scripts [11](concepts_code/11_metrics_and_overfitting.py), [13](concepts_code/13_save_load_and_deploy_basics.py), [15](concepts_code/15_interpretability_permutation_and_pdp.py) · [End-to-end MLOps example](MLOps_End_to_End/README.md) |
 | 10 | [Capstone and interview prep](ROADMAP.md#phase-10-capstone-and-interview-prep) | [Must-do projects](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md) · [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) |
 
 The shorter, course-only version (7 phases, 4 to 8 weeks) is [DL_LEARNING_ROADMAP.md](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md).
@@ -138,6 +139,7 @@ Each document has one job; they link to each other instead of repeating. Full gu
 | [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) | Practise answering out loud | 243 questions (A 73 · B 60 · C 40 · D 40 · D6 24 · D7 6) |
 | [Interview Q&A, Section D6](docs/DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation) | Questions 214–237 from a 2020 interview compilation, with outdated claims corrected | 24 questions; diagrams 44–48; script 19 |
 | [Experiment tracking](docs/EXPERIMENT_TRACKING.md) | Log params, metrics, artifacts and models with local MLflow, and compare runs in the UI | Guide for phase 9 |
+| [End-to-end MLOps example](MLOps_End_to_End/README.md) | Early stopping, calibration, threshold tuning, simulated drift, saving and FastAPI serving | Phase 9 script, executed notebook and tests |
 | [LoRA instruction-tuning lab](LLM_PEFT_Exercise/README.md) | LoRA vs full fine-tuning on distilgpt2, with perplexity and exact match | Exercise + solution notebooks, script |
 | [Capstone: SMS spam with LoRA](Capstone_Spam_LoRA/README.md) | Baseline vs frozen DistilBERT vs LoRA, validation-tuned threshold, MLflow, Streamlit | Phase 10 project |
 | [Large files](docs/LARGE_FILES.md) | Large files moved to the GitHub Release, and files left in place | Inventory |
@@ -201,6 +203,7 @@ flowchart LR
 | Transfer learning | [Transfer_Learning_Solutions_Clean.ipynb](CNN_Exercise/Transfer_Learning_Solutions_Clean.ipynb) | Oxford Flowers102 (auto-download) |
 | Transformers | [Transformers_Solutions_Clean.ipynb](Transformers_Exercise/Transformers_Solutions_Clean.ipynb) | COVID tweets CSV (in folder) |
 | LoRA instruction tuning | [LoRA_Instruction_Tuning_Solutions.ipynb](LLM_PEFT_Exercise/LoRA_Instruction_Tuning_Solutions.ipynb) | Template-generated instructions (no download except the model) |
+| Production / MLOps | [MLOps_End_to_End.ipynb](MLOps_End_to_End/MLOps_End_to_End.ipynb) | scikit-learn breast cancer (built in) |
 
 Each exercise folder also holds the blank exercise notebook and the full solution notebook. [colab_solutions/](colab_solutions/README.md) has ten Colab-ready solved notebooks. Run once as written, change one thing, re-run, and note what changed.
 
@@ -246,6 +249,10 @@ python concepts_code/run_all.py 03 08      # just these
 
 ---
 
+## MLOps example
+
+[MLOps_End_to_End/](MLOps_End_to_End/README.md) is one end-to-end production example for Phase 9: training with early stopping and the best checkpoint, calibration and threshold tuning, monitoring a simulated distribution shift, saving a complete model bundle, and serving it with FastAPI. It runs on CPU and is separate from the 21 concept scripts. Run `python MLOps_End_to_End/pipeline.py` after installing its dependencies, or read the [executed notebook](MLOps_End_to_End/MLOps_End_to_End.ipynb).
+
 ## Streamlit apps
 
 Three small apps in [Krish_Naik_Bootcamp_DL](Krish_Naik_Bootcamp_DL/README.md#practical-dl-projects-streamlit-apps-included). They use TensorFlow/Keras and need trained model files that are not stored in this repo (`*.h5` and `*.pkl` are git-ignored). Copy them from the reference repo as described in the [Reference Repo Map](docs/REFERENCE_REPO_MAP.md#running-the-streamlit-apps-from-this-repo).
@@ -271,6 +278,7 @@ uv sync --extra core                                   # concept scripts and cor
 uv sync --extra core --extra notebooks                 # + running notebooks
 uv sync --extra core --extra nlp --extra tracking      # + LoRA lab, capstone, MLflow
 uv sync --extra core --extra nlp --extra tracking --extra apps   # + Streamlit demo
+uv sync --extra core --extra notebooks --extra mlops   # + end-to-end MLOps example
 uv run python concepts_code/run_all.py
 ```
 
@@ -337,7 +345,8 @@ lear_deepintodl/
 │   ├── RESOURCES.md, GAP_ANALYSIS.md, REFERENCE_REPO_MAP.md
 │   ├── REFERENCE_COURSE_WORKED_EXAMPLES.md, REFERENCE_NOTEBOOKS_DEEP_DIVE.md
 │   └── pdf_notes/fundamentals_of_dl/      # chapter notes (ch. 1-11) + index
-├── concepts_code/                         # 18 runnable concept demos, run_all.py, requirements.txt
+├── concepts_code/                         # 21 runnable concept demos, run_all.py, requirements.txt
+├── MLOps_End_to_End/                      # Phase 9: 1 end-to-end MLOps script, executed notebook and tests
 ├── tools/                                 # doc checks (links, math, Mermaid) and a ready-to-enable CI workflow
 ├── Krish_Naik_Bootcamp_DL/                # original notes, quizzes, interview prep, Streamlit apps
 ├── PyTorch_Exercise/                      # Phase 1: tensors and PyTorch basics

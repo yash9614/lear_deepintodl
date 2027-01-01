@@ -39,6 +39,7 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | **Rehearse a timed interview** | [Mock interviews](./MOCK_INTERVIEWS_30MIN.md) | Four 30-minute sets (core, vision, Transformers/LLMs, production) with answer keys and a rubric |
 | **Practise coding from scratch** | [Coding drills](./CODING_DRILLS_FROM_SCRATCH.md) | 10 drills: attention, LayerNorm, training loop, LoRA, backprop, schedules, calibration, focal loss; script 21 |
 | **Prepare a model for production** | [Production checklist](./PRODUCTION_CHECKLIST.md) | What breaks in production: drift, label delay, monitoring, serving trade-offs, cost, rollout and rollback |
+| **Run a complete production pipeline** | [End-to-end MLOps example](../MLOps_End_to_End/README.md) | Training, calibration, simulated drift monitoring, saving and FastAPI serving |
 | **Evaluate beyond accuracy** | [Evaluation beyond accuracy](./EVALUATION_BEYOND_ACCURACY.md) | Calibration, robustness and OOD, fairness and slices, cost-sensitive thresholds |
 | **See an end-to-end project story** | [End-to-end case studies](./END_TO_END_CASE_STUDIES.md) | Defect classifier, LLM LoRA/QLoRA serving, post-launch distribution shift (illustrative numbers) |
 | **Fill advanced gaps** | [Advanced topics overview](./ADVANCED_TOPICS_OVERVIEW.md) | Distributed training (DDP, FSDP, ZeRO, TP, PP), RLHF and DPO, multimodal models |

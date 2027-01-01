@@ -8,6 +8,8 @@ Three short walkthroughs of how a deep learning model goes from problem to produ
 
 > **About the numbers:** every metric, latency, cost and threshold in these case studies is an **illustrative example** used to show the reasoning. None of them is a measured result from this repository. The repository's own measured capstone results are in [Capstone: SMS spam with LoRA](../Capstone_Spam_LoRA/README.md).
 
+**Runnable example:** for a complete pipeline with measured results, see the [end-to-end MLOps example](../MLOps_End_to_End/README.md) and its [executed notebook](../MLOps_End_to_End/MLOps_End_to_End.ipynb).
+
 ## Contents
 
 - [Case study 1: Fine-tune, calibrate and monitor a defect classifier](#case-study-1-fine-tune-calibrate-and-monitor-a-defect-classifier)
