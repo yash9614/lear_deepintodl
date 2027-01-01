@@ -2,6 +2,12 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 15 (2027-01-02): end-to-end production MLOps example
+
+- New [MLOps_End_to_End/](./MLOps_End_to_End/README.md): a CPU script, an executed notebook and pytest tests covering early stopping and best-checkpoint restoration, temperature scaling, validation-based threshold tuning, monitoring of a simulated distribution shift, safetensors saving and FastAPI serving.
+- Linked from [Roadmap Phase 9](./ROADMAP.md#phase-9-evaluation-deployment-and-mlops-basics), [START_HERE](./START_HERE.md), the production checklist and case studies, and the README. Added the `mlops` dependency extra and updated NumPy to 2.6.0.
+- Corrected the README repository tree, which said 18 concept scripts, to 21. The number of concept scripts is unchanged; the MLOps script is counted separately as one additional example.
+
 ### Update 14 (2027-01-02): GitHub math formatting
 
 - Converted 12 inline expressions in [Zero-to-Hero quiz](./docs/DL_ZERO_TO_HERO_QUIZ.md) and 2 in the model optimization exercises, solution 2 notebook, to dollar-delimited math so GitHub renders them. No wording or formulas changed.

@@ -45,6 +45,7 @@ LLM_PEFT_Exercise/outputs/
 mlflow.db
 mlflow.db-*
 Capstone_Spam_LoRA/artifacts/
+MLOps_End_to_End/artifacts/
 
 # --- Large course files moved to the assets-v1 GitHub Release ---
 /DeepLearning.docx

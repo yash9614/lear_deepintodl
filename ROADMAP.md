@@ -125,7 +125,7 @@ The foundations most interviews expect: math and NumPy, neural networks and back
 - Phase: [Phase 9 Evaluation, deployment and MLOps basics](#phase-9-evaluation-deployment-and-mlops-basics)
 - Docs: [Production MLOps](docs/PRODUCTION_MLOPS.md) · [Production checklist: what breaks in production](docs/PRODUCTION_CHECKLIST.md) · [Evaluation beyond accuracy](docs/EVALUATION_BEYOND_ACCURACY.md) · [Experiment tracking](docs/EXPERIMENT_TRACKING.md) · [Large-scale training](docs/LARGE_SCALE_TRAINING.md) · [Distributed training overview](docs/ADVANCED_TOPICS_OVERVIEW.md#1-large-scale-distributed-training)
 - Code: scripts [11](concepts_code/11_metrics_and_overfitting.py), [13](concepts_code/13_save_load_and_deploy_basics.py), [15](concepts_code/15_interpretability_permutation_and_pdp.py), [21](concepts_code/21_from_scratch_interview_drills.py) (calibration and imbalance drills)
-- Practice: [End-to-end case studies](docs/END_TO_END_CASE_STUDIES.md) · [Capstone](Capstone_Spam_LoRA/README.md)
+- Practice: [End-to-end MLOps example](MLOps_End_to_End/README.md) · [End-to-end case studies](docs/END_TO_END_CASE_STUDIES.md) · [Capstone](Capstone_Spam_LoRA/README.md)
 - Interview: [Shortlist Days 10, 12 and 13](docs/INTERVIEW_2WEEK_SHORTLIST.md#day-10-evaluation-beyond-accuracy) · [Mock 4](docs/MOCK_INTERVIEWS_30MIN.md#mock-4-production-dl-and-evaluation)
 
 Then [Phase 10: Capstone and interview prep](#phase-10-capstone-and-interview-prep) combines the tracks you chose.
@@ -370,6 +370,7 @@ Phases 4-5 (vision) and 6-7 (sequences) can be done in either order after Phase 
 **Must-know concepts:** precision/recall/F1, ROC-AUC vs PR-AUC, threshold tuning, class imbalance, calibration, saving state_dict and checkpoints, inference mode, export (torch.export / ONNX), serving with an API, input validation, monitoring and drift, reproducibility.
 
 **In this repo**
+- **Hands-on:** [End-to-end MLOps example](MLOps_End_to_End/README.md): early stopping and best checkpoint, calibration and threshold tuning, simulated drift monitoring, safe saving and FastAPI serving ([executed notebook](MLOps_End_to_End/MLOps_End_to_End.ipynb))
 - Code: [11_metrics_and_overfitting.py](concepts_code/11_metrics_and_overfitting.py), [13_save_load_and_deploy_basics.py](concepts_code/13_save_load_and_deploy_basics.py)
 - Tracking: [Experiment tracking with MLflow](docs/EXPERIMENT_TRACKING.md)
 - Apps: [ann_churn](Krish_Naik_Bootcamp_DL/ann_churn), [simple_rnn_imdb](Krish_Naik_Bootcamp_DL/simple_rnn_imdb), [lstm_next_word](Krish_Naik_Bootcamp_DL/lstm_next_word)
