@@ -136,7 +136,7 @@ for X, y in loader:
 
 **Gotchas**
 - Gradients **accumulate** in PyTorch. Forgetting `zero_grad()` silently corrupts training.
-- Vanishing gradients: a product of many small $\phi'$ terms shrinks toward zero. ReLU, careful initialization, normalization and residual or gated connections all exist to fight this.
+- Vanishing gradients: a product of many small $\phi'$ terms shrinks toward zero, so early layers (or early time steps) learn very slowly. ReLU, careful initialization, normalization and residual or gated connections (such as LSTM) all exist to fight this. Before these became standard, deep networks were often pretrained one layer at a time with stacked autoencoders or restricted Boltzmann machines. Faster hardware shortens training but does not fix the underlying problem.
 - Exploding gradients: use gradient clipping, especially for RNNs.
 
 **See also:** the reference course's forward-pass numbers (1.16 → 0.761 → 0.5113), the sign of the gradient, multi-path chain rule and sigmoid vanishing products: [Reference course worked examples §1–4](./REFERENCE_COURSE_WORKED_EXAMPLES.md#1-forward-propagation-through-a-2-hidden-layer-network).
@@ -252,6 +252,17 @@ $$\tilde c_t=\tanh(W_c[h_{t-1},x_t]+b_c),\quad c_t=f_t\odot c_{t-1}+i_t\odot\til
 **GRU** merges these into two gates (update and reset) and has no separate cell state, so it is lighter and often performs similarly. **Bidirectional** RNNs read the sequence forwards and backwards and concatenate the states.
 
 Common text pipeline: tokenize, map to ids, **pad** to a fixed length, embed, recurrent layer, dense output.
+
+**Sequence learning tasks**
+
+| Task | Goal | Example and typical neural approach |
+|---|---|---|
+| Recognition or labelling | Identify a sequence or label its elements | Speech recognition, named-entity recognition with a bidirectional RNN or Transformer encoder |
+| Prediction (forecasting) | Predict the next or future elements from earlier ones | Next-word prediction, demand forecasting with an LSTM or Transformer |
+| Generation | Produce a new sequence | Music or text generation with an autoregressive decoder |
+| Sequential decision making | Choose actions over time, where each action can affect later inputs | Robot control or game playing with reinforcement or imitation learning |
+
+A **sliding window** turns a sequence into ordinary supervised examples by using a fixed number of recent steps as input. A **recurrent** model instead carries information from earlier steps in its hidden state. Older sequence labellers such as hidden Markov models and conditional random fields (CRFs) model whole label sequences; a CRF can still sit on top of an LSTM or Transformer to score dependencies between neighbouring labels. The historical **graph transformer networks** used for handwriting recognition combined neural networks and graph transducers; they are different from today's attention-based Transformers.
 
 **Where to practice:** the Streamlit apps in [Krish_Naik_Bootcamp_DL](../Krish_Naik_Bootcamp_DL/README.md#practical-dl-projects-streamlit-apps-included) (`simple_rnn_imdb`, `lstm_next_word`). The notebooks that train their models live in the reference repo; see the [reference-repo map](./REFERENCE_REPO_MAP.md). Course material: [DL_Takeaways_CH12.pdf](https://github.com/yash9614/lear_deepintodl/releases/download/assets-v1/DL_Takeaways_CH12.pdf). PyTorch RNN/LSTM/GRU with gradient-flow measurement: [06_rnn_lstm_gru_pytorch.py](../concepts_code/06_rnn_lstm_gru_pytorch.py); embeddings: [12_word_embeddings_skipgram.py](../concepts_code/12_word_embeddings_skipgram.py).
 

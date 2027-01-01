@@ -2,6 +2,15 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 12 (2027-01-01): deep-learning notes from an ML interview Q&A PDF
+
+Source: the user-supplied *100 Machine Learning Interview Questions and Answers* (24 pages, 100 questions). Only the deep-learning content was used, and the PDF itself was not committed.
+
+- [Classical ML vs deep learning](./docs/CLASSICAL_ML_VS_DL.md#how-ai-machine-learning-and-deep-learning-relate): how AI, ML and DL relate.
+- [Interview Q&A](./docs/DL_INTERVIEW_QUESTIONS.md#b1-foundations): added the perceptron learning rule to B1.1 and compared MLPs with Boltzmann machines in [214](./docs/DL_INTERVIEW_QUESTIONS.md#d6-from-a-2020-interview-qa-compilation).
+- [Cheat sheet](./docs/DL_CONCEPTS_CHEATSHEET.md#9-embeddings-and-sequence-models-rnn-lstm-gru): added sequence learning tasks and the relation to sliding windows and older sequence labellers; added a note on historical remedies for vanishing gradients in [§4](./docs/DL_CONCEPTS_CHEATSHEET.md#4-forward-pass-backpropagation-gradient-descent).
+- No new questions, sections or diagrams, so counts are unchanged. Fixed two broken links at the top of the [Zero-to-Hero quiz](./docs/DL_ZERO_TO_HERO_QUIZ.md).
+
 ### Update 11 (2026-12-28): polish (distributed training and preference optimization depth, inline diagrams, companion repositories)
 
 - **Deeper advanced topics:** [Advanced topics overview](./docs/ADVANCED_TOPICS_OVERVIEW.md) now covers mixed-precision Adam memory (about 16 bytes per parameter), ZeRO-1/2/3 and FSDP memory and communication, DDP bucketing and batch/LR scaling, Megatron-style tensor parallelism, GPipe vs 1F1B and the pipeline bubble fraction, activation checkpointing and FlashAttention, a "which parallelism when" table, the three-stage RLHF pipeline with the PPO clipped objective, DPO's implicit reward and pitfalls, a comparison of PPO, DPO, GRPO, ORPO, SimPO and RLAIF, reward hacking and evaluation pitfalls, and 10 collapsible interview Q&As. Two new diagrams.

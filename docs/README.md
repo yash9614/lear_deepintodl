@@ -42,7 +42,7 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | **Evaluate beyond accuracy** | [Evaluation beyond accuracy](./EVALUATION_BEYOND_ACCURACY.md) | Calibration, robustness and OOD, fairness and slices, cost-sensitive thresholds |
 | **See an end-to-end project story** | [End-to-end case studies](./END_TO_END_CASE_STUDIES.md) | Defect classifier, LLM LoRA/QLoRA serving, post-launch distribution shift (illustrative numbers) |
 | **Fill advanced gaps** | [Advanced topics overview](./ADVANCED_TOPICS_OVERVIEW.md) | Distributed training (DDP, FSDP, ZeRO, TP, PP), RLHF and DPO, multimodal models |
-| **Decide between classical ML and DL** | [Classical ML vs deep learning](./CLASSICAL_ML_VS_DL.md) | Tabular vs unstructured data, data size, latency, cost, interpretability, hybrid pipelines |
+| **Decide between classical ML and DL** | [Classical ML vs deep learning](./CLASSICAL_ML_VS_DL.md) | AI vs ML vs DL, tabular vs unstructured data, data size, latency, cost, interpretability, hybrid pipelines |
 
 ## How the docs fit together
 
