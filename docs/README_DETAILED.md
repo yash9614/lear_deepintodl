@@ -19,6 +19,7 @@ The full learning tracks, complete contents, notebooks and setup options. For a 
 - [MLOps example](#mlops-example)
 - [Streamlit apps](#streamlit-apps)
 - [Setup](#setup)
+- [Convenience commands](#convenience-commands)
 - [How to use this repo](#how-to-use-this-repo)
 - [Repository structure](#repository-structure)
 - [Reference repository](#reference-repository)
@@ -319,6 +320,22 @@ For the legacy Keras Streamlit apps, use each app's own `requirements.txt` in a 
 
 ---
 
+## Convenience commands
+
+If you have GNU Make and uv, run `make help` for the available shortcuts. Without make, including on Windows PowerShell, use the plain commands:
+
+| Make | Equivalent command |
+|---|---|
+| `make setup` | `uv sync --locked` |
+| `make run-concepts` | `uv run --locked python concepts_code/run_all.py` |
+| `make run-concepts-subset SCRIPTS="03 08"` | `uv run --locked python concepts_code/run_all.py 03 08` |
+| `make links` | `python tools/check_links.py` and `python tools/check_math.py` |
+| `make test` | Run the checks above and the MLOps tests; see [Makefile](../Makefile) |
+
+With pip, activate your virtual environment and run `python concepts_code/run_all.py`, optionally adding script numbers or names.
+
+---
+
 ## How to use this repo
 
 **The study loop** (per roadmap phase):
@@ -414,4 +431,3 @@ Conventions, the checks to run before committing (`tools/check_links.py`, `tools
 <!-- footnav -->
 **[← Back to README](../README.md)** · [Docs map](./README.md) · [Roadmap](../ROADMAP.md)
 <!-- /footnav -->
-
