@@ -19,7 +19,7 @@ This is a personal study repo, so "contributing" mostly means **keeping it consi
 |---|---|---|
 | A short explanation, formula and gotcha | [Cheat sheet](./docs/DL_CONCEPTS_CHEATSHEET.md) (append a numbered section) | Its table of contents; link from the matching [roadmap](./ROADMAP.md) phase |
 | A derivation | [DL_MATH](./docs/DL_MATH.md) (append a numbered section) | The cheat sheet section links to it |
-| A tick-box concept | [Must-know](./docs/MUST_KNOW_CONCEPTS.md) | Counts in README and [docs map](./docs/README.md) |
+| A tick-box concept | [Must-know](./docs/MUST_KNOW_CONCEPTS.md) | Counts in README, [detailed guide](./docs/README_DETAILED.md) and [docs map](./docs/README.md) |
 | A picture | [Diagrams](./docs/DL_DIAGRAMS.md) (append; never renumber) | Table of contents and the cheat sheet section |
 | A question and answer | [Interview Q&A](./docs/DL_INTERVIEW_QUESTIONS.md) | The counts table at the top |
 | A runnable demo | `concepts_code/NN_name.py` | [concepts_code README](./concepts_code/README.md) table; cheat sheet `Where to practice` line |

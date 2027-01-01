@@ -18,7 +18,7 @@ python 01_mlp_from_scratch_numpy.py # one script
 python run_all.py                   # all 21 with a pass/fail table (python run_all.py 03 08 for a subset)
 ~~~
 
-To install the CPU-only PyTorch wheel: `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+From the repository root, use `uv sync` (Python 3.12+), or install the same three packages with pip. For the smaller CPU-only PyTorch wheel on Linux and Windows, add `--extra-index-url https://download.pytorch.org/whl/cpu` to the pip command. On macOS, omit that option.
 
 ## Files
 

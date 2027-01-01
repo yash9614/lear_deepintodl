@@ -30,7 +30,7 @@ Roadmap phase: [Phase 10: Capstone and interview prep](../ROADMAP.md#phase-10-ca
 ## Run
 
 ```bash
-uv sync --extra core --extra nlp --extra tracking --extra apps
+uv sync --extra notebooks --extra transformers --extra tracking --extra apps
 python Capstone_Spam_LoRA/train.py            # CPU-size run
 python Capstone_Spam_LoRA/train.py --full     # more epochs
 streamlit run Capstone_Spam_LoRA/app.py

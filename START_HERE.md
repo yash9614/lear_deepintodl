@@ -21,12 +21,12 @@ These paths assume basic Python and NumPy and the idea of training, validation a
 
 ## Setup and code notes
 
-Run scripts from the repository root, for example `python concepts_code/run_all.py 01 02`. Install the concept-script dependencies with `pip install -r concepts_code/requirements.txt`, or use the [root environment](docs/README_DETAILED.md#setup) (`uv sync --extra core --extra notebooks`). Run each notebook from its own folder.
+Run scripts from the repository root, for example `python concepts_code/run_all.py 01 02`. Install the concept-script dependencies with `pip install -r concepts_code/requirements.txt`, or use the [root environment](docs/README_DETAILED.md#setup) (`uv sync --extra notebooks`). Run each notebook from its own folder.
 
 - **Numbered scripts** are the [concepts_code](concepts_code/README.md) demos. All 21 run on CPU with synthetic data and need no downloads. The neural networks, manual optimizers and regularization notebooks also run on CPU, with local data or no data.
 - **†** downloads a dataset. The CNN notebook downloads FashionMNIST; the transfer learning notebook downloads Oxford Flowers102 and pretrained ResNet18 weights; the Transformers notebook downloads `bert-base-cased`. A free Google Colab GPU runtime is recommended for these, especially transfer learning and BERT. See [colab_solutions/README.md](colab_solutions/README.md) for Colab copies.
-- **‡** needs extra packages (`uv sync --extra core --extra nlp --extra tracking`) and downloads a pretrained model from Hugging Face on the first run: `distilbert/distilgpt2` for LoRA or `distilbert-base-uncased` for the capstone. The default commands run on CPU; the capstone takes several minutes. Save the `--full` option for a GPU. If you are offline, `python LLM_PEFT_Exercise/lora_instruction_tuning.py --offline-tiny` checks the LoRA code with a random tiny model.
-- **¶** needs the MLOps extra: `uv sync --extra core --extra notebooks --extra mlops`. The [end-to-end MLOps example](MLOps_End_to_End/README.md) runs on CPU without downloads. In the 4-week production track (week 4) and week 8 of the 8-week path, use it as the hands-on deployment exercise within that week's existing hours.
+- **‡** needs extra packages (`uv sync --extra notebooks --extra transformers --extra tracking`) and downloads a pretrained model from Hugging Face on the first run: `distilbert/distilgpt2` for LoRA or `distilbert-base-uncased` for the capstone. The default commands run on CPU; the capstone takes several minutes. Save the `--full` option for a GPU. If you are offline, `python LLM_PEFT_Exercise/lora_instruction_tuning.py --offline-tiny` checks the LoRA code with a random tiny model.
+- **¶** needs the MLOps extra: `uv sync --extra notebooks --extra mlops`. The [end-to-end MLOps example](MLOps_End_to_End/README.md) runs on CPU without downloads. In the 4-week production track (week 4) and week 8 of the 8-week path, use it as the hands-on deployment exercise within that week's existing hours.
 
 ---
 

@@ -272,30 +272,50 @@ Three small apps in [Krish_Naik_Bootcamp_DL](../Krish_Naik_Bootcamp_DL/README.md
 
 **With uv and the root environment file** (Python 3.12 or newer; `pyproject.toml` + `uv.lock`, torch locked to the CPU build):
 
+The default `uv sync` installs only the concept-script dependencies: torch, NumPy and scikit-learn. Every extra below includes those three. Combine extras with additional `--extra` options.
+
+| Extra or group | Installs | Use it for |
+|---|---|---|
+| `concepts` | torch, NumPy, scikit-learn (same as the default) | The 21 concept scripts |
+| `notebooks` | pandas, Matplotlib, seaborn, joblib, torchvision, Optuna, tqdm, JupyterLab, IPykernel, nbformat, nbclient | PyTorch notebooks, including vision and hyperparameter tuning |
+| `transformers` or `llm` | Transformers, PEFT, Datasets, Accelerate | Transformer notebooks, LoRA lab and spam capstone |
+| `tracking` | MLflow | Local experiment tracking |
+| `apps` | Streamlit | Streamlit demo for the spam capstone |
+| `mlops` | Matplotlib, SciPy, safetensors, FastAPI, Pydantic, Uvicorn, pytest, HTTPX2 | End-to-end MLOps example and its tests |
+| `--group dev` | MLOps packages, Jupyter kernel and notebook execution tools | Contributor tests; not installed by default |
+| `all` | All of the above | Every current part of the repo, except the separate legacy Keras apps |
+
 ```bash
-uv sync --extra core                                   # concept scripts and core notebooks
-uv sync --extra core --extra notebooks                 # + running notebooks
-uv sync --extra core --extra nlp --extra tracking      # + LoRA lab, capstone, MLflow
-uv sync --extra core --extra nlp --extra tracking --extra apps   # + Streamlit demo
-uv sync --extra core --extra notebooks --extra mlops   # + end-to-end MLOps example
+uv sync                                                # concept scripts
+uv sync --extra notebooks                              # + running notebooks
+uv sync --extra notebooks --extra transformers --extra tracking      # + LoRA lab and capstone
+uv sync --extra transformers --extra tracking --extra apps           # + capstone Streamlit demo
+uv sync --extra notebooks --extra mlops                # + end-to-end MLOps example
+uv sync --group dev                                    # + contributor tests
 uv run python concepts_code/run_all.py
+uv run --extra notebooks jupyter lab
 ```
 
-For a CUDA build of torch, install it from the PyTorch CUDA index (for example `https://download.pytorch.org/whl/cu126`) instead of the locked CPU wheel. The per-folder `requirements.txt` files are kept.
+Pass the same `--extra` options to `uv run` when the command needs them. The previous extra names still work: `core` now installs `notebooks`, and `nlp` is an alias for `transformers`.
 
-**Local setup with pip** (Python 3.10 or newer):
+Torchvision is pinned to 0.29.1, the newest CPU build on the PyTorch CPU index; PyPI also has 0.29.2. For a CUDA build of torch, install it from the PyTorch CUDA index (for example `https://download.pytorch.org/whl/cu126`) instead of the locked CPU wheel. The per-folder `requirements.txt` files are kept.
+
+**Local setup with pip** (Python 3.10 or newer for the concept scripts; use Python 3.12 or newer for the pinned notebook packages):
 
 ```bash
 git clone https://github.com/yash9614/lear_deepintodl.git
 cd lear_deepintodl
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install torch torchvision pandas numpy scikit-learn matplotlib seaborn optuna transformers datasets jupyter
-# concept scripts only need: pip install -r concepts_code/requirements.txt
+python -m pip install -r concepts_code/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# optional: add the packages for notebooks and Transformers
+python -m pip install -r requirements-notebooks.txt --extra-index-url https://download.pytorch.org/whl/cpu
 jupyter lab
 ```
 
-For the Streamlit apps, use each app's own `requirements.txt` (it pins TensorFlow 2.15) in a separate environment.
+On macOS, leave out `--extra-index-url https://download.pytorch.org/whl/cpu`; pip then installs PyTorch from PyPI.
+
+For the legacy Keras Streamlit apps, use each app's own `requirements.txt` in a separate environment. These files retain the original TensorFlow 2.15 pin for the saved `.h5` models and tokenizers from the reference course; they are not part of the root environment.
 
 ---
 
@@ -336,6 +356,8 @@ For the Streamlit apps, use each app's own `requirements.txt` (it pins TensorFlo
 lear_deepintodl/
 ├── README.md                              # overview and quick start
 ├── START_HERE.md                          # 2-, 4- and 8-week compressed paths
+├── pyproject.toml, uv.lock                # dependency groups and locked versions
+├── requirements-notebooks.txt             # pip alternative for notebooks and Transformers
 ├── ROADMAP.md                             # 11-phase study roadmap with checklists
 ├── CHANGELOG.md, CONTRIBUTING.md          # update history; conventions, checks, cleanup candidates
 ├── docs/                                  # concepts, math, diagrams, interview answers (start at docs/README.md)

@@ -1,7 +1,8 @@
 # Runtime dependencies for the scripts in this folder (CPU is enough).
-# CPU-only PyTorch wheel (smaller download):
-#   pip install torch --index-url https://download.pytorch.org/whl/cpu
-torch>=2.2
-numpy>=1.24
-# Only 15_interpretability_permutation_and_pdp.py imports scikit-learn
-scikit-learn>=1.2
+# Only 15_interpretability_permutation_and_pdp.py imports scikit-learn.
+# CPU-only PyTorch wheel on Linux and Windows (smaller download):
+#   pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+#   then pip install -r concepts_code/requirements.txt
+torch==2.16.0
+numpy==2.6.0
+scikit-learn==1.10.0
