@@ -4,7 +4,7 @@
 
 Cover the answer, try out loud, then check.
 
-Concepts are covered in the [cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md), [must-know list](docs/MUST_KNOW_CONCEPTS.md), and concept scripts.
+Concepts are covered in the [cheat sheet](./DL_CONCEPTS_CHEATSHEET.md), [must-know list](./MUST_KNOW_CONCEPTS.md), and concept scripts.
 
 ---
 

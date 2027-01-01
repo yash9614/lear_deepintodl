@@ -135,7 +135,7 @@ Each document has one job; they link to each other instead of repeating. Full gu
 | [Evaluation beyond accuracy](docs/EVALUATION_BEYOND_ACCURACY.md) | Calibration, robustness, fairness and slices, cost-sensitive thresholds | Guide |
 | [End-to-end case studies](docs/END_TO_END_CASE_STUDIES.md) | Defect classifier, LLM fine-tuning and serving, post-launch distribution shift | 3 case studies |
 | [Advanced topics overview](docs/ADVANCED_TOPICS_OVERVIEW.md) | Distributed training (DDP, FSDP, ZeRO, TP, PP), RLHF and DPO, multimodal models | Overview |
-| [Classical ML vs deep learning](docs/CLASSICAL_ML_VS_DL.md) | When to choose classical ML, deep learning or a hybrid, with links to ml-core-notes | Decision guide |
+| [Classical ML vs deep learning](docs/CLASSICAL_ML_VS_DL.md) | How AI, ML and deep learning relate; when to choose classical ML, deep learning or a hybrid, with links to ml-core-notes | Decision guide |
 | [Book notes](docs/pdf_notes/fundamentals_of_dl/README.md) | Chapter-level depth, each linked back to the sections above | 11 chapters |
 | [Resources](docs/RESOURCES.md) | Free books, courses, papers, compute | checked links |
 | [Gap analysis](docs/GAP_ANALYSIS.md) · [CHANGELOG](CHANGELOG.md) | What is covered, bugs found and fixed, history of each update | |

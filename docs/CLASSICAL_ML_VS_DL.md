@@ -8,6 +8,14 @@ Deep learning is not automatically the right tool. This short guide helps you de
 
 The classical side is covered in the companion repository [ml-core-notes](https://github.com/yash9614/ml-core-notes), especially [Calibration, cost-sensitive thresholds, multi-label problems, and classical ML vs deep learning](https://github.com/yash9614/ml-core-notes/blob/main/notes/21-calibration-cost-multilabel-classical-vs-dl.md#4-when-classical-ml-still-wins-over-deep-learning).
 
+## How AI, machine learning and deep learning relate
+
+- **Artificial intelligence (AI)** is the broad field of building systems that perform tasks associated with human intelligence. It also includes systems that do not learn from data, such as hand-written rules and search.
+- **Machine learning (ML)** is the part of AI in which systems learn patterns from data or experience instead of relying only on hand-written rules.
+- **Deep learning (DL)** is the part of ML that uses neural networks with several learned layers. Successive layers turn the input into increasingly abstract features; in an image model, early layers often respond to edges and later layers to parts or objects.
+
+So the usual nesting is DL within ML within AI. The main practical difference from classical ML is where the features come from: a classical pipeline usually depends on features designed beforehand, whereas a deep network learns its features together with the task. Deep learning replaces neither rule-based AI nor classical ML in every situation (see the table below).
+
 ## Quick decision table
 
 | Factor | Favours classical ML | Favours deep learning |
