@@ -160,7 +160,7 @@ A stack of linear layers is still just one linear transformation. Activation fun
 - Tastes all the data to see if it's sweet or sour
 
 **Answer:** Applies a weight to the input and uses an activation function to determine the output  
-A neuron computes \(\sum w_i x_i + b\) and then passes the result through an activation \(f(\cdot)\). That combination is the basic computational unit.
+A neuron computes $\sum w_i x_i + b$ and then passes the result through an activation $f(\cdot)$. That combination is the basic computational unit.
 
 ---
 
@@ -208,7 +208,7 @@ Softmax turns a vector of raw scores into a probability distribution that sums t
 - It’s fast to calculate and helps with introducing non-linearity
 
 **Answer:** It’s fast to calculate and helps with introducing non-linearity  
-ReLU is just \(\max(0, x)\)—cheap to compute—and it still injects the non-linearity the network needs. It also reduces the vanishing-gradient problem that sigmoid/tanh suffer from.
+ReLU is just $\max(0, x)$—cheap to compute—and it still injects the non-linearity the network needs. It also reduces the vanishing-gradient problem that sigmoid/tanh suffer from.
 
 ---
 
@@ -1136,7 +1136,7 @@ Zero-padding (especially “same” padding) keeps feature-map height/width from
 - Introduces non-linearity by outputting the positive part of the input
 
 **Answer:** Introduces non-linearity by outputting the positive part of the input  
-\(\mathrm{ReLU}(x)=\max(0,x)\).
+$\mathrm{ReLU}(x)=\max(0,x)$.
 
 ---
 
@@ -1244,7 +1244,7 @@ Training is mostly big GEMMs; GPUs have thousands of cores for that.
 - Data augmentation
 
 **Answer:** Lasso regression  
-L1 \(\lambda\sum|w|\). Ridge is L2.
+L1 $\lambda\sum|w|$. Ridge is L2.
 
 ---
 
@@ -1256,7 +1256,7 @@ L1 \(\lambda\sum|w|\). Ridge is L2.
 - It determines how far the filter moves during the convolution process
 
 **Answer:** It determines how far the filter moves during the convolution process  
-Stride \(s\): filter jumps \(s\) pixels; \(s>1\) downsamples.
+Stride $s$: filter jumps $s$ pixels; $s>1$ downsamples.
 
 ---
 
@@ -1304,7 +1304,7 @@ Velocity can carry parameters through small local minima and flat regions. Stand
 - A technique for reducing the number of layers
 
 **Answer:** A method for updating weights to minimize error  
-\(w \leftarrow w - \eta\,\partial L/\partial w\).
+$w \leftarrow w - \eta\thinspace \partial L/\partial w$.
 
 ---
 
@@ -1316,7 +1316,7 @@ Velocity can carry parameters through small local minima and flat regions. Stand
 - It softens the character of the neuron.
 
 **Answer:** It converts outputs into a probability distribution for classification  
-Softmax → values in \((0,1)\) that sum to 1 across classes.
+Softmax → values in $(0,1)$ that sum to 1 across classes.
 
 ---
 
@@ -1328,7 +1328,7 @@ Softmax → values in \((0,1)\) that sum to 1 across classes.
 - It is a breathing technique that helps neural network stay calm and balanced
 
 **Answer:** To normalize the layer inputs for improved stability  
-Per-batch standardize, then learn \(\gamma,\beta\). Enables higher LR and more stable training.
+Per-batch standardize, then learn $\gamma,\beta$. Enables higher LR and more stable training.
 
 ---
 
@@ -1424,7 +1424,7 @@ Multi-class output layer. Sigmoid is binary; ReLU/tanh are hidden activations.
 - To deposit money into an RD on your behalf.
 
 **Answer:** Handle sequential data with memory  
-Hidden state \(h_t = f(h_{t-1}, x_t)\) carries the past.
+Hidden state $h_t = f(h_{t-1}, x_t)$ carries the past.
 
 ---
 
