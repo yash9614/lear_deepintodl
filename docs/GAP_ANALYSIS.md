@@ -114,7 +114,7 @@ Bugs 1–5 were **fixed in update 3** (2026-12-14) with minimal edits to only th
 
 **Status: ✅ fixed.** `nn.Softmax` removed from the model cells (cell 18 and the Optuna model in cell 33 of the tuning solution; cell 12 of the training-algorithms solution). The markdown exercise text was left unchanged.
 
-- **Files:** `Model_Optimization_HyperparameterTuning_Exercise/Model_Optimization_Hyperparameter_Tunning_Excerise_Solution.ipynb` (model cells with `nn.Softmax(dim=1)`, used with `nn.CrossEntropyLoss()`) and `Model_Optimization_Training_Exercises/Model_Optimization_Training_Alogrithms_Excerise_1_solution.ipynb` (same pattern).
+- **Files:** `Model_Optimization_HyperparameterTuning_Exercise/Model_Optimization_Hyperparameter_Tuning_Exercise_Solution.ipynb` (model cells with `nn.Softmax(dim=1)`, used with `nn.CrossEntropyLoss()`) and `Model_Optimization_Training_Exercises/Model_Optimization_Training_Algorithms_Exercise_1_solution.ipynb` (same pattern).
 - **Why it's wrong:** `CrossEntropyLoss` applies log-softmax itself. Feeding it probabilities computes $\log\mathrm{softmax}(\mathrm{softmax}(z))$; the inputs are squeezed into $[0,1]$, so the loss can't get close to 0 and gradients are weak, which makes training slow and makes optimizer comparisons misleading.
 - **Fix:** delete the `nn.Softmax(dim=1)` layer (output raw logits); apply `torch.softmax` only when you need probabilities at inference. The clean notebooks and `colab_solutions/04` already do this.
 
@@ -164,7 +164,7 @@ See [REFERENCE_REPO_MAP.md](./REFERENCE_REPO_MAP.md#things-worth-knowing-in-the-
 - `~$epLearning.docx` in the root is a Microsoft Office lock file left over from an open document; safe to delete if you want.
 - `PyTorch_Exercise/` contains two duplicate notebooks with `(2)` in the name; their checksums are identical to the originals, so they are safe to delete.
 - Large binaries: `DeepLearning.docx` (42 MB), `random_files/document.pdf` (18 MB) and the course PDFs (4-6 MB each) were moved to the [Course assets release](https://github.com/yash9614/lear_deepintodl/releases/tag/assets-v1) and removed from the branch. Older copies remain in git history because history was not rewritten. See [LARGE_FILES.md](./LARGE_FILES.md).
-- Folder/file names have typos (`Excerise`, `Alogrithms`, `Tunning`); renaming would break existing links, so they were left as is.
+- ~~Folder/file names have typos (`Excerise`, `Alogrithms`, `Tunning`)~~ Fixed: the notebooks were renamed to `Exercise`, `Algorithms` and `Tuning`, and references were updated.
 - ~~`TRANSFORMERS_IN_DEPTH.md` writes math as `\( ... \)`, which GitHub doesn't render; GitHub uses `$...$` and `$$...$$`.~~ ✅ Fixed in update 3 (formatting only), together with the same issue in `REINFORCEMENT_LEARNING_SUMMARY.md`, `BOOK_CONCEPTS_EXPANDED.md` and `GENERATIVE_AND_INTERPRETABILITY.md`.
 - `SelfStudy_IndustryCV_VisualSort/README.md` mentions `visual_sort_colab_session.ipynb`, which isn't in the repo.
 
