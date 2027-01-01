@@ -2,6 +2,13 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 16 (2027-01-02): shorter README, corrected notebook names and simpler setup
+
+- Shortened the [README](./README.md) and added a five-minute Quick Start. The full learning tracks, contents and setup options moved to the [detailed guide](./docs/README_DETAILED.md).
+- Corrected spelling in six optimization notebook filenames (`Tunning`, `Alogrithms` and `Excerise`) and updated references. The two `(2)` duplicate notebooks and historical changelog entries are unchanged.
+- Made `uv sync` install the minimal concept-script dependencies by default, organized other packages into optional extras and a development group, and added [requirements-notebooks.txt](./requirements-notebooks.txt) for pip users.
+- Added a [Makefile](./Makefile) with setup, run and test shortcuts, support for selecting concept scripts by name, and consistency guidance in [CONTRIBUTING](./CONTRIBUTING.md#keeping-notes-concept-scripts-and-verification-scripts-consistent). Corrected stale counts in the docs map and contributing notes. No educational content was removed.
+
 ### Update 15 (2027-01-02): end-to-end production MLOps example
 
 - New [MLOps_End_to_End/](./MLOps_End_to_End/README.md): a CPU script, an executed notebook and pytest tests covering early stopping and best-checkpoint restoration, temperature scaling, validation-based threshold tuning, monitoring of a simulated distribution shift, safetensors saving and FastAPI serving.
