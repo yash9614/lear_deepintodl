@@ -1,7 +1,7 @@
 # Classical ML vs Deep Learning: A Decision Guide
 
 <!-- nav -->
-**[← Back to README](../README.md)** · [Docs map](./README.md) · [Roadmap](../ROADMAP.md) · [Related repositories](../README.md#related-repositories)
+**[← Back to README](../README.md)** · [Docs map](./README.md) · [Roadmap](../ROADMAP.md) · [Related repositories](README_DETAILED.md#related-repositories)
 <!-- /nav -->
 
 Deep learning is not automatically the right tool. This short guide helps you decide between classical machine learning and deep learning, and shows where the two work together.

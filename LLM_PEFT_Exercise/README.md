@@ -19,7 +19,7 @@ Roadmap phase: [Phase 7: Attention and Transformers](../ROADMAP.md#phase-7-atten
 ## Run
 
 ```bash
-uv sync --extra core --extra nlp --extra tracking --extra notebooks
+uv sync --extra notebooks --extra transformers --extra tracking
 python LLM_PEFT_Exercise/lora_instruction_tuning.py                 # tiny CPU run
 python LLM_PEFT_Exercise/lora_instruction_tuning.py --full          # more words and epochs (GPU / Colab)
 python LLM_PEFT_Exercise/lora_instruction_tuning.py --offline-tiny  # random tiny GPT-2, no download, tests the code path

@@ -21,9 +21,9 @@ Start with the executed notebook [MLOps_End_to_End.ipynb](MLOps_End_to_End.ipynb
 Python 3.12 or newer. From the repository root:
 
 ```bash
-uv sync --extra core --extra notebooks --extra mlops
-uv run --extra core --extra mlops python MLOps_End_to_End/pipeline.py
-uv run --extra core --extra mlops python -m pytest MLOps_End_to_End -q
+uv sync --extra notebooks --extra mlops
+uv run --extra mlops python MLOps_End_to_End/pipeline.py
+uv run --extra mlops python -m pytest MLOps_End_to_End -q
 ```
 
 Or with pip, inside a virtual environment:

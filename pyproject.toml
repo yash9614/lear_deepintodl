@@ -3,43 +3,62 @@ name = "lear-deepintodl"
 version = "0.1.0"
 description = "Deep learning study repo: concept scripts, notebooks, LoRA lab, capstone and experiment tracking"
 requires-python = ">=3.12"
-dependencies = []
-
-[project.optional-dependencies]
-# Concept scripts and the core PyTorch notebooks
-core = [
+# Default install: only what the concept scripts import. Same packages as concepts_code/requirements.txt.
+dependencies = [
     "torch==2.16.0",
     "numpy==2.6.0",
-    "matplotlib==3.11.2",
-    "pandas==3.1.2",
     "scikit-learn==1.10.0",
+]
+
+[project.optional-dependencies]
+# Minimal set for concepts_code (also installed by default)
+concepts = [
+    "torch==2.16.0",
+    "numpy==2.6.0",
+    "scikit-learn==1.10.0",
+]
+
+# PyTorch notebooks, including vision, hyperparameter tuning and JupyterLab
+notebooks = [
+    "pandas==3.1.2",
+    "matplotlib==3.11.2",
     "seaborn==0.13.2",
     "joblib==1.6.0",
-]
-# Running and executing notebooks
-notebooks = [
+    "torchvision==0.29.1",
+    "optuna==5.1.0",
+    "tqdm==4.70.2",
+    "jupyterlab==4.7.0",
     "ipykernel==7.4.0",
     "nbformat==5.11.1",
     "nbclient==0.11.0",
 ]
-# LoRA / PEFT lab and the spam capstone
-nlp = [
+
+# LoRA / PEFT lab, Transformer notebooks and the spam capstone
+transformers = [
     "transformers==5.27.1",
     "peft==0.22.0",
     "datasets==5.2.0",
     "accelerate==1.16.0",
 ]
+
+# Alias of transformers
+llm = [
+    "lear-deepintodl[transformers]",
+]
+
 # Local experiment tracking
 tracking = [
     "mlflow==3.19.0",
 ]
-# Streamlit demo apps
+
+# Streamlit demo for the spam capstone
 apps = [
     "streamlit==1.69.0",
 ]
 
 # End-to-end production / MLOps example and its tests
 mlops = [
+    "matplotlib==3.11.2",
     "scipy==1.18.1",
     "safetensors==0.8.0",
     "fastapi==0.170.9",
@@ -49,8 +68,33 @@ mlops = [
     "httpx2==2.18.4",
 ]
 
+# Everything above, except the separate legacy Keras apps
+all = [
+    "lear-deepintodl[notebooks,transformers,tracking,apps,mlops]",
+]
+
+# Previous name, kept so older setup commands still work; use notebooks instead
+core = [
+    "lear-deepintodl[notebooks]",
+]
+
+# Previous name, kept so older setup commands still work; use transformers instead
+nlp = [
+    "lear-deepintodl[transformers]",
+]
+
+[dependency-groups]
+dev = [
+    "lear-deepintodl[mlops]",
+    "nbformat==5.11.1",
+    "nbclient==0.11.0",
+    "ipykernel==7.4.0",
+]
+
 [tool.uv]
 package = false
+# Keep the default environment minimal; use `uv sync --group dev` for contributor tools.
+default-groups = []
 
 # Lock the CPU build of torch (smaller download). For CUDA, install torch from
 # https://download.pytorch.org/whl/cu126 instead and leave this index out.
@@ -61,3 +105,4 @@ explicit = true
 
 [tool.uv.sources]
 torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }

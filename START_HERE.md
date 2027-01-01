@@ -21,12 +21,12 @@ These paths assume basic Python and NumPy and the idea of training, validation a
 
 ## Setup and code notes
 
-Run scripts from the repository root, for example `python concepts_code/run_all.py 01 02`. Install the concept-script dependencies with `pip install -r concepts_code/requirements.txt`, or use the [root environment](README.md#setup) (`uv sync --extra core --extra notebooks`). Run each notebook from its own folder.
+Run scripts from the repository root, for example `python concepts_code/run_all.py 01 02`. Install the concept-script dependencies with `pip install -r concepts_code/requirements.txt`, or use the [root environment](docs/README_DETAILED.md#setup) (`uv sync --extra notebooks`). Run each notebook from its own folder.
 
 - **Numbered scripts** are the [concepts_code](concepts_code/README.md) demos. All 21 run on CPU with synthetic data and need no downloads. The neural networks, manual optimizers and regularization notebooks also run on CPU, with local data or no data.
 - **†** downloads a dataset. The CNN notebook downloads FashionMNIST; the transfer learning notebook downloads Oxford Flowers102 and pretrained ResNet18 weights; the Transformers notebook downloads `bert-base-cased`. A free Google Colab GPU runtime is recommended for these, especially transfer learning and BERT. See [colab_solutions/README.md](colab_solutions/README.md) for Colab copies.
-- **‡** needs extra packages (`uv sync --extra core --extra nlp --extra tracking`) and downloads a pretrained model from Hugging Face on the first run: `distilbert/distilgpt2` for LoRA or `distilbert-base-uncased` for the capstone. The default commands run on CPU; the capstone takes several minutes. Save the `--full` option for a GPU. If you are offline, `python LLM_PEFT_Exercise/lora_instruction_tuning.py --offline-tiny` checks the LoRA code with a random tiny model.
-- **¶** needs the MLOps extra: `uv sync --extra core --extra notebooks --extra mlops`. The [end-to-end MLOps example](MLOps_End_to_End/README.md) runs on CPU without downloads. In the 4-week production track (week 4) and week 8 of the 8-week path, use it as the hands-on deployment exercise within that week's existing hours.
+- **‡** needs extra packages (`uv sync --extra notebooks --extra transformers --extra tracking`) and downloads a pretrained model from Hugging Face on the first run: `distilbert/distilgpt2` for LoRA or `distilbert-base-uncased` for the capstone. The default commands run on CPU; the capstone takes several minutes. Save the `--full` option for a GPU. If you are offline, `python LLM_PEFT_Exercise/lora_instruction_tuning.py --offline-tiny` checks the LoRA code with a random tiny model.
+- **¶** needs the MLOps extra: `uv sync --extra notebooks --extra mlops`. The [end-to-end MLOps example](MLOps_End_to_End/README.md) runs on CPU without downloads. In the 4-week production track (week 4) and week 8 of the 8-week path, use it as the hands-on deployment exercise within that week's existing hours.
 
 ---
 
@@ -138,7 +138,7 @@ The weeks 5 and 8 hours include the mock interviews listed in those weeks. If yo
 - **Extra derivations:** any [math](docs/DL_MATH.md) section not listed in your path, such as neural style transfer or the Hessian.
 - **Other topics:** multimodal models ([advanced topics §3](docs/ADVANCED_TOPICS_OVERVIEW.md#3-multimodal-models-and-vision-language-models)) and every track you did not choose.
 - **Duplicate practice:** blank course notebooks, original full-length solution notebooks, and verification scripts [17](concepts_code/17_reference_course_worked_examples.py), [18](concepts_code/18_book_and_ref_notebooks_verified.py) and [19](concepts_code/19_interview_qa_pdf_verified.py).
-- **Legacy demos:** the TensorFlow/Keras [Streamlit apps](README.md#streamlit-apps), which need a separate environment and trained model files.
+- **Legacy demos:** the TensorFlow/Keras [Streamlit apps](docs/README_DETAILED.md#streamlit-apps), which need a separate environment and trained model files.
 - **Later projects:** the [ROADMAP](ROADMAP.md) mini-projects and the [must-do projects](Krish_Naik_Bootcamp_DL/MUST_DO_PROJECTS.md).
 - **Maintenance pages:** [gap analysis](docs/GAP_ANALYSIS.md), [large files](docs/LARGE_FILES.md), [contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md).
 

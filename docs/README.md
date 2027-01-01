@@ -11,6 +11,7 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | I want to… | Open | Why this one |
 |---|---|---|
 | Follow a study plan, phase by phase | [ROADMAP](../ROADMAP.md) | 11 phases with checklists, mini-projects and time estimates |
+| **Set up quickly or see the full learning tracks** | [Detailed guide](./README_DETAILED.md) | Complete contents, learning tracks, notebooks and setup |
 | **See a visual overview of 8 network types** | [8 Types of Neural Networks](./EIGHT_TYPES_OF_NEURAL_NETWORKS.md) | Intuitive infographic + one-line summary of each architecture |
 | Look up an idea, its formula and its usual bug | [Cheat sheet](./DL_CONCEPTS_CHEATSHEET.md) | 28 short sections: idea → formula → gotchas → where to practice |
 | See *why* a formula is true | [Math for DL](./DL_MATH.md) | 20 sections of short derivations (backprop, softmax + CE, Adam, attention, ELBO, Hessian, score matching) |
@@ -19,7 +20,7 @@ Everything under `docs/`, with one job per file so nothing is explained twice. I
 | See a picture of a process or a decision | [Diagrams](./DL_DIAGRAMS.md) | 52 Mermaid diagrams (flows, architectures, "what to do when" trees) |
 | Practise answering questions | [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) | 243 questions in four parts plus Sections D6–D7, with short spoken-length answers |
 | Read one book chapter in depth | [Book notes](./pdf_notes/fundamentals_of_dl/README.md) | Chapters 1–11 of *Fundamentals of Deep Learning*, each mapped back to the sections above |
-| Run something and watch it work | [concepts_code](../concepts_code/README.md) | 20 CPU-only PyTorch/NumPy scripts, one concept each |
+| Run something and watch it work | [concepts_code](../concepts_code/README.md) | 21 CPU-only PyTorch/NumPy scripts, one concept each |
 | Find a free book, course or paper | [Resources](./RESOURCES.md) | Checked links, grouped by roadmap phase |
 | Understand what was added and what was fixed | [Gap analysis](./GAP_ANALYSIS.md) · [CHANGELOG](../CHANGELOG.md) | Coverage matrix, bugs found in notebooks, per-round change history |
 | Map this repo to the source repo of the notes | [Reference repo map](./REFERENCE_REPO_MAP.md) | Keras → PyTorch table and how to run the Streamlit apps |

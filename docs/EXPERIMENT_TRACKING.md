@@ -6,7 +6,7 @@
 
 Tracking records, for every training run, **what you set** (parameters), **what happened** (metrics over time), and **what came out** (artifacts and the model). Without it, comparing "lr 0.001 vs 0.01" means scrolling through notebook outputs and hoping you remember which run was which.
 
-This repo uses [MLflow](https://mlflow.org/), which is open source and runs locally with no account. Install it with the root environment file: `uv sync --extra core --extra tracking` (see the [README setup](../README.md#setup)).
+This repo uses [MLflow](https://mlflow.org/), which is open source and runs locally with no account. Install it with the root environment file: `uv sync --extra notebooks --extra tracking` (see the [README setup](README_DETAILED.md#setup)).
 
 ## Where tracking is wired in
 

@@ -78,7 +78,7 @@ A layer stacks many neurons: $\mathbf{a}^{(l)} = \phi\left(W^{(l)} \mathbf{a}^{(
 | ReLU | $\max(0,z)$ | Default hidden activation | "Dead" units when $z<0$ always. |
 | Softmax | $\dfrac{e^{z_i}}{\sum_j e^{z_j}}$ | Multi-class output | Use it inside the loss, not in the model (see below). |
 
-**Where to practice:** every notebook in the table in the [README](../README.md#practice-notebooks). ReLU appears in the hidden layers of all the PyTorch models.
+**Where to practice:** every notebook in the table in the [README](README_DETAILED.md#practice-notebooks). ReLU appears in the hidden layers of all the PyTorch models.
 
 **Gotchas**
 - Softmax outputs sum to 1 across classes. Sigmoid outputs are independent per unit.
