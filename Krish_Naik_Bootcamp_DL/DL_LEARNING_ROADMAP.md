@@ -11,6 +11,8 @@ Uses the materials already in this repository.
 
 **Estimated time**: 4–8 weeks (1–2 hours/day)
 
+**See also:** [START_HERE.md](../START_HERE.md) for compressed 2-, 4- and 8-week paths through the whole repo, and the main [ROADMAP.md](../ROADMAP.md) for the complete 11-phase course. This course-only plan is separate and numbers its phases differently.
+
 ---
 
 ## Overview

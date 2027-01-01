@@ -4,9 +4,11 @@
 **[← Back to README](./README.md)** · [Docs map](./docs/README.md) · Next: [Must-know concepts](./docs/MUST_KNOW_CONCEPTS.md) →
 <!-- /nav -->
 
+> **Short on time?** [START_HERE.md](START_HERE.md) has compressed paths: [2-week core interview sprint](START_HERE.md#2-week-core-interview-sprint-28-hours) (28 h), [4-week core + one track](START_HERE.md#4-week-core--one-track-40-hours) (40 h) and [8-week fuller path](START_HERE.md#8-week-fuller-path-64-hours) (64 h). This ROADMAP remains the complete course.
+
 A phase-by-phase path from prerequisites to deploying models, built on the material in this repository. Every phase lists goals, must-know concepts, what to open in this repo, a checklist, a mini-project, and a suggested time.
 
-> **How to use it:** pick a track in [Recommended learning tracks](#recommended-learning-tracks) (start with Core), then work through its phases. Within a track, work top to bottom. In each phase, read the concepts, run the notebooks and scripts, tick the checklist, then build the mini-project before moving on. Budget about 1 to 2 hours a day, which gives roughly **14 to 18 weeks** for the full path. The shorter course-only version is [Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md).
+> **How to use it:** pick a track in [Recommended learning tracks](#recommended-learning-tracks) (start with Core), then work through its phases. Within a track, work top to bottom. In each phase, read the concepts, run the notebooks and scripts, tick the checklist, then build the mini-project before moving on. Budget about 1 to 2 hours a day. The 11 phase estimates add up to **16 to 18 weeks** for the full path: 1–2 weeks of prerequisites, 13 weeks for Phases 1–9, and 2–3 weeks for the capstone. The shorter course-only version is [Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md](Krish_Naik_Bootcamp_DL/DL_LEARNING_ROADMAP.md).
 
 **Quick links:** [Concepts cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) · [Math for DL](docs/DL_MATH.md) · [Must-know concepts](docs/MUST_KNOW_CONCEPTS.md) · [Diagrams](docs/DL_DIAGRAMS.md) · [Interview Q&A](docs/DL_INTERVIEW_QUESTIONS.md) · [Concept code](concepts_code/README.md) · [Resources](docs/RESOURCES.md)
 
@@ -74,7 +76,7 @@ Tick items as you finish them. The phase table at the bottom of this page ([Prog
 
 ## Recommended learning tracks
 
-The full roadmap is about 14 to 18 weeks if read in order. Splitting it into tracks makes it manageable: finish the **Core track**, then take any other track on its own, in any order. See [How the pieces fit together](docs/HOW_IT_FITS_TOGETHER.md) for a one-page diagram of the tracks and the material each one uses.
+The full roadmap is 16 to 18 weeks if read in order. The tracks below cover the full phases. For a compressed version, use [START_HERE.md](START_HERE.md); see [how the routes relate](START_HERE.md#how-this-page-relates-to-the-roadmap-and-learning-tracks). Splitting the full roadmap into tracks makes it manageable: finish the **Core track**, then take any other track on its own, in any order. See [How the pieces fit together](docs/HOW_IT_FITS_TOGETHER.md) for a one-page diagram of the tracks and the material each one uses.
 
 | Track | Phases | Scope (at 1–2 h/day) | Depends on |
 |---|---|---|---|
@@ -83,6 +85,8 @@ The full roadmap is about 14 to 18 weeks if read in order. Splitting it into tra
 | 3. Sequence / LLM | 6–7 + LoRA/PEFT | About 4–5 weeks | Core |
 | 4. Generative | 8 | About 1–2 weeks | Core; Vision or Sequence / LLM recommended |
 | 5. Production | 9 + MLOps notes | About 1–2 weeks | Core; best after at least one model track |
+
+The track estimates include extras beyond the numbered phases: Core adds basic CNNs to the 5–6 weeks of Phases 0–3; Sequence / LLM adds LoRA/PEFT; Generative adds diffusion; Production adds MLOps notes. Because Core and Vision overlap on basic CNNs, and Phase 10 (capstone, 2–3 weeks) comes afterwards, summing the tracks does not give the 16–18-week linear total.
 
 ### 1. Core track: Phases 0–3 + basic CNN
 
@@ -436,7 +440,7 @@ Chapter-by-chapter notes on the book (Buduma, Buduma, Papa; O'Reilly, 2nd ed.) a
 
 Change ⬜ to ✅ as you finish each phase.
 
-*Last updated: 2026-12-21*
+*Last updated: 2027-01-02*
 
 ---
 

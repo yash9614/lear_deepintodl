@@ -2,6 +2,8 @@
 
 **A hands-on deep learning study repo:** one roadmap, concept notes with formulas and diagrams, solved PyTorch notebooks, 21 runnable concept scripts, and 243 interview questions with answers.
 
+**Last updated:** 2027-01-02 · See the [changelog](CHANGELOG.md).
+
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20demos-EE4C2C?logo=pytorch&logoColor=white)
 ![Roadmap](https://img.shields.io/badge/roadmap-11%20phases-blueviolet)
@@ -12,6 +14,14 @@
 
 It combines Krish Naik bootcamp material (from [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience)), Codebasics Deep Learning exercises and takeaway PDFs, and notes on *Fundamentals of Deep Learning* (Buduma, Buduma and Papa).
 
+## Choose a time-boxed path
+
+| 2 weeks | 4 weeks | 8 weeks |
+|---|---|---|
+| [Core interview sprint](START_HERE.md#2-week-core-interview-sprint-28-hours): 28 hours | [Core + one track](START_HERE.md#4-week-core--one-track-40-hours): 40 hours | [Fuller path](START_HERE.md#8-week-fuller-path-64-hours): 64 hours |
+
+[START_HERE.md](START_HERE.md) lists the minimum reading, code and questions for each week. The longer, complete course is in the [ROADMAP](ROADMAP.md).
+
 ## Companion repositories
 
 | Before this repo | After this repo |
@@ -20,16 +30,17 @@ It combines Krish Naik bootcamp material (from [Nrish_Karik_SataDience](https://
 
 ## Start here
 
-1. **Pick your pace in the [ROADMAP](ROADMAP.md):** 11 phases, prerequisites to deployment and a capstone, about 14 to 18 weeks at 1 to 2 hours a day.
+1. **Pick your pace:** use a [compressed 2-, 4- or 8-week path](START_HERE.md), or the full [ROADMAP](ROADMAP.md): 11 phases, prerequisites to deployment and a capstone, 16 to 18 weeks at 1 to 2 hours a day (the sum of its phase estimates).
 2. **Learn a phase:** read its [cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) sections, glance at the [diagram](docs/DL_DIAGRAMS.md), run the matching [script](concepts_code/README.md) and notebook.
 3. **Check yourself:** tick the [must-know items](docs/MUST_KNOW_CONCEPTS.md) and answer the [interview questions](docs/DL_INTERVIEW_QUESTIONS.md) out loud.
-4. **Choose a track:** see [Recommended learning tracks](#recommended-learning-tracks) instead of reading everything in order.
+4. **Choose a track:** for the full-length topics, see [Recommended learning tracks](#recommended-learning-tracks) instead of reading everything in order.
 5. **Lost?** The [docs map](docs/README.md) says which document answers which question.
 
 In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/run_all.py` to see every concept in action (about a minute on a laptop CPU).
 
 ## Contents
 
+- [Choose a time-boxed path](#choose-a-time-boxed-path)
 - [Companion repositories](#companion-repositories)
 - [Start here](#start-here)
 - [Recommended learning tracks](#recommended-learning-tracks)
@@ -50,7 +61,7 @@ In a hurry: cheat sheet → diagrams → roadmap, and run `python concepts_code/
 
 ## Recommended learning tracks
 
-The repo is large, so don't read it straight through. Do the **Core track** first; after that, each other track stands on its own. Details and a progress checklist are in the [ROADMAP](ROADMAP.md#recommended-learning-tracks); the [How the pieces fit together](docs/HOW_IT_FITS_TOGETHER.md) page shows how the tracks connect the notes, code and interview prep.
+The repo is large, so don't read it straight through. The tracks below are the full-length versions. If you have limited time, use [START_HERE.md](START_HERE.md): the [4-week path](START_HERE.md#4-week-core--one-track-40-hours) compresses Core into two weeks and adds two weeks on one chosen track. For the full tracks, do the **Core track** first; after that, each other track stands on its own. Details and a progress checklist are in the [ROADMAP](ROADMAP.md#recommended-learning-tracks); the [How the pieces fit together](docs/HOW_IT_FITS_TOGETHER.md) page shows how the tracks connect the notes, code and interview prep.
 
 | Track | Phases | Scope (at 1–2 h/day) | Start here |
 |---|---|---|---|
@@ -60,12 +71,15 @@ The repo is large, so don't read it straight through. Do the **Core track** firs
 | **4. Generative** | 8 | About 1–2 weeks | [Phase 8](ROADMAP.md#phase-8-generative-models) · [Diffusion models](docs/DIFFUSION_MODELS.md) |
 | **5. Production** | 9 + MLOps notes | About 1–2 weeks | [Phase 9](ROADMAP.md#phase-9-evaluation-deployment-and-mlops-basics) · [Production checklist](docs/PRODUCTION_CHECKLIST.md) · [Case studies](docs/END_TO_END_CASE_STUDIES.md) |
 
-**Interview prep, any track:** [2-week shortlist (50 questions)](docs/INTERVIEW_2WEEK_SHORTLIST.md) · [4 timed mock interviews](docs/MOCK_INTERVIEWS_30MIN.md) · [coding drills from scratch](docs/CODING_DRILLS_FROM_SCRATCH.md). Phase 10 (capstone) comes after the tracks you choose.
+**Interview prep, any track:** [2-week shortlist (50 questions)](docs/INTERVIEW_2WEEK_SHORTLIST.md) · [4 timed mock interviews](docs/MOCK_INTERVIEWS_30MIN.md) · [coding drills from scratch](docs/CODING_DRILLS_FROM_SCRATCH.md). Phase 10 (capstone, 2–3 weeks) comes after the tracks you choose.
+
+The full linear ROADMAP is **16–18 weeks**, adding up Phases 0–10. The tracks are not meant to be added together: Core already includes basic CNNs, which the Vision track covers again, and the track estimates include extras (LoRA/PEFT, diffusion or MLOps) beyond their phases. See [how START_HERE relates to the longer routes](START_HERE.md#how-this-page-relates-to-the-roadmap-and-learning-tracks).
 
 ## What is in this repo
 
 | Area | What you get | Open |
 |---|---|---|
+| Compressed paths | 2-, 4- and 8-week plans with minimum reading, code and questions | [START_HERE.md](START_HERE.md) |
 | Roadmap | 11 phases with goals, checklists, mini-projects and time estimates | [ROADMAP.md](ROADMAP.md) |
 | Concepts | 28-section formula-first cheat sheet with gotchas | [Cheat sheet](docs/DL_CONCEPTS_CHEATSHEET.md) |
 | Math | 20 sections of short derivations (backprop to score matching) | [Math for DL](docs/DL_MATH.md) |
@@ -81,7 +95,7 @@ The repo is large, so don't read it straight through. Do the **Core track** firs
 
 ## Learning path
 
-The [ROADMAP](ROADMAP.md) is the single source for the path; this table only points into it. Vision (phases 4–5) and sequence (6–7) branches can be done in either order.
+The [ROADMAP](ROADMAP.md) is the single source for the full path; this table only points into it. Vision (phases 4–5) and sequence (6–7) branches can be done in either order.
 
 ```mermaid
 flowchart LR
@@ -361,7 +375,3 @@ The companion repositories are listed at the top of this page: [Companion reposi
 ## Maintenance
 
 Conventions, the checks to run before committing (`tools/check_links.py`, `tools/check_math.py`, `tools/check_mermaid.mjs`, `concepts_code/run_all.py`), how to enable CI, and a list of cleanup candidates are in [CONTRIBUTING.md](CONTRIBUTING.md). History of every update: [CHANGELOG.md](CHANGELOG.md).
-
----
-
-**Last updated:** 2026-12-14
