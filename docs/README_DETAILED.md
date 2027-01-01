@@ -128,6 +128,7 @@ Each document has one job; they link to each other instead of repeating. Full gu
 | [Coding drills from scratch](../docs/CODING_DRILLS_FROM_SCRATCH.md) | Attention, LayerNorm, training loop, LoRA, backprop, schedules, calibration, focal loss | 10 drills, script 21 |
 | [Production checklist](../docs/PRODUCTION_CHECKLIST.md) | What breaks in production: drift, monitoring, serving trade-offs, cost, rollout and rollback | Checklist |
 | [Evaluation beyond accuracy](../docs/EVALUATION_BEYOND_ACCURACY.md) | Calibration, robustness, fairness and slices, cost-sensitive thresholds | Guide |
+| [Held-out evaluation practice](../docs/HELDOUT_EVALUATION_PRACTICE.md) | Train, validation and test accuracy, per-class report, simple vs deeper MLP on the same split | 1 practice item, script |
 | [End-to-end case studies](../docs/END_TO_END_CASE_STUDIES.md) | Defect classifier, LLM fine-tuning and serving, post-launch distribution shift | 3 case studies |
 | [Advanced topics overview](../docs/ADVANCED_TOPICS_OVERVIEW.md) | Distributed training (DDP, FSDP, ZeRO, TP, PP), RLHF and DPO, multimodal models | Overview |
 | [Classical ML vs deep learning](../docs/CLASSICAL_ML_VS_DL.md) | How AI, ML and deep learning relate; when to choose classical ML, deep learning or a hybrid, with links to ml-core-notes | Decision guide |
