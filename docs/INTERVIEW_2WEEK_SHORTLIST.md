@@ -4,7 +4,7 @@
 **[← Back to README](../README.md)** · [Docs map](./README.md) · [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) · [Mock interviews](./MOCK_INTERVIEWS_30MIN.md)
 <!-- /nav -->
 
-The full [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) has 243 questions, which is too many to revise in a fortnight. This shortlist picks **48 of them**: the questions that come up most often and that the others build on. Each entry links to the section that holds the full answer.
+The full [Interview Q&A](./DL_INTERVIEW_QUESTIONS.md) has 243 questions, which is too many to revise in a fortnight. This shortlist picks **50 of them**: the questions that come up most often and that the others build on. Each entry links to the section that holds the full answer.
 
 **How to use it**
 

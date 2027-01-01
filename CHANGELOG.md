@@ -2,6 +2,12 @@
 
 All rounds of updates to this repo, newest first. Each round was a pull request; counts are as of that round. Navigation: [README](./README.md) · [Docs map](./docs/README.md) · [Gap analysis](./docs/GAP_ANALYSIS.md) (coverage matrix and bug list).
 
+### Update 13 (2027-01-02): compressed time-boxed study paths
+
+- New [START_HERE.md](./START_HERE.md): a 2-week core interview sprint (28 h), a 4-week core + one track path (40 h, five track choices) and an 8-week fuller path (64 h), each with minimum reading, code to run and a question set.
+- Linked from the top of the [README](./README.md) and from the [ROADMAP](./ROADMAP.md); moved the README's last-updated note to the top.
+- Reconciled the full ROADMAP estimate to 16–18 weeks, the sum of its phase estimates, and corrected the [2-week interview shortlist](./docs/INTERVIEW_2WEEK_SHORTLIST.md) introduction to 50 questions, matching its table.
+
 ### Update 12 (2027-01-01): deep-learning notes from an ML interview Q&A PDF
 
 Source: the user-supplied *100 Machine Learning Interview Questions and Answers* (24 pages, 100 questions). Only the deep-learning content was used, and the PDF itself was not committed.
